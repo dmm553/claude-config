@@ -17,3 +17,7 @@ Measured: one session ran `git commit --fixup` with autosquash, rewrote only the
 ## Why a project's own deploy grant is read before asking
 
 Measured: a build loop halted on the rule above and sat idle for 23 minutes waiting for an answer the operator had already settled.
+
+## Why the branch's own commits are listed before the base comes in
+
+Measured (2026-10-28): a branch was stacked on a pull request that merged after its commits were reworded and changed. Asked to pull in the latest from the base, a session merged it, reported "6 commits ahead … and 83 behind" without listing them, and pushed. Three of the six were old copies of commits the base held under new ids. `git log --cherry-mark` marked all six as new; their subjects matched. Two of our reviews, run on the diff from the merge base, could not see it. An outside reviewer found it.

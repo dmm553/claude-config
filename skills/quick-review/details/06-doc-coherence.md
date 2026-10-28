@@ -28,6 +28,8 @@ If the PR body or commit message claims the change does X ("reject wildcards", "
 
 Check the other direction too. List each change in the diff that people outside it will notice, such as a new refusal, a new rule, or a changed default, and find the PR body's sentence that names it. A change the body leaves out is a finding, most often when a fix during review added it after the body was written. Measured (2026-10-28): a fix added a rule to a client-data scanner that every file in the repository is held to, and the PR body never mentioned it until an outside reviewer asked.
 
+When a PR is open, read its body with `gh pr view --json body`, not only the diff. Take each sentence about something outside the diff, such as another PR the branch is stacked on, the base it targets, or the order things must merge in, and check it with `gh pr view` of that PR. A sentence that is no longer true is a finding. Print a 6.4 line on every review of an open PR, even when nothing is wrong. Measured (2026-10-28): a PR body said the branch was stacked on two other PRs, both of which had merged before the session began. The session ran two full reviews and pushed twice, and neither review read the body or printed a 6.4 line. An outside reviewer found it.
+
 ## 6.5 Distant-doc symbol drift
 
 Angles 6.1-6.4 are scoped to claims TOUCHED in the diff. When the diff DELETES or RENAMES a model, function, route, env var, role enum value, or named concept, the distant docs (`docs/`, `README*`, `CHANGELOG*`, `ARCHITECTURE*`, design specs, RFCs, the project's `*.md` files) need to be re-checked even though they're outside the diff.

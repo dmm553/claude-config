@@ -118,6 +118,9 @@ Seam checks:
                                           each thing a user put on the row and
                                           where it counts now; "stays on the row"
                                           is a finding unless the operator chose it
+                                          a message or label that counts or names
+                                          rows: build a row in each state the
+                                          count takes in, and read the words
                                           proof: drive each new state through the
                                           real path, quote the rows, audit events,
                                           and rendered text it left; a code reading
@@ -415,7 +418,11 @@ For every comment, docstring, `@moduledoc`, `@doc`, or prose claim added or touc
                                           a line with no title words → finding
   6.4   PR/commit-message-vs-diff check  claimed enforcement is present; each
                                           change others will notice, such as a
-                                          new refusal, is named in the PR body
+                                          new refusal, is named in the PR body;
+                                          a PR is open: read its body, and check
+                                          each sentence about another PR, the
+                                          base, or the stack with `gh pr view`
+                                          of that PR; print 6.4 every time
   6.5   Distant-doc symbol drift         deleted symbol still named in distant docs/
   6.6   Deletion test, every block       each listed comment block: keep plus its why, or delete
   6.7   Old rule still stated            each rule the diff changes: grep the files it
