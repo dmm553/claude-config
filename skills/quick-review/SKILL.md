@@ -168,7 +168,9 @@ Side-effect call hygiene:
                                           adds or changes: one input per way round
                                           it (case, computed key, spread, look-alike
                                           type, line wrap, digest of a short
-                                          value), each run through the checker
+                                          value), each run through the checker;
+                                          each sentence saying what it catches:
+                                          the same fact written other ways
   2.23  Cancelled browser default        each preventDefault, stopPropagation, or
                                           `return false` the diff adds: list every
                                           element the handler reaches and what the
@@ -389,7 +391,9 @@ Reuse and hygiene:
                                           adds nothing; mixed abstraction levels
   5.19  Project linter and formatter     run the repo's own check on touched files
   5.20  Project CLAUDE.md duties         each rule there whose trigger the diff
-                                          meets: quote where the diff obeys it
+                                          meets: quote where the diff obeys it;
+                                          a width or format rule: print each
+                                          added line's measure, never "holds"
 ```
 
 ## Pass 6 — Doc/code coherence
@@ -409,7 +413,9 @@ For every comment, docstring, `@moduledoc`, `@doc`, or prose claim added or touc
                                           of its assertions beside the title words
                                           it proves; a thing named with no line, or
                                           a line with no title words → finding
-  6.4   PR/commit-message-vs-diff check  claimed enforcement is present
+  6.4   PR/commit-message-vs-diff check  claimed enforcement is present; each
+                                          change others will notice, such as a
+                                          new refusal, is named in the PR body
   6.5   Distant-doc symbol drift         deleted symbol still named in distant docs/
   6.6   Deletion test, every block       each listed comment block: keep plus its why, or delete
   6.7   Old rule still stated            each rule the diff changes: grep the files it

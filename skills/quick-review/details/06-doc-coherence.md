@@ -26,6 +26,8 @@ Measured on a client pull request: a test titled as handing a value back to its 
 
 If the PR body or commit message claims the change does X ("reject wildcards", "require secret unless PKCE"), grep the diff for the enforcement. Missing enforcement with present claim is a legit finding — the bug-class the author thought they fixed is still open.
 
+Check the other direction too. List each change in the diff that people outside it will notice, such as a new refusal, a new rule, or a changed default, and find the PR body's sentence that names it. A change the body leaves out is a finding, most often when a fix during review added it after the body was written. Measured (2026-10-28): a fix added a rule to a client-data scanner that every file in the repository is held to, and the PR body never mentioned it until an outside reviewer asked.
+
 ## 6.5 Distant-doc symbol drift
 
 Angles 6.1-6.4 are scoped to claims TOUCHED in the diff. When the diff DELETES or RENAMES a model, function, route, env var, role enum value, or named concept, the distant docs (`docs/`, `README*`, `CHANGELOG*`, `ARCHITECTURE*`, design specs, RFCs, the project's `*.md` files) need to be re-checked even though they're outside the diff.

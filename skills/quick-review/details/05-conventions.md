@@ -173,3 +173,5 @@ A failure is a Fix. If the repository has no lint or format check, mark the angl
 A project's CLAUDE.md often attaches a duty to a kind of change: record why a confidence level moved, add a self-test case when the scanner changes, write down what crossed a seam. List each such rule whose trigger the diff meets, then quote the line in the diff that does what the rule asks. A triggered rule with no such line is a Fix.
 
 Worked example: A client pull request moved report A's origin confidence from `our-hypothesis` to `observed` in `status.ts`. The project's CLAUDE.md asks for the reason in `docs/origins.md`, and the diff added none. The single-session review cited CLAUDE.md for the scanner and the seam, and never checked this rule.
+
+A rule about a measure, such as how wide prose wraps or how long a line may run, counts only with the measure printed: each added line's length against the file's width, from a script. Measured (2026-10-28): our review wrote "Prose wrapped at the file's width" and printed no lengths, and an outside reviewer found seven added lines one or more characters over.

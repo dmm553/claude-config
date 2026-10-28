@@ -98,6 +98,12 @@ test line behind each sentence that says what the change does. Show the old
 and new body side by side. Apply it with
 `gh pr edit <pr> --body-file <tempfile>`.
 
+Where a fix adds a change people outside the diff will notice, such as a new
+refusal, a new rule, or a changed default, and the PR body does not name it,
+draft the paragraph that does and put it in the refreshed body. The body is
+the record a later reader starts from, and a reply in the thread does not
+update it.
+
 ## Fold plan
 
 The cycle committed its fixes as new commits. Before the push, fold each one
