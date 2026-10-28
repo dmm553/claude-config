@@ -167,7 +167,8 @@ Side-effect call hygiene:
   2.20  Checker evasion                  a linter, scanner, or allowlist the diff
                                           adds or changes: one input per way round
                                           it (case, computed key, spread, look-alike
-                                          type), each run through the checker
+                                          type, line wrap, digest of a short
+                                          value), each run through the checker
   2.23  Cancelled browser default        each preventDefault, stopPropagation, or
                                           `return false` the diff adds: list every
                                           element the handler reaches and what the

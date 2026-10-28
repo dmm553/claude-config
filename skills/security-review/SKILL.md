@@ -116,7 +116,7 @@ security concerns except where the change interacts with them.
 
 **Crypto and secrets**
 - Hardcoded API keys, passwords, or tokens
-- Passwords stored in plaintext or under a fast, unsalted hash
+- Passwords, identifiers, or other secrets stored in plaintext or under a fast, unsalted hash. A hash hides only a value with too many possibilities to try, so hash every value of the stored one's shape and see whether one matches
 - Credentials or sensitive data sent over an unencrypted connection
 - Weak cryptographic algorithms or implementations
 - Improper key storage or management
