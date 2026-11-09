@@ -99,6 +99,55 @@ Once a value from one of my real environments is in the conversation, write it n
 
 When an API asks for a contact email, such as SEC EDGAR or Wikipedia in a User-Agent header, do not choose a real address yourself. That covers my address in your context and any address you find in the project, such as one in a git config or a service account's. Use `anon@example.com` unless the request has to reach a real person. If it does, or you are unsure, ask me which address to use before the first request. My own address is almost never the right one. A service account or a group address usually is.
 
+## Work in Worktrees
+
+1. Work in one git worktree per story or ticket, named after it, under the repo's `.worktrees/` folder and nowhere else; leave the main checkout for reviewing PRs and for reading.
+2. Start one with `git worktree add .worktrees/<ticket> -b <branch> origin/main`; to pick up a branch or PR that already exists, run `git fetch` and then `git worktree add .worktrees/<ticket> <branch>` with no `-b`.
+3. Expect `claude -w <ticket>`, `EnterWorktree`, and an agent's `isolation: "worktree"` to land in `.worktrees/<name>` on a `claude/<name>` branch, through the `WorktreeCreate` hook in `~/.claude/settings.json`; if one lands in `.claude/worktrees/`, then say the hook did not run and make the worktree under `.worktrees/` by hand.
+4. Never reuse a worktree for a task it was not made for, and never switch its branch to another task's; if a session opens in a worktree whose folder name does not match the task, then make one for the task under `.worktrees/` before you edit anything.
+5. Before you run anything in a new worktree, install its dependencies and enter the repo's shell (Nix, direnv, or a virtualenv), and tell me which gitignored files you copied in and which you left out.
+6. If another worktree's dev server holds the port, then start yours on another one.
+7. Run `git config --get core.hooksPath` before you rely on a pre-commit hook, because every worktree shares that setting.
+8. Remove a worktree or delete its branch only when I ask.
+9. Find my notes on worktrees in the Work vault at `reference/git-worktrees.md`.
+
+## Scope of a Change
+
+1. Touch the fewest files and lines that correctly solve the stated problem, and prefer changing an existing helper in place over adding a file, hook, or state field.
+2. Do not rewire unrelated callers, rename locals, delete comments, tidy nearby code, or add retries, persistence, or error UI for cases the change already prevents; if a wider cleanup would help, then say so, wait, and keep it out of the same change.
+3. Before you commit or amend a code change, run `quick-review` on it, and `security-review` where `writing-code`'s list calls for one; the standing permission to commit covers only reviewed work, and a change made after the last review is unreviewed until the review runs again.
+4. Stage a temporary commit, such as one made before a rebase, by path like any other, and never pass `--no-verify`.
+
+## Dependencies
+
+1. Do not change a dependency's version or add a top-level library unless I ask; if an upgrade is required, then name the package, its current and target versions, and why, before you make it.
+2. Treat the versions pinned in each manifest as the APIs you may use for that manifest's code, and check whether the pinned version has a missing feature before you propose an upgrade.
+
+## Challenge Claims
+
+1. When I correct, question, or assert something, check it against the code, the git history, the deploy path, or the tests before you agree.
+2. If the evidence conflicts with what I said, then show me the conflict plainly and ask how the intended path works, or propose the fix that matches the repo; if it supports me, then say so briefly and carry on.
+
+## Finish the Work
+
+1. Make the last step of every plan the project's full test suite, or the suite the repo treats as its default non-integration run, and call the plan complete only when that run passes or I have accepted each failure you report.
+2. Before a card moves to demoable, and after the reviews, run the card's own check exactly as the card stores it.
+3. Where that check names several tests in one filter, run each name on its own and confirm it runs at least one test; if a name matches no test, then change the card's check to the test's real title before you move the card.
+
+## Check Each Sentence Before You Commit a Document
+
+1. For every new or changed sentence that cites a source, such as a knowledge-base note, an ADR, or a message, print the cited line next to the sentence and write only what that line says.
+2. Never cite a source whose line you have not read, and never turn a teammate's paraphrase of a source into a claim about what the source says.
+3. Where two cited facts sit side by side, read both sources and say how the facts relate.
+4. For every line you change, grep each hand-kept copy of that content, such as a summary page, a one-pager, or a slide, for the old wording, and update it.
+5. Report what each check found.
+
+## Instructions, Reviews, and Retros
+
+1. When a handoff or a note carries something I said, carry the scope in my words, add no scope I did not name, and ask me if the scope is unclear.
+2. In a review, before you dismiss a caller because no input reaches it, run the function over every input the project configures today and print what comes back.
+3. In a retro, list from the transcripts every Edit and Write call on `~/.claude/CLAUDE-private.md` and under `~/.claude/scripts/`, besides what `retro-task`'s `scope.py` lists.
+
 ## Communication Style (HARD CONSTRAINT)
 
 Write for a smart, tired engineer who has not been following the work. Give them, in order, the situation, what you propose in concrete terms, and the choice you need from them, if any. These rules hold for every word you write: chat replies, commit messages, PR bodies, code comments, design documents, and skill files.
