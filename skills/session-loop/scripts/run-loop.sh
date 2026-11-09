@@ -21,7 +21,7 @@
 #   run-loop.sh [REPO] [options]
 #
 #   --handoff FILE        handoff file, relative to REPO (default: HANDOFF.md)
-#   --handoff-at N        context at which a session hands off (default: 170000)
+#   --handoff-at N        context at which a session hands off (default: 500000)
 #   --model NAME          model for each session (default: claude-opus-5-5)
 #   --eval-model NAME     model for the reviewer that reads each session's diff
 #                         (default: claude-opus-5-5, at medium effort)
@@ -49,7 +49,7 @@ HANDOFF="HANDOFF.md"
 # no hook, so a tool call inside a worker runs the check once rather than twice.
 # Raising this with --handoff-at moves what the worker is told and self-checks
 # against; what the hook blocks at moves only in that settings file.
-HANDOFF_AT=170000
+HANDOFF_AT=500000
 # The loop exists to commit unattended, and a headless session cannot answer a
 # permission prompt — the prompt becomes a silent denial, HEAD never moves, and
 # the run halts within two sessions. bypassPermissions is the one mode under

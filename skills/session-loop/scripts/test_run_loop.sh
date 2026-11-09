@@ -1259,7 +1259,7 @@ check "the default threshold is readable from the script" 0 \
 # places that carry it — the literal here, HANDOFF_AT and the help-text default
 # in run-loop.sh, and DEFAULT_HANDOFF_AT in session_budget.py — so none of them
 # can drift from the others silently.
-check "the default threshold is the operator's 170,000" 170000 "$DEFAULT_HANDOFF_AT"
+check "the default threshold is the operator's 500,000" 500000 "$DEFAULT_HANDOFF_AT"
 check "the help text quotes the real default" "$DEFAULT_HANDOFF_AT" \
   "$(grep -- '--handoff-at' "$LOOP" | grep -oE 'default: [0-9]+' | head -1 | awk '{ print $2 }')"
 check "the script agrees with session_budget.py" "$DEFAULT_HANDOFF_AT" \

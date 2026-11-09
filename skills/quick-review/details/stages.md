@@ -11,7 +11,7 @@
    git diff <merge-base>..HEAD -- <file> | wc -c
    ```
 
-2. Read the context in use with `python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self`. The room left is 170,000 minus that figure.
+2. Read the context in use with `python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self`. The room left is 500,000 minus that figure.
 3. Convert characters to tokens at about 3.5 characters per token. After the first diff read, check that ratio against `--self` and use the measured one.
 4. If the whole diff takes more than a third of the room left, stage the review. Otherwise, review in one go and skip the rest of this file.
 

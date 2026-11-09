@@ -1,14 +1,14 @@
 ---
 name: session-loop
-description: Runs a long build as a series of fresh Claude Code sessions instead of one that fills up, each session working until its context reaches the 170,000 handoff ceiling or the same check fails three times running. Invoking it checks the repository, writes the handoff through clear-task when none exists, reports what is blocking, and starts the loop — the operator never types a shell command. Also carries the working agreement behind it: how big a session should be, the context bands where delegating starts to pay at this ceiling, and session_budget.py for measuring where sessions actually handed off. Use when starting or resuming unattended work, or when sessions keep running out of context. Whether to delegate at all, and what a subagent prompt must carry, is in the subagents skill.
+description: Runs a long build as a series of fresh Claude Code sessions instead of one that fills up, each session working until its context reaches the 500,000 handoff ceiling or the same check fails three times running. Invoking it checks the repository, writes the handoff through clear-task when none exists, reports what is blocking, and starts the loop — the operator never types a shell command. Also carries the working agreement behind it: how big a session should be, the context bands where delegating starts to pay at this ceiling, and session_budget.py for measuring where sessions actually handed off. Use when starting or resuming unattended work, or when sessions keep running out of context. Whether to delegate at all, and what a subagent prompt must carry, is in the subagents skill.
 ---
 
 # session-loop — run the work as a series of fresh sessions
 
 1. Run the work as a series of fresh sessions that carry a written handoff instead of a transcript.
-2. Let each session run until its context reaches 170,000, checking itself at the four points under "Shaping a session", and hand off then, not after one piece of work.
+2. Let each session run until its context reaches 500,000, checking itself at the four points under "Shaping a session", and hand off then, not after one piece of work.
 3. Hand off also after three consecutive failures of the same check, whatever the context number says.
-4. Treat 170,000 as a safety rail the operator sets, never as a cost knob to tune; `scripts/test_run_loop.sh` keeps `scripts/run-loop.sh` and `scripts/session_budget.py` in step on it.
+4. Treat 500,000 as a safety rail the operator sets, never as a cost knob to tune; `scripts/test_run_loop.sh` keeps `scripts/run-loop.sh` and `scripts/session_budget.py` in step on it.
 
 ## When you are invoked, act. Do not just read.
 
@@ -81,7 +81,7 @@ Load the session-loop skill for <repository path> and launch the loop.
 bash ~/.claude/skills/session-loop/scripts/run-loop.sh <repo>
 ```
 
-4. Pass `--handoff-at` only to move the 170,000 line.
+4. Pass `--handoff-at` only to move the 500,000 line.
 5. Move the between-iteration reviewer with `--eval-model`, or turn it off with `--no-eval`. It runs on `claude-opus-5-5` at medium effort over the diff each session committed, answers PASS or findings, puts its findings in front of the next session's handoff, and stops the run after three rounds running on the same file.
 
 ### 7. When it stops, report what happened
@@ -151,7 +151,7 @@ Details, flags, and the permissions warning:
 5. Do not delegate work you will review, such as a change you then read line by line.
 6. Run `quick-review` and `security-review` yourself, never in subagents; the loop contract names them outright because a worker never sees this file.
 7. Below about 100,000 context, delegate nothing; the band where delegating wins opens around 130,000, and that is never a reason to hand off early.
-8. Take the standing exception for investigation, and what a delegation prompt must carry, from `subagents`; the context bands here hold only at the loop's 170,000 ceiling.
+8. Take the standing exception for investigation, and what a delegation prompt must carry, from `subagents`; the context bands here were measured at a 170,000 ceiling and have not been measured at 500,000.
 
 ## Shaping a session
 
@@ -162,7 +162,7 @@ python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self
 ```
 
 2. Skip the check below about 100,000 context.
-3. Read the line it prints, `<session>: turn N, context X of 170,000 — hand off` or `— keep going; R of room, and a handoff through clear-task measured about C`, where C is `HANDOFF_ALLOWANCE` in `session_budget.py`. The exit code stays 0 until the ceiling.
+3. Read the line it prints, `<session>: turn N, context X of 500,000 — hand off` or `— keep going; R of room, and a handoff through clear-task measured about C`, where C is `HANDOFF_ALLOWANCE` in `session_budget.py`. The exit code stays 0 until the ceiling.
 4. On `keep going`, carry on here, because the next session pays about 104,000 tokens to read its way back.
 5. On `finish the step you are on`, finish it, write the handoff through `clear-task` yourself, and stop without starting another.
 6. On `hand off`, stop where you are: commit what you have with a subject saying it is unfinished, and write the handoff naming where in the cycle you stopped and what the work still owes. The next session amends that commit or builds on it.

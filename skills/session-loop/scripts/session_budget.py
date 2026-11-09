@@ -857,7 +857,7 @@ def collect(project_dir: str, since: Optional[str] = None,
 
 # Where a session hands off, in context tokens. A safety rail set by the
 # operator, not a cost knob. run-loop.sh holds the same number.
-DEFAULT_HANDOFF_AT = 170_000
+DEFAULT_HANDOFF_AT = 500_000
 
 
 def spend_report(

@@ -94,7 +94,7 @@ no error, so a fresh clone runs fine without either of them.
 ### Long jobs
 
 - **`session-loop`** Runs a long build as a series of fresh sessions, each
-  handing off in writing when its own context reaches the 170,000 ceiling.
+  handing off in writing when its own context reaches the 500,000 ceiling.
 
 - **`subagents`** Decides whether to hand work to an agent at all — one question
   settles it — and fixes what the prompt has to carry when the answer is yes.

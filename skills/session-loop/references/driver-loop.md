@@ -232,7 +232,7 @@ cheapest stop near 162,000 and charging 200,000 a 4% premium. That fit assumed a
 single re-orientation cost shared by every session. The measurement says the cost
 varies threefold between them, which swamps the curve.
 
-The default is 170,000. It is the operator's call, not a figure derived here.
+The default is 500,000. It is the operator's call, not a figure derived here.
 
 What it is not is where the money is. The money is in why a session reads 60,000
 tokens before its first change on a good day and 187,000 on a bad one.
