@@ -124,6 +124,9 @@ description: Fast single-agent code review in nine structured angle passes, each
                                           each thing a user put on the row and
                                           where it counts now; "stays on the row"
                                           is a finding unless the operator chose it
+                                          a message or label that counts or names
+                                          rows: build a row in each state the
+                                          count takes in, and read the words
                                           proof: drive each new state through the
                                           real path, quote the rows, audit events,
                                           and rendered text it left; a code reading
@@ -190,7 +193,12 @@ description: Fast single-agent code review in nine structured angle passes, each
                                           adds or changes: one input per way round
                                           it (case, computed key, spread, look-alike,
                                           a type with no declaration site, a value
-                                          stored first), each run through the checker
+                                          stored first, a line wrap, a digest of a
+                                          short value), each run through the checker
+                                          each sentence saying what the checker
+                                          catches: write the same fact other ways
+                                          (another verb, the value before its label)
+                                          and run each through it
                                           ways that share one thing the checker trusts
                                           (a type, a flag, a declaration site): name it,
                                           run the checker with that trust removed on
@@ -274,7 +282,9 @@ description: Fast single-agent code review in nine structured angle passes, each
   5.19  Project linter and formatter     run the repo's own check on touched files
   5.20  Project CLAUDE.md duties         each rule there whose trigger the diff
                                           meets: quote where the diff obeys it;
-                                          no line → Fix
+                                          no line → Fix; a width or format rule:
+                                          print each added line's measure, never
+                                          "holds"
 ```
 
 ## Pass 6 — Doc/code coherence
@@ -302,7 +312,13 @@ description: Fast single-agent code review in nine structured angle passes, each
                                           of its assertions beside the title words
                                           it proves; a thing named with no line, or
                                           a line with no title words → finding
-  6.4   PR/commit-message-vs-diff check  claimed enforcement is present
+  6.4   PR/commit-message-vs-diff check  claimed enforcement is present; each
+                                          change others will notice, such as a
+                                          new refusal, is named in the PR body;
+                                          a PR is open: read its body, and check
+                                          each sentence about another PR, the
+                                          base, or the stack with `gh pr view`
+                                          of that PR; print 6.4 every time
   6.5   Distant-doc symbol drift         deleted symbol still named in distant docs/
   6.6   Deletion test, every block       each listed comment block: keep plus its why, or delete
   6.7   Old rule still stated            each rule the diff changes: grep from the

@@ -74,16 +74,18 @@ git log --no-merges --format='%s' -60
 5. **Fold each fixup as soon as you commit it, and check the tree after.** Record `pre=$(git rev-parse HEAD)` before the rebase; after it, `git diff "$pre" HEAD` must print nothing, and if it prints anything, stop and report the diff.
 6. If the rebase stops on a conflict you cannot resolve within the one fixup you just made, run `git rebase --abort`, confirm `git rev-parse HEAD` equals `$pre`, and report which commit and which files conflicted. A fold that reorders the whole stack resolves its conflicts under `pr-create-task`.
 7. **At a rebase stop caused by a conflict, do not amend**, because `git commit --amend` there rewrites the commit before the one being replayed. Resolve the files, stage them by path, and run `GIT_EDITOR=true git rebase --continue`; amend only at an `edit` stop that reported no conflict.
-8. **Check whether the commit has reached a remote before you decide**, with `git branch -r --contains HEAD`, which prints nothing and exits 0 when no remote has it. Never use `git log @{u}..HEAD`, which aborts on a branch that was never pushed. Run `git fetch` first if the branch may have been pushed from somewhere else.
+8. **Before you bring the base branch into a branch, list the branch's own commits** with `git log --oneline origin/<base>..HEAD`, and look up each subject on the base with `git log origin/<base> --format=%s`, because `git log --cherry-mark` misses a copy that changed before its PR merged.
+9. If a subject is already on the base, then stop, name the copies, and recommend `git rebase --onto origin/<base> <last copy>` rather than a merge; that push needs a force, so wait for the user's words.
+10. **Check whether the commit has reached a remote before you decide**, with `git branch -r --contains HEAD`, which prints nothing and exits 0 when no remote has it. Never use `git log @{u}..HEAD`, which aborts on a branch that was never pushed. Run `git fetch` first if the branch may have been pushed from somewhere else.
 
 - **No remote has it** — amend. This is the default; do not ask the user to choose between a follow-up commit and an amend when the commit is unpushed.
 - **A remote already has it** — amending rewrites published history, so the push becomes `git push --force-with-lease` (never a bare `--force`). On your own PR branch that is still the right call, and the `pr-respond-task` skill drives it. On a branch someone else may have pulled, add a new commit instead.
 
-9. **After a fold, rewrite every commit id the handoff records.** Run `git log --oneline HEAD --not --remotes` again and put each new id in place of its old one, matched by position in that list, not by subject, and record ids rather than subjects.
-10. Stage explicitly, never with `git add -A`.
-11. Keep the existing message unless the fix changes what that commit claims; if it does, re-author the message through this skill, and otherwise use `git commit --amend --no-edit`.
-12. After an amend, run `git show --stat HEAD` and check that it lists the file you meant to fold in, because an amend with nothing staged changes only the message.
-13. **Amending an unpushed commit needs no approval. Amending a pushed one does.** If a remote carries the commit, stop, say what the amend would rewrite, and wait, because the next push becomes `git push --force-with-lease`.
+11. **After a fold, rewrite every commit id the handoff records.** Run `git log --oneline HEAD --not --remotes` again and put each new id in place of its old one, matched by position in that list, not by subject, and record ids rather than subjects.
+12. Stage explicitly, never with `git add -A`.
+13. Keep the existing message unless the fix changes what that commit claims; if it does, re-author the message through this skill, and otherwise use `git commit --amend --no-edit`.
+14. After an amend, run `git show --stat HEAD` and check that it lists the file you meant to fold in, because an amend with nothing staged changes only the message.
+15. **Amending an unpushed commit needs no approval. Amending a pushed one does.** If a remote carries the commit, stop, say what the amend would rewrite, and wait, because the next push becomes `git push --force-with-lease`.
 
 ## Safety
 
