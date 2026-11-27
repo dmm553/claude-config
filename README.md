@@ -104,6 +104,9 @@ no error, so a fresh clone runs fine without either of them.
 
 ### Thinking first
 
+- **`audience-taste`** Makes the style and design choices a named audience
+  would make, from a kit of that audience's ranked judgments it builds first.
+
 - **`design-gap-task`** Walks every entity in a set of design docs through its
   lifecycle, then sweeps for what cuts across all of them.
 

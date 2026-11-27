@@ -146,6 +146,7 @@ Write for a smart, tired engineer who has not been following the work. Give them
 | Demoing a finished slice, showing what was built, taking feedback on it, closing out an iteration | `demo-task` |
 | After a pull request review or the whole-branch review before a pull request found something: the retro of that run, and what its transcripts show about why our own reviews let it through | `retro-task` |
 | Finding gaps in a design doc set, design holes, "what's missing from this design" | `design-gap-task` |
+| Designing anything a person will see: a screen, a page, a layout, a visual style, a deck, a document's look; choosing style for an audience; giving an AI taste from ratings | `audience-taste` |
 | Creating, updating, merging, or retiring a skill; capturing a repeated workflow; what should change about a skill or a CLAUDE.md | `systematize` |
 | Handing work to a subagent, delegating, forking, spawning an agent or a workflow | `subagents` |
 
