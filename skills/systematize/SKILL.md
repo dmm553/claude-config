@@ -121,15 +121,14 @@ find ~/.claude/plugins -maxdepth 8 -ipath "*<skill>*" -name SKILL.md 2>/dev/null
 6. Point at each CLAUDE.md rule the body relies on by its heading, and never copy it.
 7. Give every section a statement of what counts as valid output, such as real shell output, not a paraphrase.
 8. Put a stop before every write, post, commit, or push, and say that approval earlier in the session does not carry forward.
-9. Close the body with "Notes on what this template does NOT do", listing what is out of scope.
-10. Before proposing, answer Y or N with a reason for each, and fix every N first:
+9. Before proposing, answer Y or N with a reason for each, and fix every N first:
     - Does each section force real tool output?
     - Does each section's output anchor the next?
     - Is there a stop before every destructive action?
     - Is every cited skill verified globally invokable?
     - Is CLAUDE.md referenced, not duplicated?
     - Does every section earn its place on a real task?
-11. Build one task skill and use it on real work for a week or two before starting another.
+10. Build one task skill and use it on real work for a week or two before starting another.
 
 ## Slots: reaching project mechanics from a global skill
 
