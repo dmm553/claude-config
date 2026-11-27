@@ -104,9 +104,6 @@ no error, so a fresh clone runs fine without either of them.
 
 ### Thinking first
 
-- **`grill-me`** Interviews you about a plan one question at a time, down each
-  branch, until the design is settled.
-
 - **`design-gap-task`** Walks every entity in a set of design docs through its
   lifecycle, then sweeps for what cuts across all of them.
 
