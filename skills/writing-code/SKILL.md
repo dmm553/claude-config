@@ -31,7 +31,8 @@ description: Everything that holds around a code change in any language — prob
 2. Read it too before you write or change any text a person reads on a screen, such as a label, help text, a definition, or a tooltip, even where that text sits in a design document or a card.
 3. In your report on a view edit, name the existing view whose pattern you copied and one thing you matched against it, such as the dialog structure, the button order, or the label pattern.
 4. Quote the line from that view and the matching line from your edit, with each file and line number.
-5. Do this whatever skill or handoff brought you to the file, and in rapid mode too.
+5. Run `writing-prose`'s voice check (`python3 ~/.claude/skills/writing-prose/scripts/voice_stats.py <file>`) and answer its sentence rules on every piece of text you write or change that a person reads on a screen, such as a label, a heading, help text, a message, or a refusal.
+6. Do all of this whatever skill or handoff brought you to the file, and in rapid mode too.
 
 ## Probe before you build
 
