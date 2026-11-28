@@ -1738,5 +1738,27 @@ class WhatASessionBought(unittest.TestCase):
         self.assertEqual(day_row.split()[-2], "?", day_row)
 
 
+class WhereTheHandoffGoes(unittest.TestCase):
+    def test_it_names_the_running_sessions_scratchpad_not_the_one_it_started_in(self):
+        # The scratchpad a system prompt names can carry an earlier session id,
+        # and the auto-clear mod looks only under the running session's id.
+        with tempfile.TemporaryDirectory() as root:
+            projects = os.path.join(root, "projects", "-repo")
+            os.makedirs(projects)
+            with open(os.path.join(projects, "new-id.jsonl"), "w") as fh:
+                fh.write(json.dumps(assistant("2026-08-17T00:00:00Z", cr=1_000)) + "\n")
+            tmp_root = os.path.join(root, "tmp")
+            os.makedirs(os.path.join(tmp_root, "-repo", "old-id", "scratchpad"))
+            out = io.StringIO()
+            with mock.patch.object(sb, "PROJECTS_ROOT", os.path.join(root, "projects")), \
+                    mock.patch.object(sb, "SCRATCH_ROOTS", [tmp_root]), \
+                    mock.patch.dict(os.environ, {"CLAUDE_CODE_SESSION_ID": "new-id"}), \
+                    contextlib.redirect_stdout(out):
+                code = sb.main([".", "--handoff-path"])
+            self.assertEqual(code, 0)
+            self.assertEqual(out.getvalue().strip(), os.path.join(
+                tmp_root, "-repo", "new-id", "scratchpad", "pending-handoff.md"))
+
+
 if __name__ == "__main__":
     unittest.main()
