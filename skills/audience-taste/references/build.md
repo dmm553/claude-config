@@ -8,6 +8,7 @@
 ### 2. Make a batch
 1. Generate samples that span those dimensions, extremes included.
 2. Record your predicted rank and confidence for each sample before showing it.
+3. Delete from every sample, and from the pages the samples copy, anything that is not the design being judged, such as a prototype notice, a "made-up data" banner, or a debug bar. Delete it from the source; never hide it with CSS.
 
 ### 3. Collect judgments
 1. Copy `references/compare.html` beside the batch's samples now, and edit its title, its sample list, and the window size the samples were designed at. Label each sample with a single letter and add no description to its caption, so a hearted card's caption fits on one line on a phone.

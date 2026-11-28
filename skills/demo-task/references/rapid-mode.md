@@ -11,12 +11,13 @@ While it is on:
 3. Keep design guidance: before your first edit to a page's layout, read the pattern its design skill holds for that kind of page, such as `dashboard-task` "A status or health page" for a status page, and build to it.
 4. Build refusals and redraws to `writing-code`'s user interface rules where that costs nothing; `writing-code` says when to read them, in this mode too.
 5. If a screen needs data or behaviour the app does not have yet, keep the made-up data in one temporary module whose name says it is a prototype, and put it nowhere else.
-6. Do not raise corner cases, such as refusals or two people editing at once, while the mode is on; they belong to the fill-in.
-7. Tell the operator in a sentence or two what you changed and what to look at, with no record and no evidence table.
-8. Before you say a change is ready, drive it once in the browser tool the way you will ask the operator to, and say in one line what you saw.
-9. Never say a tool will not load unless it returned an error in this turn.
-10. Do not commit.
-11. Never argue that a request has outgrown the mode; the operator decides what it covers.
+6. Never put a banner or notice on a prototype screen that says its data is made up or that it is a prototype.
+7. Do not raise corner cases, such as refusals or two people editing at once, while the mode is on; they belong to the fill-in.
+8. Tell the operator in a sentence or two what you changed and what to look at, with no record and no evidence table.
+9. Before you say a change is ready, drive it once in the browser tool the way you will ask the operator to, and say in one line what you saw.
+10. Never say a tool will not load unless it returned an error in this turn.
+11. Do not commit.
+12. Never argue that a request has outgrown the mode; the operator decides what it covers.
 
 Turning it off:
 
