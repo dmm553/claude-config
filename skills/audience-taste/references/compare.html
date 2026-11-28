@@ -55,6 +55,7 @@ const draw = (typing = false) => {
   g.querySelectorAll("figure").forEach(f => {
     const at = order.indexOf(f.dataset.label), on = at >= 0, b = f.querySelector(".heart");
     f.classList.toggle("picked", on);
+    f.style.order = on ? at + 1 : 0;
     b.setAttribute("aria-pressed", on);
     b.textContent = on ? "♥" : "♡";
     b.title = on ? "Take out of your order" : "Add to your order";

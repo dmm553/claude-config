@@ -10,8 +10,8 @@
 2. Record your predicted rank and confidence for each sample before showing it.
 
 ### 3. Collect judgments
-1. Copy `references/compare.html` beside the batch's samples now, and edit its title, its sample list, and the window size the samples were designed at. Label each sample with a single letter, so a hearted card's caption fits on one line on a phone.
-2. Serve the copy so the judges can open it, and drive it once yourself: heart three samples, unheart one, delete a letter from the middle of the order, paste a new order, and copy it. Check that the hearts follow each edit. Then check at 320 and 390 CSS px wide that each hearted card shrinks in place to one line, with its heart to the right of "Open full size".
+1. Copy `references/compare.html` beside the batch's samples now, and edit its title, its sample list, and the window size the samples were designed at. Label each sample with a single letter and add no description to its caption, so a hearted card's caption fits on one line on a phone.
+2. Serve the copy so the judges can open it, and drive it once yourself: heart three samples, unheart one, delete a letter from the middle of the order, paste a new order, and copy it. Check that the hearts follow each edit, and that each hearted card moves below the open cards, in heart order. Then check at 320 and 390 CSS px wide that each hearted card shrinks to one line, with its heart to the right of "Open full size".
 3. Have real people from the audience heart the samples from best to worst on that page and send you the copied order, such as `CBHADEFG`.
 4. Ask for one reason per sample, and record the order and the reasons word for word.
 
