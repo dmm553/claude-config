@@ -93,7 +93,8 @@ $ ls -d docs design specs 2>/dev/null
 
 14. Cut a path through the system, not a layer of it, and resize or split the sketch's slice if it no longer fits what exists. Decide only the next slice.
 15. Make one slice one feature: write the `a person can` line as one sentence naming one capability. If it needs an "and" to join two capabilities a user would think of separately, cut there and specify the first half. Let the sentence decide the cut, never the task count.
-16. Do not stop here: print the slice block and go on to Section 2. The operator approves it together with its stories at the one approval stop.
+16. If the slice adds a new screen, or changes how a screen works, and the operator has not approved a prototype of it, make the slice a sculpt: print the slice block, say in one line that it starts as a sculpt, load `demo-task`, and build the screen in its rapid mode on made-up data. Run Section 2 onward only once rapid mode hands the approved screen back.
+17. Otherwise, do not stop here: print the slice block and go on to Section 2. The operator approves it together with its stories at the one approval stop.
 
 ## 2. Source lines from the design conversation
 

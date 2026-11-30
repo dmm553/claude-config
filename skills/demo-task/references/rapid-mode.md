@@ -13,11 +13,12 @@ While it is on:
 5. If a screen needs data or behaviour the app does not have yet, keep the made-up data in one temporary module whose name says it is a prototype, and put it nowhere else.
 6. Never put a banner or notice on a prototype screen that says its data is made up or that it is a prototype.
 7. Do not raise corner cases, such as refusals or two people editing at once, while the mode is on; they belong to the fill-in.
-8. Tell the operator in a sentence or two what you changed and what to look at, with no record and no evidence table.
-9. Before you say a change is ready, drive it once in the browser tool the way you will ask the operator to, and say in one line what you saw.
-10. Never say a tool will not load unless it returned an error in this turn.
-11. Do not commit.
-12. Never argue that a request has outgrown the mode; the operator decides what it covers.
+8. If a round raises a design choice the operator has not made, search published work in the order `spec-task` Section 3 gives for its search outcome, and build what the best source supports. If no option clearly wins, build both behind a toggle on the prototype.
+9. Tell the operator in a sentence or two what you changed and what to look at, then list each design choice you made this round with its source or its toggle, with no record and no evidence table.
+10. Before you say a change is ready, drive it once in the browser tool the way you will ask the operator to, and say in one line what you saw.
+11. Never say a tool will not load unless it returned an error in this turn.
+12. Do not commit.
+13. Never argue that a request has outgrown the mode; the operator decides what it covers.
 
 Turning it off:
 
