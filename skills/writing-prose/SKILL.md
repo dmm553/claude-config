@@ -27,6 +27,8 @@ This skill owns composition: what gets said, in what order, under what headings.
 
 1. Name anything a reader follows by something they can grep for or act on, such as a heading, a function, a quoted phrase, a file name, or a row's key.
 2. Never point a reader at a line number, a line range, a row number, or "the third item"; a line range is fine only in your own working notes.
+3. Cut every sentence and clause that does not serve the text's main point.
+4. Cut every sentence that repeats what the reader has just read or can see beside it, such as a figure shown in the panel above or what a tab already says.
 
 ## Text that leaves the team
 
