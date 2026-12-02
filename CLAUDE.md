@@ -216,3 +216,4 @@ in general.
 
 @~/.claude/CLAUDE-environment.md
 @~/.claude/CLAUDE-private.md
+Read and write the Work vault only as the `work-vault` skill says, in a clone of its GitHub repository; never edit `~/obsidian/work`, because Obsidian Git commits that folder on its own.
