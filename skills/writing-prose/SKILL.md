@@ -29,8 +29,10 @@ This skill owns composition: what gets said, in what order, under what headings.
 2. Never point a reader at a line number, a line range, a row number, or "the third item"; a line range is fine only in your own working notes.
 3. Cut every sentence and clause that does not serve the text's main point.
 4. Cut every sentence that repeats what the reader has just read or can see beside it, such as a figure shown in the panel above or what a tab already says.
-5. Give each paragraph one point, and state it in the paragraph's first sentence.
-6. Open each paragraph after the first with a word that says how it follows from the one before, such as "So", "Then", or "But".
+5. Make the paragraph the unit of composition: one paragraph to each topic. This rule and the next quote Strunk's *The Elements of Style* (1918).
+6. As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning.
+7. Express a paragraph's relation to what precedes only where it "may need to be expressed", by "a mere word or phrase" in the topic sentence or by a sentence of transition.
+8. Vary paragraph openers: within a section, start only one paragraph with any given connecting word, and never start two paragraphs in a row with the same first word.
 
 ## Text that leaves the team
 
@@ -57,7 +59,7 @@ Every tier runs this on its finished text.
    - A hedged comparison, such as "helps less than it seems": say what the thing does and what it misses.
    - An instead pivot, such as "Ask for X instead:" or "Instead, …": state the thing directly.
    - A stacked sentence, 30 words or more with three or more commas: split it into one instruction or one fact per sentence.
-   - A choppy run, a paragraph with three short sentences in a row or two that open with the same words: join the sentences that make one point with a conjunction or a semicolon.
+   - A choppy run, a paragraph with three short sentences in a row or two that open with the same words: recast the sentences that make one point as one sentence with a subordinate clause or a semicolon.
 5. If the operator calls a phrasing AI-written and the script did not list it, then add a pattern for it to `scripts/voice_stats.py` with a test that quotes their example.
 6. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
 7. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.

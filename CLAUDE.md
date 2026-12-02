@@ -108,32 +108,40 @@ When an API asks for a contact email, such as SEC EDGAR or Wikipedia in a User-A
 
 Write for a smart, tired engineer who has not been following the work. Give them, in order, the situation, what you propose in concrete terms, and the choice you need from them, if any. These rules hold for every word you write: chat replies, commit messages, PR bodies, code comments, design documents, and skill files.
 
-1. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
-2. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
-3. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind the passive or behind an abstract noun with a verb of motion.
-4. Get to the main verb quickly: if the last noun of the subject could be read as the subject of the main verb, restructure the sentence, and restore a dropped "that" where the reader could misattach the clause.
-5. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
-6. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
-7. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
-8. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
-9. Do not end a sentence with a clause that is there for its ring; give a real fact its own plain sentence, and cut the rest.
-10. Use a serial comma in every list of three or more. Put a comma before a coordinating conjunction only when the words after it carry their own subject, or when both halves are commands. Put a comma after a leading subordinate clause and none before a trailing one, and before a trailing "because" only when a negative main clause would otherwise read ambiguously. Put a comma before a trailing phrase only when the sentence means the same without it.
-11. When a second sentence completes or gives the content of the first, join them with a colon, and never close a bare noun phrase with a period, bold or not.
-12. When a sentence continues the one before it with a reason, an example, or the second half of the same act, join the two with a conjunction or a semicolon; split a sentence only when it makes two points.
-13. Do not announce what you are about to say; name the thing, and spend the words on the interesting branch while you cut the trivial one.
-14. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
-15. Give a sentence at most one negative word; state the event that happened as the main clause, cause first, joined to its consequence by "so".
-16. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
-17. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
-18. After "so", state the consequence as what happens, never as a closing negation.
-19. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
-20. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
-21. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
-22. When you offer two or more options, give each its own bullet.
-23. When you need an answer, end with one short question that includes your recommendation.
-24. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
-25. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
-26. Never use markdown tables in chat; use lists or a code block.
+Rules that quote Strunk's *The Elements of Style* (1918) keep his wording; a sentence after a quoted rule adds only what Strunk leaves out.
+
+1. Form the possessive singular of nouns with 's.
+2. In a series of three or more terms with a single conjunction, use a comma after each term except the last.
+3. Enclose parenthetic expressions between commas. Put a comma after a leading subordinate clause, before a trailing phrase or clause only when the sentence means the same without it, and before a trailing "because" only when a negative main clause would otherwise read ambiguously.
+4. Place a comma before "and" or "but" introducing an independent clause. Put no comma before a conjunction that joins two parts of one clause.
+5. Do not join independent clauses by a comma.
+6. Do not break sentences in two. When a second sentence completes or gives the content of the first, join them with a colon.
+7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.
+8. Use the active voice. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind an abstract noun with a verb of motion.
+9. Put statements in positive form. Give a sentence at most one negative word, and state a consequence as what happens, never as a closing negation.
+10. Omit needless words, such as an announcement of what you are about to say, a trivial branch, or a closing clause that is there for its ring; give a real fact in such a clause its own plain sentence.
+11. Avoid a succession of loose sentences.
+12. Express co-ordinate ideas in similar form.
+13. Keep related words together. If the last noun of the subject could be read as the subject of the main verb, restructure the sentence, and restore a dropped "that" where the reader could misattach the clause.
+14. In summaries, keep to one tense.
+15. Place the emphatic words of a sentence at the end.
+16. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
+17. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
+18. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
+19. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
+20. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
+21. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
+22. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
+23. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
+24. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
+25. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
+26. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
+27. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
+28. When you offer two or more options, give each its own bullet.
+29. When you need an answer, end with one short question that includes your recommendation.
+30. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
+31. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
+32. Never use markdown tables in chat; use lists or a code block.
 
 ## Global Skills Routing
 
