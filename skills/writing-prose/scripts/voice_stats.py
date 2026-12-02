@@ -65,6 +65,21 @@ HEDGED_COMPARISON = re.compile(r"\bthan\s+(?:it|they|this|that|you|one)\s+(?:mig
 INSTEAD_PIVOT = re.compile(r"\binstead\s*:|^Instead,", re.I)
 # A sentence that strings several instructions or clauses into one breath.
 STACKED_WORDS, STACKED_COMMAS = 30, 3
+# The opposite fault: a paragraph cut into short sentences that make one point,
+# or sentences that open the same way, where a conjunction or ";" would join them.
+CHOPPY_WORDS, CHOPPY_RUN = 13, 3
+
+
+def choppy(paragraph):
+    sents = sentences(paragraph)
+    run = 0
+    for i, s in enumerate(sents):
+        run = run + 1 if len(s.split()) < CHOPPY_WORDS else 0
+        if run >= CHOPPY_RUN:
+            return True
+        if i and s.lower().split()[:2] == sents[i - 1].lower().split()[:2]:
+            return True
+    return False
 MAXIM = re.compile(r"^(?:A|An|The|One)\s+\S+(?:\s+\S+){0,8}\s+is\s+(?:\S+\s*){1,6}\.$")
 BULLET = re.compile(r"\n[ \t]*(?:[*•-]|\d+[.)])[ \t]+")
 
@@ -118,6 +133,8 @@ def measure(text):
         "instead_pivots": [s for s in sents if INSTEAD_PIVOT.search(s)],
         "stacked_sentences": [s for s in sents if len(s.split()) >= STACKED_WORDS
                               and s.count(",") >= STACKED_COMMAS],
+        "choppy_runs": [p.strip() for p in re.split(r"\n\s*\n", text)
+                        if not BULLET.search("\n" + p) and choppy(p)],
     }
 
 
@@ -182,7 +199,9 @@ def main():
               ("hedged comparisons", "hedged_comparisons", "say what it does and what it misses"),
               ("instead pivots", "instead_pivots", "state the thing directly"),
               ("stacked sentences", "stacked_sentences",
-               "split into one instruction or one fact per sentence"))
+               "split into one instruction or one fact per sentence"),
+              ("choppy runs", "choppy_runs",
+               "join sentences that make one point with a conjunction or a semicolon"))
     for header, key, fix in tropes:
         print("\n%s (%d) -- trope, rewrite every one: %s:" % (header, len(m[key]), fix))
         for s in m[key]:

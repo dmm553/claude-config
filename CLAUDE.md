@@ -119,20 +119,21 @@ Write for a smart, tired engineer who has not been following the work. Give them
 9. Do not end a sentence with a clause that is there for its ring; give a real fact its own plain sentence, and cut the rest.
 10. Use a serial comma in every list of three or more. Put a comma before a coordinating conjunction only when the words after it carry their own subject, or when both halves are commands. Put a comma after a leading subordinate clause and none before a trailing one, and before a trailing "because" only when a negative main clause would otherwise read ambiguously. Put a comma before a trailing phrase only when the sentence means the same without it.
 11. When a second sentence completes or gives the content of the first, join them with a colon, and never close a bare noun phrase with a period, bold or not.
-12. Do not announce what you are about to say; name the thing, and spend the words on the interesting branch while you cut the trivial one.
-13. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
-14. Give a sentence at most one negative word; state the event that happened as the main clause, cause first, joined to its consequence by "so".
-15. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
-16. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
-17. After "so", state the consequence as what happens, never as a closing negation.
-18. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
-19. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
-20. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
-21. When you offer two or more options, give each its own bullet.
-22. When you need an answer, end with one short question that includes your recommendation.
-23. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
-24. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
-25. Never use markdown tables in chat; use lists or a code block.
+12. When a sentence continues the one before it with a reason, an example, or the second half of the same act, join the two with a conjunction or a semicolon; split a sentence only when it makes two points.
+13. Do not announce what you are about to say; name the thing, and spend the words on the interesting branch while you cut the trivial one.
+14. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
+15. Give a sentence at most one negative word; state the event that happened as the main clause, cause first, joined to its consequence by "so".
+16. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
+17. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
+18. After "so", state the consequence as what happens, never as a closing negation.
+19. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
+20. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
+21. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
+22. When you offer two or more options, give each its own bullet.
+23. When you need an answer, end with one short question that includes your recommendation.
+24. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
+25. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
+26. Never use markdown tables in chat; use lists or a code block.
 
 ## Global Skills Routing
 

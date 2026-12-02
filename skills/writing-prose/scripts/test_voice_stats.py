@@ -196,6 +196,24 @@ def main():
                  "word " * 35 + "end."):
         assert vs.measure(text)["stacked_sentences"] == [], text
 
+    # a paragraph of short sentences in a row, or of sentences opening the same
+    # way, reads as choppy; the paragraph is listed whole
+    choppy = ("So ask for proof for each claim. Proof is something you can check yourself. "
+              "It can be the words quoted from a page with its link. It can be a command "
+              "the assistant ran with what it printed. To give you proof, the assistant has "
+              "to do the checking.")
+    assert vs.measure(choppy)["choppy_runs"] == [choppy]
+    same_start = ("It can be the page that the search found on the first try today. "
+                  "It can be the command that the assistant ran with what it printed.")
+    assert vs.measure(same_start)["choppy_runs"] == [same_start]
+    for text in ("So ask for proof for each claim: words quoted from a page with its link or a "
+                 "command the assistant ran with what it printed. Proof is something you can "
+                 "check yourself, and to give it to you the assistant has to do the checking first.",
+                 "Short one. Short two.\n\nShort three. Then a much longer sentence that carries "
+                 "the paragraph's point to its end.",
+                 "- one item\n- two item\n- three item"):
+        assert vs.measure(text)["choppy_runs"] == [], text
+
     m = vs.measure("Alpha — beta — gamma.")
     assert m["em_dashes"] == 2, m
     # an unknown band name must be a clear refusal, not a traceback
@@ -219,7 +237,7 @@ def main():
         assert "\n  A row holds the total." in listing("hold candidates (1)"), proc
         assert "\n  Check it where a mistake would cost you." in listing("stakes tails (1)"), proc
         for header in ("personified impressions (0)", "hedged comparisons (0)",
-                       "instead pivots (0)", "stacked sentences (0)"):
+                       "instead pivots (0)", "stacked sentences (0)", "choppy runs (1)"):
             assert header in proc.stdout, header
         proc = subprocess.run([sys.executable, os.path.join(HERE, "voice_stats.py"),
                                path, "--band", "bogus=1:2"],
