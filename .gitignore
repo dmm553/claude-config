@@ -12,6 +12,25 @@
 !/statusline-command.sh
 !/statusline-command.test.sh
 
+# Agents, hook scripts, and the cloud installer, named one file at a time.
+!/agents/
+!/agents/cold-reviewer.md
+!/agents/searcher.md
+!/scripts/
+!/scripts/agent_cap_warning.py
+!/scripts/agent_usage.py
+!/scripts/context_ceiling.py
+!/scripts/worktree_create.py
+!/scripts/test_agent_cap_warning.py
+!/scripts/test_agent_usage.py
+!/scripts/test_context_ceiling.py
+!/scripts/test_worktree_create.py
+!/cloud/
+!/cloud/CLAUDE-environment.md
+!/cloud/install.py
+!/cloud/settings.json
+!/cloud/test_install.py
+
 # Skills, named one directory at a time. The two lines above the list make the
 # directories traversable; without them every negation below is dead, because
 # git will not descend into a directory that is still excluded. A skill is

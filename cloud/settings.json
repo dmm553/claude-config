@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "SubagentStop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"$HOME/.claude/scripts/agent_cap_warning.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 -I \"$HOME/.claude/scripts/context_ceiling.py\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$HOME/.claude/scripts/worktree_create.py\"",
+            "timeout": 60,
+            "statusMessage": "Creating worktree in .worktrees"
+          }
+        ]
+      }
+    ]
+  }
+}
