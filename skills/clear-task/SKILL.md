@@ -31,7 +31,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 1. Objective
 
 1. State the overall task and what done looks like, in one or two sentences in the operator's terms, with no recap of how the session got here.
-2. If the session had several goals, list each and mark it complete or in-flight.
+2. If this session had several goals, list each and mark it complete or in-flight. Carry no goal of an earlier session.
 3. Name the one task this prompt continues, with its issue id if it has one, in the first line.
 4. List every other issue, card, or topic the session touched under "Mentioned, not ours", one line each.
 5. If the session held something back as a later slice of this work, file it as a bd card or a line in the look-ahead sketch before writing, name the card in §4, and never list it under "Mentioned, not ours".
@@ -46,6 +46,8 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 4. Where this session never ran a command, say so instead of filling the gap.
 5. Re-run nothing to fill this section in.
 6. Reconcile every §3 "done" claim against this section, and label one with no command output behind it unverified rather than probing it into shape.
+7. Quote the one line of output that proves each claim, and point to the notes file, card, or log for the rest.
+8. Carry no earlier session's state lines or completed work; name the commit the work now stands on in one line instead.
 
 ## 3. Completed work (each item reconciled against §2)
 
@@ -56,17 +58,20 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 4. Decisions, constraints, and dead-ends
 
 1. Record the decisions made this session with their reasons, the constraints discovered, and the dead-ends tried with why they failed.
-2. Tag each item `verified`, naming the probe, command, or query, the directory it ran from, and enough of its output that the claim stands alone, or `hypothesis:` for everything else, however obvious it feels.
+2. Tag each item `verified`, naming the probe, command, or query, the directory it ran from, and the one line of its output that proves the claim, or `hypothesis:` for everything else, however obvious it feels.
 3. Split an observation from the explanation drawn from it before tagging, and give each its own line and tag.
 4. Write a known failure in the current Jira issue's own work as needing a card cut by `spec-task`, placed in §8 ahead of new work, never as an inherited `hypothesis:`.
-5. Record a dead-end against the tool, call, or path that failed, never as a ban on the class of evidence it served, and name any other route to the same evidence.
+5. Record a dead-end against the tool, call, or path that failed, never as a ban on the class of evidence it served, and name any other route to the same evidence. Carry an inherited dead-end about the repository's tools, such as a build, test, or tracker command, unless the project's CLAUDE.md already has it; drop one about an approach to work that is finished.
 6. Never record an unrun check as a decision, whatever it defers to; put it in §8 as a step with its command, or in §10 as a blocker naming what stops it.
 7. Put anything the operator approved, such as a design, a layout, or a scope, here in their terms with the time of approval, stated in full, never as a clause inside a §8 step.
 8. When the operator says a card's work is applied, merged, or working, write `Decision (operator, <timestamp>, "<their words>")` naming each card it covers as accepted, and put nothing in §10 asking them to accept those cards.
 9. Label a decision "operator" only beside their own words, as `Decision (operator, <timestamp>, "<their words>")`. Label a choice the agent reached, even one they let stand, `Decision (Claude, <session>)` with its reason.
 10. For a carried-forward operator decision with no quote, search their turns for one, and relabel it as Claude's where none turns up.
-11. For every decision in the opening prompt, do one of three things and say which in one line: carry it forward word for word (after the search above for an unquoted `operator` label); record it in the project's design documents and point to the file; or strike it, naming what replaced it or who withdrew it. A shorter restatement is none of the three.
+11. For every decision in the opening prompt that the rules below on documented, agent, and session decisions do not drop, do one of three things and say which in one line: carry it forward word for word (after the search above for an unquoted `operator` label); record it in the project's design documents and point to the file; or strike it, naming what replaced it or who withdrew it. A shorter restatement is none of the three.
 12. When an operator decision applied only to one mode or phase, such as rapid mode or one slice, write that scope beside its quote, and strike the decision once that mode or phase has ended.
+13. Where the project's design documents, spec, CLAUDE.md, or a card already have a decision, drop its line from the handoff, and list the document once in §9.
+14. Carry an inherited `Decision (Claude)` only while an open step, card, or question in §8 or §10 depends on it; otherwise drop it with no line.
+15. Record a choice the agent made about the session itself, such as when to hand off, where the handoff goes, or which model the loop runs on, only where it tells the next session to do something, and then as a §8 step or a §9 setup line, never as a decision.
 
 ## 5. Principles the operator highlighted
 
@@ -82,6 +87,8 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 2. Split what was measured from what was concluded, tagged separately, as in §4.
 3. If nothing rose to significant, write `None`.
 4. Never record a code defect here; fix it, or file it as a card named in §4.
+5. Carry an inherited learned item that is a technique or a tool behavior still in use, unless the project's CLAUDE.md or a skill already has it, and drop one about finished work.
+6. Keep this session's items and the carried ones in one list, with no heading or label per session.
 
 ## 7. Credentials and test access
 
@@ -109,7 +116,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 9. Pointers (paths, links, skills, commands, environment)
 
 1. List each path with the greppable identifier inside it that the work turns on, never a line number, taken from what this session opened; mark a recalled path nothing touched `hypothesis:`.
-2. List the links: PR, ticket, design doc, and relevant chat.
+2. List the links: PR, ticket, design doc, and relevant chat, and each design document that has a decision §4 dropped, once per file.
 3. List no skills to load first; name each skill in the step it owns.
 4. List the setup to reach a working state: workspace directory, `eval "$(direnv export bash)"`, test command, and dev-server port.
 5. Name the environment or workspace, and any secret or environment switch in effect.
@@ -157,7 +164,9 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
    - Is each item the operator said they do not care about struck in their words, rather than turned into a new open question?
    - Does §1 name exactly one task with its issue id, and does every other issue id in §1–§11 appear under "Mentioned, not ours"?
    - Does the artifact match what §0 settled?
-   - Going through the opening prompt item by item, which decisions, directives, and questions have been carried, recorded, or struck, and which dropped or shortened? Write the list out, comparing against the inherited text, not memory.
+   - Going through the opening prompt item by item, which decisions, directives, and questions have been carried, recorded, struck, or dropped under §4's rules for documented and agent decisions, and which dropped or shortened without one? Write the list out, comparing against the inherited text, not memory.
+   - Which line belongs to an earlier session's goal, state, or completed work, records a choice about the session itself, or quotes more output than the one line that proves it? Cut it.
+   - Is the prompt longer than the one this session opened on? Name what grew, and run §2, §4, and §6's carry rules on it again.
    - Which term did a session coin that the operator never used? Define it plainly at its first appearance in the response and again in the block, or replace it with plain words.
    - Outside a direct quotation, which sentence, inherited lines included, uses a pronoun for a person, "you", or "I" instead of "the agent" or "the operator"?
 2. Integrate every gap into its section, never into the prompt, and proceed to §13 only when the questions surface nothing new.
@@ -194,8 +203,8 @@ Operating principles the operator set (follow these over your own
 instincts):
 <from §5>
 
-Learned this session (tags intact — `verified` names the probe,
-`hypothesis:` does not):
+Learned (tags intact — `verified` names the probe, `hypothesis:` does
+not):
 <from §6>
 
 Credentials / test access (literal test values only; name real resources):
