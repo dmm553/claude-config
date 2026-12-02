@@ -214,6 +214,24 @@ def main():
                  "- one item\n- two item\n- three item"):
         assert vs.measure(text)["choppy_runs"] == [], text
 
+    # a connecting word may open one paragraph; the second paragraph it opens is listed
+    formula = ("An assistant writes tests that pass.\n\nSo a passing test proves little.\n\n"
+               "Then break the code on purpose.\n\nSo ask for the expected answers first.")
+    assert vs.measure(formula)["repeated_openers"] == ["So ask for the expected answers first."]
+    twins = "The test passes.\n\nThe code is wrong."
+    assert vs.measure(twins)["repeated_openers"] == ["The code is wrong."]
+    # markup around the first word does not hide it
+    assert vs.measure("**So** one.\n\nA two.\n\nSo three.")["repeated_openers"] == ["So three."]
+    # a heading starts a new section, even with no blank line under it
+    assert vs.measure("## One\nSo one.\n\nSo two.")["repeated_openers"] == ["So two."]
+    # bullets, a bare dash, and a word repeated two paragraphs later are not listed
+    for text in ("The test passes.\n\nA change breaks it.\n\nThe code is wrong.",
+                 "1. So one\n\n1. So two",
+                 "## One\n\nSo one.\n\n## Two\n\nSo two.",
+                 "## One\nSo one.\n\n## Two\nSo two.",
+                 "—\n\n— a dash."):
+        assert vs.measure(text)["repeated_openers"] == [], text
+
     m = vs.measure("Alpha — beta — gamma.")
     assert m["em_dashes"] == 2, m
     # an unknown band name must be a clear refusal, not a traceback

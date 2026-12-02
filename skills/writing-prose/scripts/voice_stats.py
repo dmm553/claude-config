@@ -80,6 +80,35 @@ def choppy(paragraph):
         if i and s.lower().split()[:2] == sents[i - 1].lower().split()[:2]:
             return True
     return False
+
+
+# A connecting word that opens one paragraph after another becomes a formula.
+CONNECTORS = {"so", "then", "but", "and", "also", "yet", "still", "now", "next",
+              "however", "instead", "again", "therefore", "thus", "finally"}
+
+
+HEADING = re.compile(r"#{1,6}\s")
+
+
+def repeated_openers(text):
+    listed, previous, used = [], None, set()
+    for p in (p.strip() for p in re.split(r"\n\s*\n", text)):
+        if not p or BULLET.search("\n" + p):
+            continue
+        if HEADING.match(p):
+            previous, used = None, set()
+            p = p.partition("\n")[2].strip()
+            if not p:
+                continue
+        word = re.sub(r"^\W+|\W+$", "", p.split()[0]).lower()
+        if word and (word == previous or word in used):
+            listed.append(p)
+        previous = word
+        if word in CONNECTORS:
+            used.add(word)
+    return listed
+
+
 MAXIM = re.compile(r"^(?:A|An|The|One)\s+\S+(?:\s+\S+){0,8}\s+is\s+(?:\S+\s*){1,6}\.$")
 BULLET = re.compile(r"\n[ \t]*(?:[*•-]|\d+[.)])[ \t]+")
 
@@ -135,6 +164,7 @@ def measure(text):
                               and s.count(",") >= STACKED_COMMAS],
         "choppy_runs": [p.strip() for p in re.split(r"\n\s*\n", text)
                         if not BULLET.search("\n" + p) and choppy(p)],
+        "repeated_openers": repeated_openers(text),
     }
 
 
@@ -201,7 +231,9 @@ def main():
               ("stacked sentences", "stacked_sentences",
                "split into one instruction or one fact per sentence"),
               ("choppy runs", "choppy_runs",
-               "join sentences that make one point with a conjunction or a semicolon"))
+               "recast sentences that make one point as one sentence"),
+              ("repeated openers", "repeated_openers",
+               "open the paragraph with its topic sentence, or with a different word"))
     for header, key, fix in tropes:
         print("\n%s (%d) -- trope, rewrite every one: %s:" % (header, len(m[key]), fix))
         for s in m[key]:

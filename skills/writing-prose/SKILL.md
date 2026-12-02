@@ -60,6 +60,7 @@ Every tier runs this on its finished text.
    - An instead pivot, such as "Ask for X instead:" or "Instead, …": state the thing directly.
    - A stacked sentence, 30 words or more with three or more commas: split it into one instruction or one fact per sentence.
    - A choppy run, a paragraph with three short sentences in a row or two that open with the same words: recast the sentences that make one point as one sentence with a subordinate clause or a semicolon.
+   - A repeated opener, a paragraph that starts with the same word as the paragraph before, or with a connecting word an earlier paragraph in its section already used: open it with its topic sentence, or with a different word.
 5. If the operator calls a phrasing AI-written and the script did not list it, then add a pattern for it to `scripts/voice_stats.py` with a test that quotes their example.
 6. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
 7. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.
