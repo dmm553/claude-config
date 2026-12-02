@@ -49,6 +49,22 @@ COMMA_CANDIDATE = re.compile(r",\s+(?:for|and|nor|but|or|yet|so|because|since)\b
 # always a preposition, and "nor" because the verb comes before its subject.
 MISSING_COMMA = re.compile(r"(?<!,)\s(?:and|but|or|so|yet)\s+(?:a|an|the|this|that|these|those|each|every|its|his|her|their|our|my|your|i|you|he|she|it|we|they)\b", re.I)
 HOLD = re.compile(r"\b(?:hold|holds|holding|held)\b", re.I)
+# Tropes: phrasings a reader spots as machine-written. A stakes tail waves at
+# unnamed consequences in place of naming the case.
+STAKES_TAIL = re.compile(r"\b(?:where|when|whenever|if)\b[^.;:]{0,40}?\b(?:(?:would|could|will|might)\s+cost|"
+                         r"costs?\s+(?:you|us|them)|(?:it|that|this)\s+(?:really\s+)?(?:counts|matters))\b", re.I)
+# A text that "reads as if" or "makes it look" something, in place of saying who
+# believes what.
+PERSONIFIED = re.compile(r"\b(?:reads?|looks?|sounds?|feels?|seems?)\s+(?:as\s+(?:if|though)|like)\b|"
+                         r"\breads?\s+as\s+(?:more|less)\b|\bcomes?\s+across\s+as\b|"
+                         r"\bmakes?\s+(?:it|them|this|that)\s+(?:read|look|sound|feel|seem)\b", re.I)
+# "Helps less than it seems": a comparison against an impression nobody stated.
+HEDGED_COMPARISON = re.compile(r"\bthan\s+(?:it|they|this|that|you|one)\s+(?:might\s+|would\s+|may\s+)?"
+                               r"(?:seems?|looks?|sounds?|appears?|think|expect|imagine)\b", re.I)
+# A pivot that sets up a reveal: "Ask for X instead: ..." or "Instead, ...".
+INSTEAD_PIVOT = re.compile(r"\binstead\s*:|^Instead,", re.I)
+# A sentence that strings several instructions or clauses into one breath.
+STACKED_WORDS, STACKED_COMMAS = 30, 3
 MAXIM = re.compile(r"^(?:A|An|The|One)\s+\S+(?:\s+\S+){0,8}\s+is\s+(?:\S+\s*){1,6}\.$")
 BULLET = re.compile(r"\n[ \t]*(?:[*•-]|\d+[.)])[ \t]+")
 
@@ -96,6 +112,12 @@ def measure(text):
         "punchlines": [s for s in sents if PUNCHLINE.search(s)],
         "so_negations": [s for s in sents if SO_NEGATION.search(s)],
         "hold_candidates": [s for s in sents if HOLD.search(s)],
+        "stakes_tails": [s for s in sents if STAKES_TAIL.search(s)],
+        "personified_impressions": [s for s in sents if PERSONIFIED.search(s)],
+        "hedged_comparisons": [s for s in sents if HEDGED_COMPARISON.search(s)],
+        "instead_pivots": [s for s in sents if INSTEAD_PIVOT.search(s)],
+        "stacked_sentences": [s for s in sents if len(s.split()) >= STACKED_WORDS
+                              and s.count(",") >= STACKED_COMMAS],
     }
 
 
@@ -155,6 +177,16 @@ def main():
           " contains:" % len(m["hold_candidates"]))
     for s in m["hold_candidates"]:
         print("  " + s)
+    tropes = (("stakes tails", "stakes_tails", "name the case, or cut the clause"),
+              ("personified impressions", "personified_impressions", "say who believes what"),
+              ("hedged comparisons", "hedged_comparisons", "say what it does and what it misses"),
+              ("instead pivots", "instead_pivots", "state the thing directly"),
+              ("stacked sentences", "stacked_sentences",
+               "split into one instruction or one fact per sentence"))
+    for header, key, fix in tropes:
+        print("\n%s (%d) -- trope, rewrite every one: %s:" % (header, len(m[key]), fix))
+        for s in m[key]:
+            print("  " + s)
     print("\ncomma candidates (%d) -- mark each keep or cut with the CLAUDE.md"
           " comma rule that allows it:" % len(m["comma_candidates"]))
     for s in m["comma_candidates"]:

@@ -148,6 +148,54 @@ def main():
                  "Salt and theory both mattered."):
         assert vs.measure(text)["missing_comma_candidates"] == [], text
 
+    # tropes: phrasings a reader spots as machine-written, each listed for a rewrite
+    for text in ("Open the log yourself where a mistake would cost you.",
+                 "Pick a task you would act on, where a wrong answer would cost you something.",
+                 "Check the numbers when it matters.",
+                 "Read the contract where it really counts."):
+        assert vs.measure(text)["stakes_tails"] == [text], text
+    for text in ("The plan costs ten dollars.",
+                 "Check where the cost is.",
+                 "If the order matters, sort it first.",
+                 "If the counts differ, stop."):
+        assert vs.measure(text)["stakes_tails"] == [], text
+
+    for text in ("The answer reads as if someone checked it.",
+                 "A longer explanation makes it read as more certain.",
+                 "The report sounds like a lawyer wrote it.",
+                 "The page feels as though nobody tested it.",
+                 "The summary comes across as confident."):
+        assert vs.measure(text)["personified_impressions"] == [text], text
+    for text in ("The parser reads the file as text.",
+                 "It reads every line.",
+                 "Add a note like this one."):
+        assert vs.measure(text)["personified_impressions"] == [], text
+
+    for text in ("A list of sources helps less than it seems.",
+                 "The fix is harder than it looks.",
+                 "It takes longer than you might think.",
+                 "The gap is smaller than it appears."):
+        assert vs.measure(text)["hedged_comparisons"] == [text], text
+    for text in ("It ran faster than it did yesterday.",
+                 "The fix is harder than the first one."):
+        assert vs.measure(text)["hedged_comparisons"] == [], text
+
+    for text in ("Ask for the log line instead: the time and the message.",
+                 "Instead, ask for the log."):
+        assert vs.measure(text)["instead_pivots"] == [text], text
+    for text in ("Run it instead.",
+                 "Ask for the log line."):
+        assert vs.measure(text)["instead_pivots"] == [], text
+
+    stacked = ("Ask for the log beside each step, such as the time, the command, and its output, "
+               "read the run one step at a time, down to each flag inside a command, and "
+               "rerun the step yourself where a mistake would cost you.")
+    assert vs.measure(stacked)["stacked_sentences"] == [stacked]
+    for text in ("Ask for the log of each step, and doubt what passes for a log.",
+                 "Bring a pen, a pad, a ruler, and a laptop.",
+                 "word " * 35 + "end."):
+        assert vs.measure(text)["stacked_sentences"] == [], text
+
     m = vs.measure("Alpha — beta — gamma.")
     assert m["em_dashes"] == 2, m
     # an unknown band name must be a clear refusal, not a traceback
@@ -157,7 +205,8 @@ def main():
     fd2, listed = tempfile.mkstemp(suffix=".txt")
     with os.fdopen(fd2, "w") as fh:
         fh.write("It shows the number, or how many records it has. It stopped but it left a note. "
-                 "The cache expired, so nothing is reused. A row holds the total.")
+                 "The cache expired, so nothing is reused. A row holds the total. "
+                 "Check it where a mistake would cost you.")
     try:
         proc = subprocess.run([sys.executable, os.path.join(HERE, "voice_stats.py"), listed],
                               capture_output=True, text=True)
@@ -168,6 +217,10 @@ def main():
         listing = lambda header: proc.stdout.split(header)[1].split("\n\n")[0]
         assert "\n  The cache expired, so nothing is reused." in listing("so negations (1)"), proc
         assert "\n  A row holds the total." in listing("hold candidates (1)"), proc
+        assert "\n  Check it where a mistake would cost you." in listing("stakes tails (1)"), proc
+        for header in ("personified impressions (0)", "hedged comparisons (0)",
+                       "instead pivots (0)", "stacked sentences (0)"):
+            assert header in proc.stdout, header
         proc = subprocess.run([sys.executable, os.path.join(HERE, "voice_stats.py"),
                                path, "--band", "bogus=1:2"],
                               capture_output=True, text=True)

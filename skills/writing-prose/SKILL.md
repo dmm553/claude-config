@@ -49,13 +49,20 @@ Every tier runs this on its finished text.
 1. Save the text to a file in the scratchpad and run `python3 scripts/voice_stats.py <file>`.
 2. Mark each maxim candidate, silent tail, closing verb, punchline, and comma candidate keep or cut, and fix every one you cut.
 3. Rewrite every so negation and every hold candidate whose sense is "contains" yourself, as part of the revision, without listing them for the reader.
-4. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
-5. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.
-6. Replace a closing verb such as "settled" or "resolved" with the act, such as "nobody has checked".
-7. Cut a punchline, a clause tacked on with ", and" that ends on a negative count or an absence, from a title, a headline, or an opening sentence.
-8. Mark a comma candidate keep only by naming the CLAUDE.md comma rule that allows it.
-9. Mark each missing comma candidate add when the words after the conjunction carry a subject of their own, and leave otherwise.
-10. Report a band the script says you missed in one line with the reason you kept the text, or rewrite until it lands; on short text, ignore the bands.
+4. Rewrite every sentence the script lists as a trope in plain words, and never mark one keep:
+   - A stakes tail, such as "where a mistake would cost you" or "when it matters": name the case, or cut the clause.
+   - A personified impression, such as "the answer reads as if someone checked it": say who believes what.
+   - A hedged comparison, such as "helps less than it seems": say what the thing does and what it misses.
+   - An instead pivot, such as "Ask for X instead:" or "Instead, …": state the thing directly.
+   - A stacked sentence, 30 words or more with three or more commas: split it into one instruction or one fact per sentence.
+5. If the operator calls a phrasing AI-written and the script did not list it, then add a pattern for it to `scripts/voice_stats.py` with a test that quotes their example.
+6. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
+7. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.
+8. Replace a closing verb such as "settled" or "resolved" with the act, such as "nobody has checked".
+9. Cut a punchline, a clause tacked on with ", and" that ends on a negative count or an absence, from a title, a headline, or an opening sentence.
+10. Mark a comma candidate keep only by naming the CLAUDE.md comma rule that allows it.
+11. Mark each missing comma candidate add when the words after the conjunction carry a subject of their own, and leave otherwise.
+12. Report a band the script says you missed in one line with the reason you kept the text, or rewrite until it lands; on short text, ignore the bands.
 
 ## Answer each sentence rule in writing
 
