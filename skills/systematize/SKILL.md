@@ -1,6 +1,6 @@
 ---
 name: systematize
-description: Turns work you have repeated into machinery, and keeps the skill library from growing past the point where the model stops finding things. Covers the whole lifecycle — deciding between a script and a skill, where a script lives and when to extend an existing one rather than write another, creating a skill (including a task-shaped one that forces an ordered response as proof the rules were followed), extending one, merging two, and retiring one — plus the slot pattern that lets a global skill reach project-specific mechanics without naming them. Use when a workflow keeps recurring, when something done by hand three times should become a script, when asked to capture or save something as a skill, when a skill is outdated or wrong, when two skills overlap, or when the library needs pruning.
+description: Turns work you have repeated into machinery. Covers the whole lifecycle — deciding between a script and a skill, where a script lives and when to extend an existing one rather than write another, creating a skill (including a task-shaped one that forces an ordered response as proof the rules were followed), extending one, merging two, and retiring one — plus the slot pattern that lets a global skill reach project-specific mechanics without naming them. Use when a workflow keeps recurring, when something done by hand three times should become a script, when asked to capture or save something as a skill, when a skill is outdated or wrong, when two skills overlap, or when the library needs pruning.
 ---
 
 ## When this fires
@@ -181,12 +181,6 @@ find ~/.claude/plugins -maxdepth 8 -ipath "*<skill>*" -name SKILL.md 2>/dev/null
 2. Delete the directory and the routing row, and grep for the name across skills and CLAUDE.md files.
 3. Prefer retiring to keeping a skill "in case".
 4. Delete a reference file once no skill body or other reference points at it.
-
-## The cap
-
-1. Keep the global set at about two dozen skills, because each new skill makes the model pick the wrong one more often.
-2. Merge or retire a global skill in the same change as any addition that would pass the cap.
-3. Count project skills against their own repository, not the global set.
 
 ## What makes a good skill
 
