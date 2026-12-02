@@ -79,6 +79,13 @@ You enumerate what you checked BEFORE writing conclusions.
 
 A `hypothesis:` line is for a claim you cannot check in this session. If one command, one query, or one file read would check it, run that and report what it showed.
 
+## Research, and When to Ask Me
+
+1. When I ask you to research something, rank sources in this order and give each cited source its rank: replicated research, peer-reviewed research, other research, related projects and blog posts, and comments.
+2. Name each rank you searched and found nothing in.
+3. If the research leaves a choice open, decide whether a configuration setting or option can carry it or whether I have to choose.
+4. If I have to choose, set that task aside, finish every other task in the current batch that you can, and then ask all the held questions together. "Stop on blockers" stops the blocked task, not the batch.
+
 ## Stop Only the Process You Started
 
 Other sessions run servers with the same command line as yours, often from a sibling worktree. So stop a server, a watcher, or any other long-running process only by its PID: the one you recorded when you started it, or the one listening on the port you chose (`lsof -tiTCP:<port> -sTCP:LISTEN`). Never stop one with `pkill -f`, `killall`, or `pkill -n` on a command-line pattern, however narrow the pattern looks.
