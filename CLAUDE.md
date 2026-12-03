@@ -85,6 +85,7 @@ A `hypothesis:` line is for a claim you cannot check in this session. If one com
 2. Name each rank you searched and found nothing in.
 3. If the research leaves a choice open, decide whether a configuration setting or option can carry it or whether I have to choose.
 4. If I have to choose, set that task aside, finish every other task in the current batch that you can, and then ask all the held questions together. "Stop on blockers" stops the blocked task, not the batch.
+5. Wherever I let you make design decisions yourself, research each one first in the order above, with best practices and what the largest comparable products do after research, and record the source beside the decision. Ask me only when the search finds no guidance, and never decide from your own taste.
 
 ## Stop Only the Process You Started
 
