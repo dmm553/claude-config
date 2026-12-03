@@ -164,11 +164,18 @@ def main():
                  "A longer explanation makes it read as more certain.",
                  "The report sounds like a lawyer wrote it.",
                  "The page feels as though nobody tested it.",
-                 "The summary comes across as confident."):
+                 "The summary comes across as confident.",
+                 "None of the tests tried $50, the one total where the change shows.",
+                 "The fix shows when you reload.",
+                 "The new heading reads well."):
         assert vs.measure(text)["personified_impressions"] == [text], text
     for text in ("The parser reads the file as text.",
                  "It reads every line.",
-                 "Add a note like this one."):
+                 "Add a note like this one.",
+                 "Check what the capture shows.",
+                 "The log shows where the change landed.",
+                 "The bug shows up when you reload.",
+                 "## What the simulation shows\n\nIn round 1, the assistant said so."):
         assert vs.measure(text)["personified_impressions"] == [], text
 
     for text in ("A list of sources helps less than it seems.",

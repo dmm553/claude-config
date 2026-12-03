@@ -53,10 +53,14 @@ HOLD = re.compile(r"\b(?:hold|holds|holding|held)\b", re.I)
 # unnamed consequences in place of naming the case.
 STAKES_TAIL = re.compile(r"\b(?:where|when|whenever|if)\b[^.;:]{0,40}?\b(?:(?:would|could|will|might)\s+cost|"
                          r"costs?\s+(?:you|us|them)|(?:it|that|this)\s+(?:really\s+)?(?:counts|matters))\b", re.I)
-# A text that "reads as if" or "makes it look" something, in place of saying who
-# believes what.
+# A text that "reads as if", "reads well", or "makes it look" something, or a
+# change that "shows" with no object, in place of saying who sees or believes what.
 PERSONIFIED = re.compile(r"\b(?:reads?|looks?|sounds?|feels?|seems?)\s+(?:as\s+(?:if|though)|like)\b|"
                          r"\breads?\s+as\s+(?:more|less)\b|\bcomes?\s+across\s+as\b|"
+                         r"\b(?:where|when|whenever|until|once)\s+(?:\S+\s+){1,4}?shows?(?=\s*[.,;:)]|\s*$)|"
+                         r"\bshows?(?=[ \t]+(?:when|whenever|once|after|in|on)\b)|"
+                         r"\b(?:reads?|shows?)\s+(?:well|badly|clearly|cleanly|clean|better|worse|naturally|"
+                         r"fine|smoothly|awkwardly|plainly)\b|"
                          r"\bmakes?\s+(?:it|them|this|that)\s+(?:read|look|sound|feel|seem)\b", re.I)
 # "Helps less than it seems": a comparison against an impression nobody stated.
 HEDGED_COMPARISON = re.compile(r"\bthan\s+(?:it|they|this|that|you|one)\s+(?:might\s+|would\s+|may\s+)?"
