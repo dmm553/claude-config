@@ -1,6 +1,6 @@
 ---
 name: demo-task
-description: Closes a finished slice — runs every proof command to find where it actually stands, assembles a demo the operator can reproduce and operate themselves, takes their feedback verbatim, carries a rapid mode the operator switches on to pause the proof commands and captures while they try ideas and switches off by approving, shows a slice of only prose or infrastructure as code as its full diff for the operator to review, closes the cards they accepted and leaves the rest demoable, then writes whatever their feedback decided about the product into the design documents before handing to `spec-task`. Use when a slice is finished, when asked to demo what was built, or to review how a slice landed — "demo this slice", "show me S2", "close out this iteration". Does not decide or size what comes next; that is `spec-task`, which it hands to.
+description: Closes a finished slice — runs every proof command to find where it actually stands, walks the demo itself and reports every step for the operator to judge, takes their feedback verbatim, carries a rapid mode the operator switches on to pause the proof commands and captures while they try ideas and switches off by approving, shows a slice of only prose or infrastructure as code as its full diff for the operator to review, closes the cards they accepted and leaves the rest demoable, then writes whatever their feedback decided about the product into the design documents before handing to `spec-task`. Use when a slice is finished, when asked to demo what was built, or to review how a slice landed — "demo this slice", "show me S2", "close out this iteration". Does not decide or size what comes next; that is `spec-task`, which it hands to.
 ---
 
 # demo-task — the slice is shown, the feedback is recorded
@@ -114,7 +114,7 @@ Story: As a <person who uses the product>, I can <what they can do>.
 11. Capture the whole page (`fullPage` true, no `uid`) unless the step is about one element, and open every capture with Read before sending it, comparing the image, never the page text.
 12. To find what to click, read only the region the step works in, such as with `evaluate_script`, never a whole-page snapshot.
 13. Where a capture and its "check after" text disagree, fix the step or send the product back to build as [references/driving-rules.md](references/driving-rules.md) says, and post nothing until they agree.
-14. Print the steps in full in the message that posts the demo; keep the file on disk as the walk's record, unsent.
+14. Print the steps in full in the message that posts the demo, with each step's capture or command output beside its "check after" text; keep the file on disk as the walk's record, unsent.
 15. Start whatever the demo needs yourself, such as a build and a server, give the operator what they open with the server's PID, and leave it running until they answer. Where a step restarts the app, tell them to type "restart" and restart it yourself.
 16. Where a step needs setup a phone cannot do, do it yourself, show the evidence it is in place, and hand the operator only the test on the phone.
 17. Before posting, set each answer the operator gave during the spec, as quoted in cards and design documents, beside the captures, and say whether a capture shows the build matching it.
@@ -138,7 +138,7 @@ Story: As a <person who uses the product>, I can <what they can do>.
 spec -> build -> DEMO
 ```
 
-10. Ask for one thing: that the operator work the demo themselves and say what is wrong with it. Give them what Section 3's record says they act on, the command or the thing to open, and ask them to close any link of the chain that went unproven.
+10. Ask for one thing: whether the operator accepts the slice from the walk you report, or what is wrong with it. Never ask them to work the demo themselves; hand them a command or a thing to open only where a step needs something you cannot do, such as an interactive session, a sign-in, or a phone, and ask them to close any link of the chain that went unproven.
 11. Before handing over a link, run any local tool that would check it, such as `pdftoppm` with a pixel diff; if you still hand it over, write "the walk did not check this" against it and give no reason it ought to pass.
 12. Name the two or three things worth looking at, never ask what they would like to do next, and put the ask last.
 13. Before asking the operator anything about how the product behaves, search the design documents for the answer, including questions from a handoff, your own, and ones raised while answering feedback; check each oddity they ask about the same way. Where the documents answer it, quote the line and drop the question.
@@ -176,6 +176,7 @@ spec -> build -> DEMO
 3. Before staging the closes, run `bd export -o .beads/issues.jsonl`; in a git worktree, skip it, and you are in one when `bd where` prints a directory outside the current checkout.
 4. Close the cards the operator's acceptance names, whether they worked the demo or judged the captures, and never on the absence of a complaint.
 5. Name any card still `open` or `in_progress` as not shipped in this slice, and leave it where it is.
+6. Once the operator has accepted the slice, merge its branch into main locally, run the full test suite on main, and report the result before Section 7; push nothing.
 
 ## 6. What the feedback changed
 
