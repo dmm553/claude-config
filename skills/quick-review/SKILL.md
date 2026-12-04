@@ -9,7 +9,7 @@ description: Fast single-agent code review in nine structured angle passes, each
 
 ## Orchestrator guidance
 
-1. Run the review in the session that wrote the change, never in a subagent, because that session holds the mission, the card, and the decisions behind the diff.
+1. Run the review in the session that wrote the change, never in a subagent, because that session holds the mission, the card, and the decisions behind the diff. The one exception is the challenger in the **Challenge gate**, which attacks a finding this session already made and runs no review of its own.
 2. Do not pre-select angles; the checklists below and the files the **Conditional angles** table calls for decide them. If a concern recurs across sessions, fix this skill.
 
 ## Workflow
@@ -20,7 +20,7 @@ description: Fast single-agent code review in nine structured angle passes, each
 3. **State Mission** in one sentence. Leave security to `security-review`, except input validation (4.24, in [details/outside-formats.md](details/outside-formats.md)); `writing-code` says which diffs owe one.
 4. **Check the requirement.** Find the issue, card, or spec the diff serves and check the diff against each acceptance criterion, reading [details/00-requirement.md](details/00-requirement.md) now for the method.
 5. **Run the 9 passes.** Before Pass 1, read every file the **Conditional angles** table calls for. In each pass, walk every live named angle and resolve it to one of the three dispositions. Write each pass to the notes file as it finishes, per "Record each pass as it finishes".
-6. **Classify** each candidate through the gates in order: Screen, Yes-to-any, Destructive-recommendation, and Author-acknowledged deviation.
+6. **Classify** each candidate through the gates in order: Screen, Yes-to-any, Challenge, Destructive-recommendation, and Author-acknowledged deviation.
 7. **Output** per the template, printed in the session after any Evidence block CLAUDE.md asks for, never folded into it.
 
 ### Record each pass as it finishes
@@ -448,6 +448,11 @@ description: Fast single-agent code review in nine structured angle passes, each
 
 2. Never make a missing test for a constant a finding, symmetry with siblings included: `spec-task`, "If a requirement concerns a constant of any kind".
 3. If the answer is yes on at least one axis, then recommend the fix. Define the axes here only; `writing-code`, `pr-respond-task`, and `pr-feedback-task` point here.
+
+### Challenge gate (prove and disprove)
+
+1. For each Fix or Flag that clears the Yes-to-any gate, read [details/challenge.md](details/challenge.md) now and run its challenge before you classify the finding.
+2. Keep a finding as a Fix or Flag only when its reproduction failed against the current tree and the challenger's run did not refute it; write the rest as `hypothesis:` lines, which do not hold up the commit.
 
 ### Destructive-recommendation gate (irreversibility ratchet)
 
