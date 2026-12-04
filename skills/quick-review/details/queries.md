@@ -1,10 +1,12 @@
 # Queries, tables, and data flow
 
-1. Read this file now, before Pass 1, when the diff adds or changes a query, a table, a view, or a column, or threads a value from one function to another through a new field.
+1. Read this file now, before Pass 1, when the diff adds or changes a query, a table, a view, or a column, writes a new value or state to an existing column, or threads a value from one function to another through a new field.
 
 ## Contents
 
 - 1.1 Schema-query alignment (index coverage)
+- 1.2 Query consistency
+- 1.4 Handoff completeness
 - 1.6 Extracted-but-not-forwarded
 - 1.7 New fields not threaded
 - 1.8 Filter-dimension gaps
@@ -21,6 +23,44 @@
 ```
 Pass 1:
   1.1   Schema-query alignment           index every new where/orderBy column
+  1.2   Query consistency                grep every other query of the same table
+                                          for the same entity; compare where clauses,
+                                          and account for a broader lookup
+                                          every sameness query (dedup, unique index,
+                                          merge, lookup) side by side; each compares one
+                                          expression and leaves out the same rows
+                                          (superseded, hidden, deleted); a match that
+                                          picks one of several candidates: build two,
+                                          say what the loser's subject gets
+  1.4   Handoff completeness             grep every unchanged reader of the new table
+                                          or state, a new value in an old column
+                                          or audit action too, and drive each one; what
+                                          it shows from each new state is true;
+                                          readers include existence checks, delete
+                                          guards, and re-resolvers run when a page opens
+                                          a write that clears a marker, releases a
+                                          claim, or changes where a value came from:
+                                          name the row's state afterwards and check the
+                                          value and its label (a source badge) against
+                                          the spec
+                                          a new value in an old column: grep the
+                                          table, not the value; each sum, count,
+                                          list, picker, merge target, and write target
+                                          shows or offers that state's row in or out,
+                                          as the spec says; "not a total" is no N/A
+                                          a state that leaves the totals: name
+                                          each thing a user put on the row and
+                                          where it counts now; "stays on the row"
+                                          is a finding unless the operator chose it
+                                          a message or label that counts or names
+                                          rows: build a row in each state the
+                                          count takes in, and read the words
+                                          proof: drive each new state through the
+                                          real path, quote the rows, audit events,
+                                          and rendered text it left; a code reading
+                                          is not proof; in each state, submit every
+                                          choice each control offers and quote the
+                                          server's answer; a refusal is a finding
   1.6   Extracted-but-not-forwarded      trace each extracted value end-to-end
   1.7   New-field-not-threaded           new map key → downstream pattern-match
   1.8   Filter-dimension gaps            upstream filter covers downstream dims
