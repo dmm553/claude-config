@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X PUT repos/objectcomputing/dm-vault/pulls/*/merge*)",
+      "Bash(gh api repos/objectcomputing/dm-vault/pulls *)"
+    ]
+  },
   "hooks": {
     "SubagentStop": [
       {

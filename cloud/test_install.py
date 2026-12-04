@@ -44,6 +44,19 @@ class Install(unittest.TestCase):
         self.assertEqual(settings["model"], "opus")
         self.assertEqual(post, ["echo theirs", 'python3 -I "$HOME/.claude/scripts/context_ceiling.py"'])
 
+    def test_an_existing_settings_file_keeps_its_allow_rules_and_gains_ours_once(self):
+        (self.home / ".claude").mkdir()
+        (self.home / ".claude" / "settings.json").write_text(json.dumps(
+            {"permissions": {"allow": ["Bash(ls *)"], "deny": ["Bash(rm *)"]}}))
+        self.install()
+        permissions = json.loads((self.install() / "settings.json").read_text())["permissions"]
+        self.assertEqual(permissions["deny"], ["Bash(rm *)"])
+        self.assertEqual(permissions["allow"], [
+            "Bash(ls *)",
+            "Bash(gh api -X PUT repos/objectcomputing/dm-vault/pulls/*/merge*)",
+            "Bash(gh api repos/objectcomputing/dm-vault/pulls *)",
+        ])
+
     def test_only_tracked_files_are_copied_and_the_desktop_mod_is_left_out(self):
         claude = self.install()
         copied = sorted(str(p.relative_to(claude)) for p in claude.rglob("*")
