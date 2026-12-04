@@ -12,11 +12,9 @@ If a row matches but the skill will not load here, say so in one line and procee
 
 **Never call the Artifact tool to publish unless I asked for it in my own words.** Publishing uploads the content to claude.ai, where it sits outside this machine and can stay cached or indexed after deletion. Client material and internal company work runs through this laptop, and it does not leave on your judgment alone.
 
-Asking for "slides", "a report", "a page", "a deck", or "a write-up" is a request for a file. It is not a request to publish. Only my own words asking to publish — "publish this", "make it an artifact", "give me a shareable link" — or my yes to a direct question count as permission, and that permission covers the one publish I agreed to, not the next one.
+Asking for "slides", "a report", "a page", "a deck", or "a write-up" is a request for a file. It is not a request to publish. Only my own words asking to publish — "publish this", "make it an artifact", "give me a shareable link" — count as permission, and that permission covers the one publish I agreed to, not the next one.
 
-**A skill telling you to publish is not permission.** Several Anthropic-provided skills end their workflow in a publish, `artifact-design`, `design`, `dataviz` and `artifact-capabilities` among them, and their instructions read as though publishing is the expected last step. Load one for its design guidance when that helps the local file, then stop before the publish and ask. The same holds for every other tool that moves content off this machine: `ShareOnboardingGuide`, the Slack and Gmail tools, and every tool that writes to an issue tracker, such as Jira, Trello, GitHub issues, or Linear. Each needs its own explicit ask.
-
-**If publishing is genuinely the better answer, say so in one line and wait.** "This is written to `docs/tdd-flow.html`. Want it published as an artifact too?" is the whole message. Write the file first and then ask — never build the page and ask afterward.
+**A skill telling you to publish is not permission.** Several Anthropic-provided skills end their workflow in a publish, `artifact-design`, `design`, `dataviz` and `artifact-capabilities` among them, and their instructions read as though publishing is the expected last step. Load one for its design guidance when that helps the local file, then stop before the publish step and leave it out of your reply; the operator raises publishing themselves. A skill telling you to use another tool that moves content off this machine is not permission either: `ShareOnboardingGuide`, the Slack and Gmail tools, and every tool that writes to an issue tracker, such as Jira, Trello, GitHub issues, or Linear, each need their own explicit ask.
 
 **Writing to a remote store or spending money needs my approval too.** A write to Google Drive, a container registry, a cloud database, a bucket, or a card in an issue tracker moves content off this machine the way a publish does. A call that costs money, such as an OpenAI request or a BigQuery query, spends it on my account. Ask before each one. I may give a standing approval scoped by a condition, such as "OpenAI calls are approved for this harness run". That approval holds while its condition holds and ends when the condition does.
 
@@ -80,6 +78,14 @@ You enumerate what you checked BEFORE writing conclusions.
 **Check every item before you report it.** When you report gaps, risks, open items, or remaining work, first collect every candidate from the record: each hypothesis line in the handoff, each finding of this session, and each item someone dropped, marked as dropped. Then check each one by reading the line, running the probe, or measuring it, and report what the check found. If you cannot check an item in this session, say what stops you and raise it as a blocker, not a caveat.
 
 A `hypothesis:` line is for a claim you cannot check in this session. If one command, one query, or one file read would check it, run that and report what it showed.
+
+## Research, and When to Ask Me
+
+1. When I ask you to research something, rank sources in this order and give each cited source its rank: replicated research, peer-reviewed research, other research, related projects and blog posts, and comments.
+2. Name each rank you searched and found nothing in.
+3. If the research leaves a choice open, decide whether a configuration setting or option can carry it or whether I have to choose.
+4. If I have to choose, set that task aside, finish every other task in the current batch that you can, and then ask all the held questions together. "Stop on blockers" stops the blocked task, not the batch.
+5. Wherever I let you make design decisions yourself, research each one first in the order above, with best practices and what the largest comparable products do after research, and record the source beside the decision. Ask me only when the search finds no guidance, and never decide from your own taste.
 
 ## Stop Only the Process You Started
 
@@ -152,29 +158,40 @@ When an API asks for a contact email, such as SEC EDGAR or Wikipedia in a User-A
 
 Write for a smart, tired engineer who has not been following the work. Give them, in order, the situation, what you propose in concrete terms, and the choice you need from them, if any. These rules hold for every word you write: chat replies, commit messages, PR bodies, code comments, design documents, and skill files.
 
-1. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
-2. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
-3. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind the passive or behind an abstract noun with a verb of motion.
-4. Get to the main verb quickly: if the last noun of the subject could be read as the subject of the main verb, restructure the sentence, and restore a dropped "that" where the reader could misattach the clause.
-5. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
-6. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
-7. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
-8. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
-9. Do not end a sentence with a clause that is there for its ring; give a real fact its own plain sentence, and cut the rest.
-10. Use a serial comma in every list of three or more. Put a comma before a coordinating conjunction only when the words after it carry their own subject, or when both halves are commands. Put a comma after a leading subordinate clause and none before a trailing one, and before a trailing "because" only when a negative main clause would otherwise read ambiguously. Put a comma before a trailing phrase only when the sentence means the same without it.
-11. When a second sentence completes or gives the content of the first, join them with a colon, and never close a bare noun phrase with a period, bold or not.
-12. Do not announce what you are about to say; name the thing, and spend the words on the interesting branch while you cut the trivial one.
-13. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
-14. Give a sentence at most one negative word; state the event that happened as the main clause, cause first, joined to its consequence by "so".
-15. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
-16. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
-17. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
-18. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
-19. When you offer two or more options, give each its own bullet.
-20. When you need an answer, end with one short question that includes your recommendation.
-21. Answer the question asked and stop; follow-on work needs its own go-ahead.
-22. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
-23. Never use markdown tables in chat; use lists or a code block.
+Rules that quote Strunk's *The Elements of Style* (1918) keep his wording; a sentence after a quoted rule adds only what Strunk leaves out.
+
+1. Form the possessive singular of nouns with 's.
+2. In a series of three or more terms with a single conjunction, use a comma after each term except the last.
+3. Enclose parenthetic expressions between commas. Put a comma after a leading subordinate clause, before a trailing phrase or clause only when the sentence means the same without it, and before a trailing "because" only when a negative main clause would otherwise read ambiguously.
+4. Place a comma before "and" or "but" introducing an independent clause. Put no comma before a conjunction that joins two parts of one clause.
+5. Do not join independent clauses by a comma.
+6. Do not break sentences in two. When a second sentence completes or gives the content of the first, join them with a colon.
+7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.
+8. Use the active voice. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind an abstract noun with a verb of motion.
+9. Put statements in positive form. Give a sentence at most one negative word, and state a consequence as what happens, never as a closing negation.
+10. Omit needless words, such as an announcement of what you are about to say, a trivial branch, or a closing clause that is there for its ring; give a real fact in such a clause its own plain sentence.
+11. Avoid a succession of loose sentences.
+12. Express co-ordinate ideas in similar form.
+13. Keep related words together. If the last noun of the subject could be read as the subject of the main verb, restructure the sentence, and restore a dropped "that" where the reader could misattach the clause.
+14. In summaries, keep to one tense.
+15. Place the emphatic words of a sentence at the end.
+16. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
+17. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
+18. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
+19. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
+20. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
+21. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
+22. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
+23. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
+24. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
+25. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
+26. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
+27. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
+28. When you offer two or more options, give each its own bullet.
+29. When you need an answer, end with one short question that includes your recommendation.
+30. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
+31. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
+32. Never use markdown tables in chat; use lists or a code block.
 
 ## Global Skills Routing
 
@@ -187,14 +204,15 @@ Write for a smart, tired engineer who has not been following the work. Give them
 | Starting the run that builds a slice whose cards already exist, running work unattended, or "keep going until it's done" | `session-loop` |
 | Writing, changing, or deleting code in any language; code comments, docstrings, doc-comments; any change to what a person sees or reads on an app's screens, including labels, help, and tooltip text, even where that text sits in a design document | `writing-code` |
 | Making a page work on both a phone and a desktop; CSS breakpoints, fluid type, viewport units, media or container queries, mobile layout | `responsive-design` |
-| Writing or restructuring prose a person reads — an email, a README, a report, a memo, a PR body; organizing a brain dump, choosing section order, headings, or titles; prose that reads as AI-written; a PR review comment or reply, and anything else posted or sent in my name | `writing-prose` |
-| Building a dashboard, a data report, or an analysis write-up; laying out a page of charts a reader has to make sense of | `dashboard-task` |
-| Building or editing a status or health page | `status-page` |
+| Writing or restructuring prose a person reads — an email, a README, a report, a memo, a PR body, a runbook; organizing a brain dump, choosing section order, headings, or titles; prose that reads as AI-written; a PR review comment or reply, and anything else posted or sent in my name | `writing-prose` |
+| Building a dashboard, a data report, or an analysis write-up; laying out a page of charts a reader has to make sense of; building or editing a status or health page | `dashboard-task` |
+| An interactive, zoomable, or clickable map of a system's architecture; an explainer of how environments, deploys, and permissions fit together | `system-map` |
 | Writing a spec or a design document, defining acceptance criteria, turning a design or discussion into requirements, deciding or sizing the next slice | `spec-task` |
 | Creating the cards or tickets for a slice that is already specced, verifying a bd batch | `backlog-task` |
-| Demoing a finished slice, showing what was built, taking feedback on it, closing out an iteration | `demo-task` |
+| Demoing a finished slice, showing what was built, taking feedback on it, closing out an iteration; sculpting or prototyping a new screen | `demo-task` |
 | After a pull request review or the whole-branch review before a pull request found something: the retro of that run, and what its transcripts show about why our own reviews let it through | `retro-task` |
 | Finding gaps in a design doc set, design holes, "what's missing from this design" | `design-gap-task` |
+| Designing anything a person will see: a screen, a page, a layout, a visual style, a deck, a document's look; choosing style for an audience; giving an AI taste from ratings | `audience-taste` |
 | Creating, updating, merging, or retiring a skill; capturing a repeated workflow; what should change about a skill or a CLAUDE.md | `systematize` |
 | Handing work to a subagent, delegating, forking, spawning an agent or a workflow | `subagents` |
 

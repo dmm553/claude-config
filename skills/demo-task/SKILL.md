@@ -17,12 +17,12 @@ description: Closes a finished slice — runs every proof command to find where 
 
     $ python3 ~/.claude/skills/session-loop/scripts/session_budget.py --self
 
-1. If it reports you are past the ceiling, hand off before Section 1: say so, say no section has run, write the handoff through `clear-task` yourself, and ask the operator to `/clear`.
+1. If it reports you are past the ceiling, hand off before Section 1: say so, say no section has run, write the handoff through `clear-task` yourself and end the turn, so the auto-clear mod clears the session.
 2. Treat this check as separate from Section 7's, which governs the hand to the next phase.
 
 ## Rapid mode — when the operator pauses the formality
 
-1. When the operator asks in their own words for speed over rigor, at any point in the demo phase, say in one line that rapid mode is on, and read [references/rapid-mode.md](references/rapid-mode.md) before your next edit.
+1. When the operator asks in their own words for speed over rigor, at any point in the demo phase or before any slice exists, say in one line that rapid mode is on, and read [references/rapid-mode.md](references/rapid-mode.md) before your next edit.
 
 ## Diff route — when the slice has nothing to run
 
@@ -141,7 +141,7 @@ spec -> build -> DEMO
 10. Ask for one thing: whether the operator accepts the slice from the walk you report, or what is wrong with it. Never ask them to work the demo themselves; hand them a command or a thing to open only where a step needs something you cannot do, such as an interactive session, a sign-in, or a phone, and ask them to close any link of the chain that went unproven.
 11. Before handing over a link, run any local tool that would check it, such as `pdftoppm` with a pixel diff; if you still hand it over, write "the walk did not check this" against it and give no reason it ought to pass.
 12. Name the two or three things worth looking at, never ask what they would like to do next, and put the ask last.
-13. Before asking the operator anything about how the product behaves, search the design documents for the answer, including questions from a handoff, your own, and ones raised while answering feedback; check each oddity they ask about the same way. Where the documents answer it, quote the line and drop the question.
+13. Before asking the operator anything about how the product behaves, search the design documents for the answer, including questions from a handoff, your own, and ones raised while answering feedback; check each oddity they ask about the same way. Where the documents answer it, quote the line and drop the question. Where `writing-code`'s `references/ux-design.md`, the app's existing pattern for the same action, or a design principle in the project's CLAUDE.md answers it, decide it, write the answer into the design document, and drop the question. The app's existing pattern answers only how a control looks and works. Decide what the product lets a person do only from a published source, searched in `spec-task` Section 3's search order, cite it with its link in the design document, and ask the operator only when the search finds no guidance.
 14. Where the demo is something to read, such as a page, report, render, or PDF, send the file with `SendUserFile` and give its path. Never send a file of operate-it steps.
 15. Where the demo follows a background run the operator was not watching, such as `session-loop`, send one `PushNotification` per demo naming the slice. Write the demo message first, summary, steps, phase line, and ask, then call SendUserFile and PushNotification, and end with one line pointing back that repeats nothing, such as "The demo is above."
 16. Record what comes back verbatim, one record per point, and interpret only in Section 6:
@@ -197,7 +197,7 @@ spec -> build -> DEMO
 
     $ python3 ~/.claude/skills/session-loop/scripts/session_budget.py --self
 
-2. If it reports you are past the ceiling, or says `finish the step you are on`, write the handoff through `clear-task` yourself and ask the operator to `/clear`, telling `clear-task` which section you stopped at and what it still owes.
+2. If it reports you are past the ceiling, or says `finish the step you are on`, write the handoff through `clear-task` yourself, telling it which section you stopped at and what it still owes, and end the turn, so the auto-clear mod clears the session.
 3. Otherwise, hand to `spec-task` now, in the same turn, however small the slice, and never ask whether to run it.
 4. If the operator said they would do something themselves, such as open the deployed page or complete a sign-in, and has not reported back, stop and say in one line what you are waiting on and that the spec follows it.
 5. If the operator's acceptance asks a question or asks for something next, answer in prose and do it, searching the design documents first as Section 4 says, and then hand to the spec; never answer with a question about which to do first.

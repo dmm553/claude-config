@@ -90,6 +90,34 @@ def main():
                  "The run finished, and the notes say why."):
         assert vs.measure(text)["punchlines"] == [], text
 
+    # a consequence after ", so" that closes on what is missing, in place of what happens
+    for text in ("The batch used both slots, so every item left is one the queue does not include.",
+                 "The cache expired, so nothing is reused.",
+                 "The run stopped, so it cannot finish.",
+                 "The cache expired, so it isn't reused."):
+        assert vs.measure(text)["so_negations"] == [text], text
+    for text in ("The batch used both slots, so any more items wait in the queue.",
+                 "It ran, so it passed.",
+                 "Nothing ran, and so on.",
+                 "Lock the row so no other writer changes it.",
+                 "The job ran, sometimes with no output.",
+                 "The hall opened, so the piano plays.",
+                 "It ran, so we shipped; nothing broke."):
+        assert vs.measure(text)["so_negations"] == [], text
+
+    # "hold" where a person writes "has" or "includes"; only a reader can tell
+    # the sense, so every form is listed
+    for text in ("The table holds every total.",
+                 "Each tool held one secret.",
+                 "A folder holding the logs.",
+                 "The queues hold two items."):
+        assert vs.measure(text)["hold_candidates"] == [text], text
+    for text in ("The table has every total.",
+                 "The household pays.",
+                 "A threshold applies.",
+                 "The holder pays."):
+        assert vs.measure(text)["hold_candidates"] == [], text
+
     # every comma before a coordinating conjunction or a trailing reason is
     # listed, because only a reader can tell whether a second subject follows
     for text in ("This column shows the number, or how many records it has.",
@@ -120,6 +148,97 @@ def main():
                  "Salt and theory both mattered."):
         assert vs.measure(text)["missing_comma_candidates"] == [], text
 
+    # tropes: phrasings a reader spots as machine-written, each listed for a rewrite
+    for text in ("Open the log yourself where a mistake would cost you.",
+                 "Pick a task you would act on, where a wrong answer would cost you something.",
+                 "Check the numbers when it matters.",
+                 "Read the contract where it really counts."):
+        assert vs.measure(text)["stakes_tails"] == [text], text
+    for text in ("The plan costs ten dollars.",
+                 "Check where the cost is.",
+                 "If the order matters, sort it first.",
+                 "If the counts differ, stop."):
+        assert vs.measure(text)["stakes_tails"] == [], text
+
+    for text in ("The answer reads as if someone checked it.",
+                 "A longer explanation makes it read as more certain.",
+                 "The report sounds like a lawyer wrote it.",
+                 "The page feels as though nobody tested it.",
+                 "The summary comes across as confident.",
+                 "None of the tests tried $50, the one total where the change shows.",
+                 "The fix shows when you reload.",
+                 "The new heading reads well."):
+        assert vs.measure(text)["personified_impressions"] == [text], text
+    for text in ("The parser reads the file as text.",
+                 "It reads every line.",
+                 "Add a note like this one.",
+                 "Check what the capture shows.",
+                 "The log shows where the change landed.",
+                 "The bug shows up when you reload.",
+                 "## What the simulation shows\n\nIn round 1, the assistant said so."):
+        assert vs.measure(text)["personified_impressions"] == [], text
+
+    for text in ("A list of sources helps less than it seems.",
+                 "The fix is harder than it looks.",
+                 "It takes longer than you might think.",
+                 "The gap is smaller than it appears."):
+        assert vs.measure(text)["hedged_comparisons"] == [text], text
+    for text in ("It ran faster than it did yesterday.",
+                 "The fix is harder than the first one."):
+        assert vs.measure(text)["hedged_comparisons"] == [], text
+
+    for text in ("Ask for the log line instead: the time and the message.",
+                 "Instead, ask for the log."):
+        assert vs.measure(text)["instead_pivots"] == [text], text
+    for text in ("Run it instead.",
+                 "Ask for the log line."):
+        assert vs.measure(text)["instead_pivots"] == [], text
+
+    stacked = ("Ask for the log beside each step, such as the time, the command, and its output, "
+               "read the run one step at a time, down to each flag inside a command, and "
+               "rerun the step yourself where a mistake would cost you.")
+    assert vs.measure(stacked)["stacked_sentences"] == [stacked]
+    for text in ("Ask for the log of each step, and doubt what passes for a log.",
+                 "Bring a pen, a pad, a ruler, and a laptop.",
+                 "word " * 35 + "end."):
+        assert vs.measure(text)["stacked_sentences"] == [], text
+
+    # a paragraph of short sentences in a row, or of sentences opening the same
+    # way, reads as choppy; the paragraph is listed whole
+    choppy = ("So ask for proof for each claim. Proof is something you can check yourself. "
+              "It can be the words quoted from a page with its link. It can be a command "
+              "the assistant ran with what it printed. To give you proof, the assistant has "
+              "to do the checking.")
+    assert vs.measure(choppy)["choppy_runs"] == [choppy]
+    same_start = ("It can be the page that the search found on the first try today. "
+                  "It can be the command that the assistant ran with what it printed.")
+    assert vs.measure(same_start)["choppy_runs"] == [same_start]
+    for text in ("So ask for proof for each claim: words quoted from a page with its link or a "
+                 "command the assistant ran with what it printed. Proof is something you can "
+                 "check yourself, and to give it to you the assistant has to do the checking first.",
+                 "Short one. Short two.\n\nShort three. Then a much longer sentence that carries "
+                 "the paragraph's point to its end.",
+                 "- one item\n- two item\n- three item"):
+        assert vs.measure(text)["choppy_runs"] == [], text
+
+    # a connecting word may open one paragraph; the second paragraph it opens is listed
+    formula = ("An assistant writes tests that pass.\n\nSo a passing test proves little.\n\n"
+               "Then break the code on purpose.\n\nSo ask for the expected answers first.")
+    assert vs.measure(formula)["repeated_openers"] == ["So ask for the expected answers first."]
+    twins = "The test passes.\n\nThe code is wrong."
+    assert vs.measure(twins)["repeated_openers"] == ["The code is wrong."]
+    # markup around the first word does not hide it
+    assert vs.measure("**So** one.\n\nA two.\n\nSo three.")["repeated_openers"] == ["So three."]
+    # a heading starts a new section, even with no blank line under it
+    assert vs.measure("## One\nSo one.\n\nSo two.")["repeated_openers"] == ["So two."]
+    # bullets, a bare dash, and a word repeated two paragraphs later are not listed
+    for text in ("The test passes.\n\nA change breaks it.\n\nThe code is wrong.",
+                 "1. So one\n\n1. So two",
+                 "## One\n\nSo one.\n\n## Two\n\nSo two.",
+                 "## One\nSo one.\n\n## Two\nSo two.",
+                 "—\n\n— a dash."):
+        assert vs.measure(text)["repeated_openers"] == [], text
+
     m = vs.measure("Alpha — beta — gamma.")
     assert m["em_dashes"] == 2, m
     # an unknown band name must be a clear refusal, not a traceback
@@ -128,14 +247,23 @@ def main():
         fh.write("A sentence about nothing.")
     fd2, listed = tempfile.mkstemp(suffix=".txt")
     with os.fdopen(fd2, "w") as fh:
-        fh.write("It shows the number, or how many records it has. It stopped but it left a note.")
+        fh.write("It shows the number, or how many records it has. It stopped but it left a note. "
+                 "The cache expired, so nothing is reused. A row holds the total. "
+                 "Check it where a mistake would cost you.")
     try:
         proc = subprocess.run([sys.executable, os.path.join(HERE, "voice_stats.py"), listed],
                               capture_output=True, text=True)
-        assert "comma candidates (1)" in proc.stdout, proc
+        assert "\ncomma candidates (2)" in proc.stdout, proc
         assert "  It shows the number, or how many records it has." in proc.stdout, proc
         assert "missing comma candidates (1)" in proc.stdout, proc
         assert "  It stopped but it left a note." in proc.stdout, proc
+        listing = lambda header: proc.stdout.split(header)[1].split("\n\n")[0]
+        assert "\n  The cache expired, so nothing is reused." in listing("so negations (1)"), proc
+        assert "\n  A row holds the total." in listing("hold candidates (1)"), proc
+        assert "\n  Check it where a mistake would cost you." in listing("stakes tails (1)"), proc
+        for header in ("personified impressions (0)", "hedged comparisons (0)",
+                       "instead pivots (0)", "stacked sentences (0)", "choppy runs (1)"):
+            assert header in proc.stdout, header
         proc = subprocess.run([sys.executable, os.path.join(HERE, "voice_stats.py"),
                                path, "--band", "bogus=1:2"],
                               capture_output=True, text=True)

@@ -1,6 +1,6 @@
 ---
 name: writing-prose
-description: Composes prose a person reads for its argument — dumping every point before any order, heading, or count exists, then deriving the grouping and the sequence from what those points require of each other, then writing the headings and titles last, from the finished body. Scales to the output: one point needs no machinery, several parts need a traced list, and a document a reader navigates needs an idea graph with a derived order. Use when writing or restructuring an email, a design document, a README, a findings report, a memo, a proposal, or a how-to or help guide; when organizing a brain dump; when choosing section order, headings, or titles; or when prose reads as AI-written. Cites `~/.claude/CLAUDE.md` "Communication Style" for every sentence-level rule and never restates it.
+description: Composes prose a person reads for its argument — dumping every point before any order, heading, or count exists, then deriving the grouping and the sequence from what those points require of each other, then writing the headings and titles last, from the finished body. Scales to the output: one point needs no machinery, several parts need a traced list, and a document a reader navigates needs an idea graph with a derived order. Use when writing or restructuring an email, a design document, a README, a findings report, a memo, a proposal, a how-to or help guide, or a support runbook; when organizing a brain dump; when choosing section order, headings, or titles; or when prose reads as AI-written. Cites `~/.claude/CLAUDE.md` "Communication Style" for every sentence-level rule and never restates it.
 ---
 
 ## Purpose
@@ -27,6 +27,12 @@ This skill owns composition: what gets said, in what order, under what headings.
 
 1. Name anything a reader follows by something they can grep for or act on, such as a heading, a function, a quoted phrase, a file name, or a row's key.
 2. Never point a reader at a line number, a line range, a row number, or "the third item"; a line range is fine only in your own working notes.
+3. Cut every sentence and clause that does not serve the text's main point.
+4. Cut every sentence that repeats what the reader has just read or can see beside it, such as a figure shown in the panel above or what a tab already says.
+5. Make the paragraph the unit of composition: one paragraph to each topic. This rule and the next quote Strunk's *The Elements of Style* (1918).
+6. As a rule, begin each paragraph with a topic sentence; end it in conformity with the beginning.
+7. Express a paragraph's relation to what precedes only where it "may need to be expressed", by "a mere word or phrase" in the topic sentence or by a sentence of transition.
+8. Vary paragraph openers: within a section, start only one paragraph with any given connecting word, and never start two paragraphs in a row with the same first word.
 
 ## Text that leaves the team
 
@@ -46,13 +52,25 @@ Every tier runs this on its finished text.
 
 1. Save the text to a file in the scratchpad and run `python3 scripts/voice_stats.py <file>`.
 2. Mark each maxim candidate, silent tail, closing verb, punchline, and comma candidate keep or cut, and fix every one you cut.
-3. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
-4. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.
-5. Replace a closing verb such as "settled" or "resolved" with the act, such as "nobody has checked".
-6. Cut a punchline, a clause tacked on with ", and" that ends on a negative count or an absence, from a title, a headline, or an opening sentence.
-7. Mark a comma candidate keep only by naming the CLAUDE.md comma rule that allows it.
-8. Mark each missing comma candidate add when the words after the conjunction carry a subject of their own, and leave otherwise.
-9. Report a band the script says you missed in one line with the reason you kept the text, or rewrite until it lands; on short text, ignore the bands.
+3. Rewrite every so negation and every hold candidate whose sense is "contains" yourself, as part of the revision, without listing them for the reader.
+4. Rewrite every sentence the script lists as a trope in plain words, and never mark one keep:
+   - A stakes tail, such as "where a mistake would cost you" or "when it matters": name the case, or cut the clause.
+   - A personified impression, such as "the answer reads as if someone checked it": say who believes what.
+   - A hedged comparison, such as "helps less than it seems": say what the thing does and what it misses.
+   - An instead pivot, such as "Ask for X instead:" or "Instead, …": state the thing directly.
+   - A stacked sentence, 30 words or more with three or more commas: split it into one instruction or one fact per sentence.
+   - A choppy run, a paragraph with three short sentences in a row or two that open with the same words: recast the sentences that make one point as one sentence with a subordinate clause or a semicolon.
+   - A repeated opener, a paragraph that starts with the same word as the paragraph before, or with a connecting word an earlier paragraph in its section already used: open it with its topic sentence, or with a different word.
+5. If the operator calls a phrasing AI-written and the script did not list it, then add a pattern for it to `scripts/voice_stats.py` with a test that quotes their example.
+6. Cut a maxim candidate, a sentence that closes a block by generalising into a saying, by default.
+7. Rewrite a silent tail, a sentence that ends on what nobody did, to name the actor that stayed silent.
+8. Replace a closing verb such as "settled" or "resolved" with the act, such as "nobody has checked".
+9. Cut a punchline, a clause tacked on with ", and" that ends on a negative count or an absence, from a title, a headline, or an opening sentence.
+10. Mark a comma candidate keep only by naming the CLAUDE.md comma rule that allows it.
+11. Mark each missing comma candidate add when the words after the conjunction carry a subject of their own, and leave otherwise.
+12. Rewrite until a missed long-sentence band lands, by joining sentences that make one point, and never keep the miss because the text should be brief.
+13. Report any other band the script says you missed in one line with the reason you kept the text, or rewrite until it lands.
+14. Ignore the bands on text under five sentences.
 
 ## Answer each sentence rule in writing
 
@@ -63,6 +81,12 @@ Tier two and tier three run this after the voice check.
 3. Answer each entry by quoting every sentence you fixed under that rule, before and after; or by giving the number of sentences you read for it; or by saying in a few words why the rule cannot apply, such as "no dates".
 4. Under the colon rule, list every sentence that has no main verb, including headings' captions and bullets, and mark each fixed or kept with the reason.
 5. Treat an entry that says only "checked", "no issues", or "passes", and an entry with no answer, as an open item, and do not hand the text over while one is open.
+
+## Order the reply that hands the text over
+
+1. Print the voice check report and the "Sentence rules" entries first, right after any block that `~/.claude/CLAUDE.md` requires at the top of a reply, such as the Evidence block, and put nothing else before them.
+2. Print last, together, everything else the operator has to read: what you did this turn, including work unrelated to the text, the text or the path to its file, any finding about it, and the one question or choice it needs from them.
+3. Never put a check, a report, or a note after that closing group.
 
 ---
 
@@ -75,7 +99,7 @@ A code comment, a commit message, a Slack reply, a short email, or a one-paragra
 3. Check the text against the CLAUDE.md rules in three separate passes: one for commas, one for where each subject ends and its main verb begins, and one for sentences a reader could take two ways.
 4. Run the voice check.
 5. If you are writing as the operator to someone they have written to before, read [references/register.md](references/register.md) now.
-6. If you are planning a how-to or help guide, read [references/how-to.md](references/how-to.md) now, before planning, because it changes the order of work when a set holds more than one guide.
+6. If you are planning a how-to or help guide or a support runbook, read [references/how-to.md](references/how-to.md) now, before planning, because it changes the order of work when a set holds more than one guide.
 
 ---
 

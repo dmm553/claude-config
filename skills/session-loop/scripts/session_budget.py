@@ -1340,6 +1340,20 @@ def self_check(project: str, threshold: int, as_json: bool) -> int:
     return 3 if over else 0
 
 
+SCRATCH_ROOTS = ["/private/tmp/claude-%d" % os.getuid(), "/tmp/claude-%d" % os.getuid()]
+
+
+def pending_handoff_path(transcript_path: str, session_id: str) -> str:
+    """Where the auto-clear mod looks for this session's handoff."""
+    for root in SCRATCH_ROOTS:
+        found = glob.glob(os.path.join(root, "*", session_id, "scratchpad"))
+        if found:
+            return os.path.join(found[0], "pending-handoff.md")
+    root = next((r for r in SCRATCH_ROOTS if os.path.isdir(r)), SCRATCH_ROOTS[0])
+    project = os.path.basename(os.path.dirname(transcript_path))
+    return os.path.join(root, project, session_id, "scratchpad", "pending-handoff.md")
+
+
 def hook_check(threshold: int) -> int:
     """The same verdict as --self, but nobody had to decide to ask for it.
 
@@ -1403,7 +1417,21 @@ def hook_check(threshold: int) -> int:
         "has room left, so load the skill and write it properly rather "
         "than by hand.\n"
         % ("{:,}".format(stats.ctx_end), "{:,}".format(threshold)))
+    session_id = payload.get("session_id") or os.path.basename(path)[: -len(".jsonl")]
+    sys.stderr.write(
+        "If clear-task writes pending-handoff.md, its path is %s\n"
+        % pending_handoff_path(path, session_id))
     return 2
+
+
+def handoff_path_check(project: str) -> int:
+    """Print where the auto-clear mod looks for the running session's handoff."""
+    path = transcript_by_session_id() or current_session_path(transcript_dir(project))
+    if path is None:
+        sys.stderr.write("no transcript found for the current session\n")
+        return 1
+    print(pending_handoff_path(path, os.path.basename(path)[: -len(".jsonl")]))
+    return 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -1427,6 +1455,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--hook", dest="hook_check", action="store_true",
                         help="read a PostToolUse hook payload on stdin and exit 2 if the "
                              "session it names is past its handoff point")
+    parser.add_argument("--handoff-path", action="store_true",
+                        help="print the pending-handoff.md path the auto-clear mod reads "
+                             "for the running session")
     parser.add_argument("--handoff-at", type=int, default=DEFAULT_HANDOFF_AT,
                         help="context to hand off at, for --self and --hook (default: %d)"
                              % DEFAULT_HANDOFF_AT)
@@ -1434,6 +1465,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     if args.hook_check:
         return hook_check(args.handoff_at)
+
+    if args.handoff_path:
+        return handoff_path_check(args.project)
 
     if args.self_check:
         return self_check(args.project, args.handoff_at, args.json)

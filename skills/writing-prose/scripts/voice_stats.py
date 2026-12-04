@@ -37,6 +37,9 @@ CLOSING_VERB = re.compile(r"\b(?:settl|resolv)(?:e|es|ed|ing)\b", re.I)
 # A clause tacked on with ", and" that lands on an absence reads as a punchline
 # and tells the reader to be alarmed before the body has shown anything.
 PUNCHLINE = re.compile(r",\s*and\b[^.;:]{0,60}?\b(?:no|none|nothing|never|nobody|no one|not one)\b", re.I)
+# The same zinger after ", so": the consequence names what is missing instead of
+# what happens, as in "so the next run does not reuse it".
+SO_NEGATION = re.compile(r",\s*so\b[^.;:]{0,80}?(?:\b(?:no|none|nothing|never|nobody|no one|not|cannot)\b|n't\b)", re.I)
 # A comma before a coordinating conjunction or a trailing reason is right only
 # when a second subject follows, or the main clause is negative, and only a
 # reader can tell which.
@@ -45,6 +48,71 @@ COMMA_CANDIDATE = re.compile(r",\s+(?:for|and|nor|but|or|yet|so|because|since)\b
 # second clause, which needs the comma. "For" is left out because it is nearly
 # always a preposition, and "nor" because the verb comes before its subject.
 MISSING_COMMA = re.compile(r"(?<!,)\s(?:and|but|or|so|yet)\s+(?:a|an|the|this|that|these|those|each|every|its|his|her|their|our|my|your|i|you|he|she|it|we|they)\b", re.I)
+HOLD = re.compile(r"\b(?:hold|holds|holding|held)\b", re.I)
+# Tropes: phrasings a reader spots as machine-written. A stakes tail waves at
+# unnamed consequences in place of naming the case.
+STAKES_TAIL = re.compile(r"\b(?:where|when|whenever|if)\b[^.;:]{0,40}?\b(?:(?:would|could|will|might)\s+cost|"
+                         r"costs?\s+(?:you|us|them)|(?:it|that|this)\s+(?:really\s+)?(?:counts|matters))\b", re.I)
+# A text that "reads as if", "reads well", or "makes it look" something, or a
+# change that "shows" with no object, in place of saying who sees or believes what.
+PERSONIFIED = re.compile(r"\b(?:reads?|looks?|sounds?|feels?|seems?)\s+(?:as\s+(?:if|though)|like)\b|"
+                         r"\breads?\s+as\s+(?:more|less)\b|\bcomes?\s+across\s+as\b|"
+                         r"\b(?:where|when|whenever|until|once)\s+(?:\S+\s+){1,4}?shows?(?=\s*[.,;:)]|\s*$)|"
+                         r"\bshows?(?=[ \t]+(?:when|whenever|once|after|in|on)\b)|"
+                         r"\b(?:reads?|shows?)\s+(?:well|badly|clearly|cleanly|clean|better|worse|naturally|"
+                         r"fine|smoothly|awkwardly|plainly)\b|"
+                         r"\bmakes?\s+(?:it|them|this|that)\s+(?:read|look|sound|feel|seem)\b", re.I)
+# "Helps less than it seems": a comparison against an impression nobody stated.
+HEDGED_COMPARISON = re.compile(r"\bthan\s+(?:it|they|this|that|you|one)\s+(?:might\s+|would\s+|may\s+)?"
+                               r"(?:seems?|looks?|sounds?|appears?|think|expect|imagine)\b", re.I)
+# A pivot that sets up a reveal: "Ask for X instead: ..." or "Instead, ...".
+INSTEAD_PIVOT = re.compile(r"\binstead\s*:|^Instead,", re.I)
+# A sentence that strings several instructions or clauses into one breath.
+STACKED_WORDS, STACKED_COMMAS = 30, 3
+# The opposite fault: a paragraph cut into short sentences that make one point,
+# or sentences that open the same way, where a conjunction or ";" would join them.
+CHOPPY_WORDS, CHOPPY_RUN = 13, 3
+
+
+def choppy(paragraph):
+    sents = sentences(paragraph)
+    run = 0
+    for i, s in enumerate(sents):
+        run = run + 1 if len(s.split()) < CHOPPY_WORDS else 0
+        if run >= CHOPPY_RUN:
+            return True
+        if i and s.lower().split()[:2] == sents[i - 1].lower().split()[:2]:
+            return True
+    return False
+
+
+# A connecting word that opens one paragraph after another becomes a formula.
+CONNECTORS = {"so", "then", "but", "and", "also", "yet", "still", "now", "next",
+              "however", "instead", "again", "therefore", "thus", "finally"}
+
+
+HEADING = re.compile(r"#{1,6}\s")
+
+
+def repeated_openers(text):
+    listed, previous, used = [], None, set()
+    for p in (p.strip() for p in re.split(r"\n\s*\n", text)):
+        if not p or BULLET.search("\n" + p):
+            continue
+        if HEADING.match(p):
+            previous, used = None, set()
+            p = p.partition("\n")[2].strip()
+            if not p:
+                continue
+        word = re.sub(r"^\W+|\W+$", "", p.split()[0]).lower()
+        if word and (word == previous or word in used):
+            listed.append(p)
+        previous = word
+        if word in CONNECTORS:
+            used.add(word)
+    return listed
+
+
 MAXIM = re.compile(r"^(?:A|An|The|One)\s+\S+(?:\s+\S+){0,8}\s+is\s+(?:\S+\s*){1,6}\.$")
 BULLET = re.compile(r"\n[ \t]*(?:[*•-]|\d+[.)])[ \t]+")
 
@@ -90,6 +158,17 @@ def measure(text):
         "missing_comma_candidates": [s for s in sents if MISSING_COMMA.search(s)],
         "closing_verbs": [s for s in sents if CLOSING_VERB.search(s)],
         "punchlines": [s for s in sents if PUNCHLINE.search(s)],
+        "so_negations": [s for s in sents if SO_NEGATION.search(s)],
+        "hold_candidates": [s for s in sents if HOLD.search(s)],
+        "stakes_tails": [s for s in sents if STAKES_TAIL.search(s)],
+        "personified_impressions": [s for s in sents if PERSONIFIED.search(s)],
+        "hedged_comparisons": [s for s in sents if HEDGED_COMPARISON.search(s)],
+        "instead_pivots": [s for s in sents if INSTEAD_PIVOT.search(s)],
+        "stacked_sentences": [s for s in sents if len(s.split()) >= STACKED_WORDS
+                              and s.count(",") >= STACKED_COMMAS],
+        "choppy_runs": [p.strip() for p in re.split(r"\n\s*\n", text)
+                        if not BULLET.search("\n" + p) and choppy(p)],
+        "repeated_openers": repeated_openers(text),
     }
 
 
@@ -141,6 +220,28 @@ def main():
           " elsewhere mark keep or cut:" % len(m["punchlines"]))
     for s in m["punchlines"]:
         print("  " + s)
+    print("\nso negations (%d) -- rewrite the consequence after \"so\" as what"
+          " happens:" % len(m["so_negations"]))
+    for s in m["so_negations"]:
+        print("  " + s)
+    print("\nhold candidates (%d) -- write has or includes where the sense is"
+          " contains:" % len(m["hold_candidates"]))
+    for s in m["hold_candidates"]:
+        print("  " + s)
+    tropes = (("stakes tails", "stakes_tails", "name the case, or cut the clause"),
+              ("personified impressions", "personified_impressions", "say who believes what"),
+              ("hedged comparisons", "hedged_comparisons", "say what it does and what it misses"),
+              ("instead pivots", "instead_pivots", "state the thing directly"),
+              ("stacked sentences", "stacked_sentences",
+               "split into one instruction or one fact per sentence"),
+              ("choppy runs", "choppy_runs",
+               "recast sentences that make one point as one sentence"),
+              ("repeated openers", "repeated_openers",
+               "open the paragraph with its topic sentence, or with a different word"))
+    for header, key, fix in tropes:
+        print("\n%s (%d) -- trope, rewrite every one: %s:" % (header, len(m[key]), fix))
+        for s in m[key]:
+            print("  " + s)
     print("\ncomma candidates (%d) -- mark each keep or cut with the CLAUDE.md"
           " comma rule that allows it:" % len(m["comma_candidates"]))
     for s in m["comma_candidates"]:

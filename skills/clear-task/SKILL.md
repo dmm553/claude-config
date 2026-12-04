@@ -18,7 +18,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 2. Read the prompt this session opened with, and take the first case that applies:
    - If it carries the unattended-loop protocol, the words "You are one iteration of an unattended loop" and an instruction to write `HANDOFF.md` through this skill, a worker reads next.
    - If `session-loop` step 2 is seeding a repository with no handoff yet, or the operator asked for the file in their own words, a worker reads next.
-   - If the next steps need no answer from the operator, ask with AskUserQuestion whether to hand to `session-loop`, recommending it; on yes, a worker reads next.
+   - If the next steps need no answer from the operator, a worker reads next, and Stop writes the line that launches `session-loop`.
    - Otherwise, the operator reads next.
 3. Write one line naming the reader and what settled it:
 
@@ -31,7 +31,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 1. Objective
 
 1. State the overall task and what done looks like, in one or two sentences in the operator's terms, with no recap of how the session got here.
-2. If the session had several goals, list each and mark it complete or in-flight.
+2. If this session had several goals, list each and mark it complete or in-flight. Carry no goal of an earlier session.
 3. Name the one task this prompt continues, with its issue id if it has one, in the first line.
 4. List every other issue, card, or topic the session touched under "Mentioned, not ours", one line each.
 5. If the session held something back as a later slice of this work, file it as a bd card or a line in the look-ahead sketch before writing, name the card in §4, and never list it under "Mentioned, not ours".
@@ -46,6 +46,8 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 4. Where this session never ran a command, say so instead of filling the gap.
 5. Re-run nothing to fill this section in.
 6. Reconcile every §3 "done" claim against this section, and label one with no command output behind it unverified rather than probing it into shape.
+7. Quote the one line of output that proves each claim, and point to the notes file, card, or log for the rest.
+8. Carry no earlier session's state lines or completed work; name the commit the work now stands on in one line instead.
 
 ## 3. Completed work (each item reconciled against §2)
 
@@ -56,15 +58,20 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 4. Decisions, constraints, and dead-ends
 
 1. Record the decisions made this session with their reasons, the constraints discovered, and the dead-ends tried with why they failed.
-2. Tag each item `verified`, naming the probe, command, or query and quoting enough output that the claim stands alone, or `hypothesis:` for everything else, however obvious it feels.
+2. Tag each item `verified`, naming the probe, command, or query, the directory it ran from, and the one line of its output that proves the claim, or `hypothesis:` for everything else, however obvious it feels.
 3. Split an observation from the explanation drawn from it before tagging, and give each its own line and tag.
 4. Write a known failure in the current Jira issue's own work as needing a card cut by `spec-task`, placed in §8 ahead of new work, never as an inherited `hypothesis:`.
-5. Record a dead-end against the tool, call, or path that failed, never as a ban on the class of evidence it served, and name any other route to the same evidence.
-6. Put anything the operator approved, such as a design, a layout, or a scope, here in their terms with the time of approval, stated in full, never as a clause inside a §8 step.
-7. When the operator says a card's work is applied, merged, or working, write `Decision (operator, <timestamp>, "<their words>")` naming each card it covers as accepted, and put nothing in §10 asking them to accept those cards.
-8. Label a decision "operator" only beside their own words, as `Decision (operator, <timestamp>, "<their words>")`. Label a choice the agent reached, even one they let stand, `Decision (Claude, <session>)` with its reason.
-9. For a carried-forward operator decision with no quote, search their turns for one, and relabel it as Claude's where none turns up.
-10. For every decision in the opening prompt, do one of three things and say which in one line: carry it forward word for word (after the search above for an unquoted `operator` label); record it in the project's design documents and point to the file; or strike it, naming what replaced it or who withdrew it. A shorter restatement is none of the three.
+5. Record a dead-end against the tool, call, or path that failed, never as a ban on the class of evidence it served, and name any other route to the same evidence. Carry an inherited dead-end about the repository's tools, such as a build, test, or tracker command, unless the project's CLAUDE.md already has it; drop one about an approach to work that is finished.
+6. Never record an unrun check as a decision, whatever it defers to; put it in §8 as a step with its command, or in §10 as a blocker naming what stops it.
+7. Put anything the operator approved, such as a design, a layout, or a scope, here in their terms with the time of approval, stated in full, never as a clause inside a §8 step.
+8. When the operator says a card's work is applied, merged, or working, write `Decision (operator, <timestamp>, "<their words>")` naming each card it covers as accepted, and put nothing in §10 asking them to accept those cards.
+9. Label a decision "operator" only beside their own words, as `Decision (operator, <timestamp>, "<their words>")`. Label a choice the agent reached, even one they let stand, `Decision (Claude, <session>)` with its reason.
+10. For a carried-forward operator decision with no quote, search their turns for one, and relabel it as Claude's where none turns up.
+11. For every decision in the opening prompt that the rules below on documented, agent, and session decisions do not drop, do one of three things and say which in one line: carry it forward word for word (after the search above for an unquoted `operator` label); record it in the project's design documents and point to the file; or strike it, naming what replaced it or who withdrew it. A shorter restatement is none of the three.
+12. When an operator decision applied only to one mode or phase, such as rapid mode or one slice, write that scope beside its quote, and strike the decision once that mode or phase has ended.
+13. Where the project's design documents, spec, CLAUDE.md, or a card already have a decision, drop its line from the handoff, and list the document once in §9.
+14. Carry an inherited `Decision (Claude)` only while an open step, card, or question in §8 or §10 depends on it; otherwise drop it with no line.
+15. Record a choice the agent made about the session itself, such as when to hand off, where the handoff goes, or which model the loop runs on, only where it tells the next session to do something, and then as a §8 step or a §9 setup line, never as a decision.
 
 ## 5. Principles the operator highlighted
 
@@ -80,6 +87,8 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 2. Split what was measured from what was concluded, tagged separately, as in §4.
 3. If nothing rose to significant, write `None`.
 4. Never record a code defect here; fix it, or file it as a card named in §4.
+5. Carry an inherited learned item that is a technique or a tool behavior still in use, unless the project's CLAUDE.md or a skill already has it, and drop one about finished work.
+6. Keep this session's items and the carried ones in one list, with no heading or label per session.
 
 ## 7. Credentials and test access
 
@@ -107,7 +116,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 ## 9. Pointers (paths, links, skills, commands, environment)
 
 1. List each path with the greppable identifier inside it that the work turns on, never a line number, taken from what this session opened; mark a recalled path nothing touched `hypothesis:`.
-2. List the links: PR, ticket, design doc, and relevant chat.
+2. List the links: PR, ticket, design doc, and relevant chat, and each design document that has a decision §4 dropped, once per file.
 3. List no skills to load first; name each skill in the step it owns.
 4. List the setup to reach a working state: workspace directory, `eval "$(direnv export bash)"`, test command, and dev-server port.
 5. Name the environment or workspace, and any secret or environment switch in effect.
@@ -117,9 +126,10 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 1. List everything unresolved that needs an operator decision, or write `None`; invent no decisions, and bury no blocker in §8.
 2. For every question inherited in the opening prompt and about to go on unanswered, do one of three things: file it as a card; write its answer into the design document that should have held it; or strike it. Carrying it a third time is none of the three.
 3. List every operator approval in §4 that no project design document holds yet: what was approved, when, and that the design documents, by the project's own name for them, do not hold it. The three outcomes above then apply.
-4. List in one line every `Decision (Claude)` in §4 that defers a fix, a gap, or a behavior change to the operator, or sets behavior the card's acceptance criteria do not cover, naming what they must decide. §10 is never `None` while §4 holds one.
-5. Keep here every question this session raised or announced for the operator that they have not seen, never as a card or under "Mentioned, not ours"; filing a card becomes an outcome only once the operator has seen it.
-6. If the operator says they do not care about an item, that it does not matter now, or that it waits for a later phase with nowhere named to track it, strike it: quote their words once with the time and drop it from every section. Never treat a "no" to one way of keeping it as a request to offer the next way.
+4. List in one line every `Decision (Claude)` in §4 that defers a fix, a gap, or a behavior change to the operator, or sets behavior that neither the card's acceptance criteria nor a source the next rule names settles, naming what they must decide. §10 is never `None` while §4 holds one.
+5. Keep out of §10 a `Decision (Claude)` that `writing-code`'s `references/ux-design.md`, the app's existing pattern for the same action, or a design principle in the project's CLAUDE.md settles. In §4, cite the rule or the file that settles it, and point to the design document that records it.
+6. Keep here every question this session raised or announced for the operator that they have not seen, never as a card or under "Mentioned, not ours"; filing a card becomes an outcome only once the operator has seen it.
+7. If the operator says they do not care about an item, that it does not matter now, or that it waits for a later phase with nowhere named to track it, strike it: quote their words once with the time and drop it from every section. Never treat a "no" to one way of keeping it as a request to offer the next way.
 
 ## 11. The operator's last words, verbatim
 
@@ -149,12 +159,14 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
    - Did the invoking line carry words after `/clear-task`, does §11 quote them, and does the block carry them under its own heading?
    - Is §8's first step what §11 asks for? Move anything ahead of it behind it or into the list of what is left.
    - If §11 is a question this response answers, does §8's first step put that answer in front of the operator and wait?
-   - Does §10 list each `Decision (Claude)` in §4 that leaves something for the operator or sets behavior the acceptance criteria do not cover?
+   - Does §10 list each `Decision (Claude)` in §4 that leaves something for the operator, or that sets behavior neither the acceptance criteria nor the interface rules, the app's existing pattern, or the CLAUDE.md design principles settle, and leave out each one those settle?
    - Is each question the operator never saw in §10, and none in a card or under "Mentioned, not ours"?
    - Is each item the operator said they do not care about struck in their words, rather than turned into a new open question?
    - Does §1 name exactly one task with its issue id, and does every other issue id in §1–§11 appear under "Mentioned, not ours"?
    - Does the artifact match what §0 settled?
-   - Going through the opening prompt item by item, which decisions, directives, and questions have been carried, recorded, or struck, and which dropped or shortened? Write the list out, comparing against the inherited text, not memory.
+   - Going through the opening prompt item by item, which decisions, directives, and questions have been carried, recorded, struck, or dropped under §4's rules for documented and agent decisions, and which dropped or shortened without one? Write the list out, comparing against the inherited text, not memory.
+   - Which line belongs to an earlier session's goal, state, or completed work, records a choice about the session itself, or quotes more output than the one line that proves it? Cut it.
+   - Is the prompt longer than the one this session opened on? Name what grew, and run §2, §4, and §6's carry rules on it again.
    - Which term did a session coin that the operator never used? Define it plainly at its first appearance in the response and again in the block, or replace it with plain words.
    - Outside a direct quotation, which sentence, inherited lines included, uses a pronoun for a person, "you", or "I" instead of "the agent" or "the operator"?
 2. Integrate every gap into its section, never into the prompt, and proceed to §13 only when the questions surface nothing new.
@@ -191,8 +203,8 @@ Operating principles the operator set (follow these over your own
 instincts):
 <from §5>
 
-Learned this session (tags intact — `verified` names the probe,
-`hypothesis:` does not):
+Learned (tags intact — `verified` names the probe, `hypothesis:` does
+not):
 <from §6>
 
 Credentials / test access (literal test values only; name real resources):
@@ -216,25 +228,29 @@ Open questions for you:
 ## Stop — the prompt is the terminal artifact
 
 1. Produce the one file §0 settled on, and never run /clear or begin the next steps yourself.
-2. Where §0 settled on the operator, write the prompt to `pending-handoff.md` in the scratchpad directory your system prompt names, then end the turn with one line that repeats nothing, such as "Handoff written." Print no sections, block, path, or summary.
+2. Where §0 settled on the operator, write the prompt to the path that `python3 ~/.claude/skills/session-loop/scripts/session_budget.py --handoff-path` prints, run from the repository. Never use the scratchpad directory your system prompt names, because it can name an earlier session id, and the auto-clear mod looks only under the current one. Never choose a scratchpad folder by its modification time either, because a sibling session's folder is newer as often as not. Make the parent folder if it is missing. Then end the turn with one line that repeats nothing, such as "Handoff written." Print no sections, block, path, or summary.
 3. Print the block only when the operator says the auto-clear mod is not running.
-4. Where §0 settled on a worker, never write `pending-handoff.md`; the handoff is `HANDOFF.md` alone. `session-loop` step 2 alone writes its own launch prompt to `pending-handoff.md` after this skill writes `HANDOFF.md`.
-5. If the operator asks a session that has written its handoff and is under the ceiling to keep working, keep working, and rewrite the prompt when it stops.
-6. Where §0 settled on a worker, write §1–§11 as always, write the assembled prompt to `HANDOFF.md`, print no block, and report the path and its line count.
-7. Where §0 settled on a worker, write only what the next card needs: name each open card by id and leave its criteria and notes in bd, and leave out every path, link, environment, and identifier no open card uses. The rules carrying decisions, directives, and the operator's last words forward still hold.
-8. Replace the whole `HANDOFF.md` when writing it, never append. Once the operator has accepted a slice, carry its working rules and their standing decisions, and leave out that slice's status lines, tasks, and requirements.
-9. Make the one turn that writing the file costs the whole report: the path and line count, nothing else. Take no further turn of your own; anything the operator types after it is a new instruction.
-10. Delete a stale `HANDOFF.md` left in the repository rather than writing over it; §0 says whether anyone is coming for it.
+4. Where §0 settled on a worker because the next steps need no answer from the operator, also write this one line, with the real repository path, to the path `session_budget.py --handoff-path` prints, so the auto-clear mod clears this session and the fresh session launches the loop:
+
+    Load the session-loop skill for <repository path> and launch the loop.
+
+5. Where any other case of §0 settled on a worker, never write `pending-handoff.md`; the handoff is `HANDOFF.md` alone. `session-loop` step 2 writes its own launch prompt to `pending-handoff.md` after this skill writes `HANDOFF.md`.
+6. If the operator asks a session that has written its handoff and is under the ceiling to keep working, keep working, and rewrite the prompt when it stops.
+7. Where §0 settled on a worker, write §1–§11 as always, write the assembled prompt to `HANDOFF.md`, print no block, and report the path and its line count.
+8. Where §0 settled on a worker, write only what the next card needs: name each open card by id and leave its criteria and notes in bd, and leave out every path, link, environment, and identifier no open card uses. The rules carrying decisions, directives, and the operator's last words forward still hold.
+9. Replace the whole `HANDOFF.md` when writing it, never append. Once the operator has accepted a slice, carry its working rules and their standing decisions, and leave out that slice's status lines, tasks, and requirements.
+10. Make the one turn that writing the file costs the whole report: the path and line count, nothing else. Take no further turn of your own; anything the operator types after it is a new instruction.
+11. Delete a stale `HANDOFF.md` left in the repository rather than writing over it; §0 says whether anyone is coming for it.
 
 ## Notes on what this template does NOT do
 
 1. It runs no /clear and starts no session; the auto-clear mod does that from `pending-handoff.md`, or the operator does it by hand.
 2. It begins none of the next steps.
-3. It writes, commits, pushes, and posts nothing except the one file §0 calls for and the backlog card §8 requires for a finished phase's owed work, and takes no destructive action.
+3. It writes, commits, pushes, and posts nothing except the file §0 calls for, the launch line Stop adds beside it, and the backlog card §8 requires for a finished phase's owed work, and takes no destructive action.
 4. It prints neither the sections nor the block for the operator; a late consideration is fixed by rewriting the file, never by a postscript.
 5. It takes no second turn after writing `HANDOFF.md`.
 6. It labels a claim with no backing §2 line `unverified`.
 7. It hands an unmeasured explanation across as `hypothesis:`, separate from the reading it explains, in §4 and §6 alike.
 8. It never merges or skips sections, §0 and §12 included.
 9. It prints no empty section; a `None` in §7 drops the credentials heading.
-10. It chains to no other skill, `session-loop` included.
+10. It chains to no other skill, except the `session-loop` launch line that Stop writes when the next steps need no answer from the operator.

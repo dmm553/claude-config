@@ -25,8 +25,9 @@ ls -l HANDOFF.md 2>/dev/null && git check-ignore -v HANDOFF.md
 git check-ignore -v .tmp/demos/x
 ```
 
-1. If git ignores `/HANDOFF.md` but not `.tmp/demos/x`, append `/.tmp/demos/` to the file the first `-v` line names, because `demo-task` keeps the walk's folder there.
-2. If that file is `.gitignore`, commit the line on its own.
+1. If the run will pass `--also-watch`, run `git -C <dir> status --porcelain` in each such repository too, and take step 3 if any of them returns anything, because the loop stops on uncommitted work there as well.
+2. If git ignores `/HANDOFF.md` but not `.tmp/demos/x`, append `/.tmp/demos/` to the file the first `-v` line names, because `demo-task` keeps the walk's folder there.
+3. If that file is `.gitignore`, commit the line on its own.
 
 ### 2. No HANDOFF.md, or it is not gitignored
 
@@ -83,6 +84,7 @@ bash ~/.claude/skills/session-loop/scripts/run-loop.sh <repo>
 
 4. Pass `--handoff-at` only to move the 500,000 line.
 5. Move the between-iteration reviewer with `--eval-model`, or turn it off with `--no-eval`. It runs on `claude-opus-5-5` at medium effort over the diff each session committed, answers PASS or findings, puts its findings in front of the next session's handoff, and stops the run after three rounds running on the same file.
+6. If the sessions also commit in another repository, such as a library the project installs, pass `--also-watch <dir>` once for each such repository, so a changed tree there counts as progress and the reviewer reads that repository's diff too.
 
 ### 7. When it stops, report what happened
 
@@ -97,7 +99,7 @@ python3 ~/.claude/skills/session-loop/scripts/session_budget.py <repo> --since <
 3. If the driver's last line says the reviewer found something, read the file and fix each finding through `tdd-cycle` before you write any demo ask, because nothing in the loop reads the final iteration's findings. Put a finding you judge not worth fixing in the report with the reason.
 4. Say what landed, where each session handed off (the `ctx_end` column), and why the loop stopped.
 5. If it stopped on `DONE`, say the work is complete.
-6. If it stopped on `BLOCKED:`, read the first line of `HANDOFF.md` against step 4 before you pass it on, and answer a question about what to do next yourself. If it really is the operator's, put it to them and offer to resume.
+6. If it stopped on `BLOCKED:` or on one of the driver's own rules, such as sessions that commit nothing or the same finding three times, read the first line of `HANDOFF.md` against step 4, pick the next step yourself, and hand off through `clear-task` without asking. Put only a demo approval or a question about the product to the operator, and offer to resume.
 7. Read the handoff's "Open questions for you". Settle each question that is yours, and carry each one that is the operator's into the ask, the demo ask included.
 8. If that question asks for a demo, load `demo-task` and enter it at Section 3, not Section 4. Start the demo server first with the command the demo file's steps name.
 9. If the worker's walk record names the commit at HEAD, open its captures with Read and check each after-capture against its step; walk every step yourself, capturing as you go, only when HEAD has moved since that walk. Do either before Section 4 composes the ask.
@@ -118,7 +120,7 @@ python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self
 
 2. On `keep going`, report, and start the next run if there is one.
 3. On `finish the step you are on`, finish what is in hand, then hand off as below, and start no other run.
-4. On `hand off`, stop, and launch no iteration and no piece of work. Run `clear-task` for the block to paste, not for `HANDOFF.md`, because the driver rewrites that file every iteration for the workers. Tell the operator it is ready to clear and paste.
+4. On `hand off`, stop, and launch no iteration and no piece of work. Write the handoff through `clear-task` and end the turn, so the auto-clear mod clears this session and submits it.
 
 ### Never
 
@@ -131,9 +133,9 @@ python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self
 2. Know that a PostToolUse hook in the operator's `~/.claude/settings.json` runs `session_budget.py --hook` on every tool call and exits 2 once a session passes the ceiling; the driver registers no hook of its own.
 3. Expect the driver to stop when the handoff says `DONE` and the reviewer holds nothing against the last commit. A `DONE` with findings outstanding goes back for another session, twice at most before the run stops for a person.
 4. Expect a `BLOCKED:` handoff with findings outstanding to go back with the session told to fix them and keep the question, twice at most, and not once the reviewer has found something in one file three reviews running; then the run stops on the question.
-5. Expect it to stop also on `BLOCKED:` with nothing outstanding, a dirty tree, a non-zero `claude` exit, a session that ended other than by finishing, a reported error, or unchanged code with no bd card changing status, and never on a count.
+5. Expect it to stop also on `BLOCKED:` with nothing outstanding, a dirty tree in the repository or in any `--also-watch` repository, a non-zero `claude` exit, a session that ended other than by finishing, a reported error, or unchanged code with no bd card changing status, and never on a count.
 6. Expect a usage limit to make it sleep until the reset the run summary names and retry the same iteration once, for the session and the reviewer alike. It stops on a limit only when it cannot read the reset time or the limit persists after the wait.
-7. Know that it reads the summary rather than the exit code, because `claude -p` exits 0 even when cut off, and compares tree hashes rather than commit ids, because an amend that changes no file still makes a new id.
+7. Know that it reads the summary rather than the exit code, because `claude -p` exits 0 even when cut off, and compares tree hashes, in the repository and in each `--also-watch` repository, rather than commit ids, because an amend that changes no file still makes a new id.
 8. Run the loop only where write access to the repository already means trust, because the handoff file is executed as the next session's instructions with nobody reading it first.
 
 Details, flags, and the permissions warning:
@@ -149,7 +151,7 @@ Details, flags, and the permissions warning:
 3. Delegate when the agent's context replaces one you would otherwise have paid: research against sources you will never open, wide searches where only the answer matters, and independent checking of a list of claims.
 4. Match the model to the task: Haiku for wide or mechanical passes where only the answer matters, Sonnet for judgment you will not re-read yourself, and the driver model for the reasoning you hold in this session. If the choice is close, take the more capable model.
 5. Do not delegate work you will review, such as a change you then read line by line.
-6. Run `quick-review` and `security-review` yourself, never in subagents; the loop contract names them outright because a worker never sees this file.
+6. Run `quick-review` and `security-review` yourself, never in subagents, except the stages of a staged `quick-review` that its `details/stages.md` lets run in parallel; the loop contract names them outright because a worker never sees this file.
 7. Below about 100,000 context, delegate nothing; the band where delegating wins opens around 130,000, and that is never a reason to hand off early.
 8. Take the standing exception for investigation, and what a delegation prompt must carry, from `subagents`; the context bands here were measured at a 170,000 ceiling and have not been measured at 500,000.
 

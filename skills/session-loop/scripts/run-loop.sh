@@ -26,6 +26,10 @@
 #   --eval-model NAME     model for the reviewer that reads each session's diff
 #                         (default: claude-opus-5-5, at medium effort)
 #   --no-eval             do not run the reviewer between sessions
+#   --also-watch DIR      another repository the sessions work in; a changed
+#                         tree there counts as progress, the reviewer reads
+#                         its diff too, and uncommitted work there stops the
+#                         run. Repeat it for each repository
 #   --permission-mode M   bypassPermissions (default), acceptEdits, dontAsk, ...
 #   --logs DIR            where to keep each run's JSON summary
 #                         (default: ~/.claude/session-loop/REPO_NAME)
@@ -78,6 +82,7 @@ EVAL_EFFORT="medium"
 # launched without.
 export CLAUDE_CODE_PROMPT_CACHE_TTL="5m"
 EVAL=1
+WATCHED=()
 LOGS=""
 DRY_RUN=0
 
@@ -103,6 +108,7 @@ while [ $# -gt 0 ]; do
     --model)            need_value "$@"; MODEL="$2"; shift 2 ;;
     --eval-model)       need_value "$@"; EVAL_MODEL="$2"; shift 2 ;;
     --no-eval)          EVAL=0; shift ;;
+    --also-watch)       need_value "$@"; WATCHED+=("$2"); shift 2 ;;
     --permission-mode)  need_value "$@"; PERMISSION_MODE="$2"; shift 2 ;;
     --logs)             need_value "$@"; LOGS="$2"; shift 2 ;;
     --dry-run)          DRY_RUN=1; shift ;;
@@ -136,6 +142,15 @@ python3 -c '' </dev/null >/dev/null 2>&1 \
 [ -d "$REPO" ] || die "no such directory: $REPO"
 REPO="$(cd "$REPO" && pwd)"
 git -C "$REPO" rev-parse --git-dir >/dev/null 2>&1 || die "not a git repository: $REPO"
+git -C "$REPO" rev-parse -q --verify HEAD >/dev/null || die "no commit yet in $REPO"
+for n in ${WATCHED[@]+"${!WATCHED[@]}"}; do
+  [ -d "${WATCHED[$n]}" ] || die "no such directory: ${WATCHED[$n]}"
+  WATCHED[$n]="$(cd "${WATCHED[$n]}" && pwd)"
+  git -C "${WATCHED[$n]}" rev-parse --git-dir >/dev/null 2>&1 \
+    || die "not a git repository: ${WATCHED[$n]}"
+  git -C "${WATCHED[$n]}" rev-parse -q --verify HEAD >/dev/null \
+    || die "no commit yet in ${WATCHED[$n]}"
+done
 
 HANDOFF_PATH="$REPO/$HANDOFF"
 [ -s "$HANDOFF_PATH" ] || die "handoff file is missing or empty: $HANDOFF_PATH"
@@ -173,7 +188,7 @@ protocol() {
 
 ---
 
-You are one iteration of an unattended loop. Seven rules govern how you work.
+You are one iteration of an unattended loop. Eight rules govern how you work.
 
 Load the skill the work matches before you start the work, not after. Code or a
 comment in any language loads writing-code; the test that opens a piece of work
@@ -264,7 +279,10 @@ subagent. You will read every finding one returns and act on it, so the diff
 arrives in this context anyway and the subagent's reading of it is paid for
 twice. In the run that prompted this line, eight review subagents read more than
 the session that spawned them, and the session hit the usage limit before it
-could commit.
+could commit. The one exception is the stages of a staged quick-review before its
+cross-group stage: they may run as parallel fresh agents that write their notes
+to disk, as quick-review's details/stages.md says, because you read their notes
+and never their diff.
 
 The same test settles anything else you might delegate: if you will open what the
 subagent opened, keep the work here. Below about a hundred thousand context, keep
@@ -299,6 +317,14 @@ server included. A background command keeps this session open until it exits,
 and whoever runs the demo starts a server of their own. Measured on 2026-10-12:
 a worker left a demo server running with a one-hour limit and sat idle for 57
 minutes after writing its handoff.
+
+You have no browser and no mail, chat, or calendar tools: the driver blocks the
+Chrome DevTools, Gmail, Slack, and Google Calendar tools. Never open a link, a
+page, or an app on the operator's machine, whether through \`open\`,
+\`osascript\`, or a browser you start yourself. A mailto:, tel:, or sms: link
+hands itself to the operator's own mail or phone app, so a click on one starts
+a real message. When you need to know how a link or a page behaves, prove it in
+a unit test.
 
 You are on the driver model. When you hand a piece of work to a subagent, match
 the model to the task: Haiku for wide or mechanical passes where only the answer
@@ -351,19 +377,33 @@ PROTOCOL
 # reporting keeps it off style and off work the commit already says is
 # unfinished on purpose, which is most of what an unaimed reviewer returns.
 eval_prompt() {
+  local range="$1"
+  shift
   cat <<EVALPROMPT
-You are reading the commits in the range $1 of the repository you are standing
+You are reading the commits in the range $range of the repository you are standing
 in. You did not write them. Investigate only: report what you find, do not fix
 it.
 
-Start with \`git diff $1\` and read whatever surrounding code you need to judge
+Start with \`git diff $range\` and read whatever surrounding code you need to judge
 what you see there. You have a shell, and running something is often the
 shortest way to settle a question about this diff — run the project's own test
 command, check what a value actually holds, count what a string actually
 contains. Run nothing this review does not need, and nothing that installs,
 fetches, deploys, or reaches the network. Leave the repository exactly as you
-found it: no commits, no edits, no files added or removed. Put scratch files in
-a temporary directory.
+found it: no commits, no edits, no files added or removed. To try a change,
+such as a mutation that shows whether a test catches a bug, copy the working
+tree into a temporary directory and change the copy. Put scratch files in a
+temporary directory.
+EVALPROMPT
+  if [ "$#" -gt 0 ]; then
+    printf '\nThe same session also committed in these repositories. Read each diff\n'
+    printf 'the same way, and leave these repositories exactly as you found them too:\n'
+    while [ "$#" -gt 1 ]; do
+      printf -- '- `git -C %q diff %s..HEAD`\n' "$1" "$2"
+      shift 2
+    done
+  fi
+  cat <<EVALPROMPT
 
 Report only what you can point at a file and line for:
 - the code does not do what its own name, docstring or comment says it does
@@ -433,7 +473,7 @@ stop_if_blocked() {
     printf 'the reviewer found something in the last commit that no session has acted on:\n  %s\n' \
       "$FINDINGS_IN"
   fi
-  LEFTOVER="$(git -C "$REPO" status --porcelain)"
+  LEFTOVER="$(uncommitted_work)"
   if [ -n "$LEFTOVER" ]; then
     printf 'it also left work uncommitted, which needs a person before anything else runs:\n%s\n' "$LEFTOVER"
     exit 1
@@ -497,6 +537,24 @@ print(max(0, int(wait)) + 60)
 RESET
 }
 
+watched_trees() {
+  local dir
+  for dir in ${WATCHED[@]+"${WATCHED[@]}"}; do
+    git -C "$dir" rev-parse 'HEAD^{tree}'
+  done
+}
+
+uncommitted_work() {
+  local dir status
+  git -C "$REPO" status --porcelain
+  for dir in ${WATCHED[@]+"${WATCHED[@]}"}; do
+    status="$(git -C "$dir" status --porcelain)"
+    if [ -n "$status" ]; then
+      printf '%s:\n%s\n' "$dir" "$status"
+    fi
+  done
+}
+
 # bd keeps the board outside the git tree, so a session whose only work is
 # moving a card leaves the tree exactly as it found it.
 board_state() {
@@ -554,7 +612,7 @@ while :; do
      && [ -n "$PENDING_FINDINGS" ] \
      && [ "$BLOCKED_OVERRIDES" -lt "$MAX_BLOCKED_OVERRIDES" ] \
      && [ "$LATCH_COUNT" -lt "$MAX_SAME_FILE_FINDINGS" ] \
-     && [ -z "$(git -C "$REPO" status --porcelain)" ]; then
+     && [ -z "$(uncommitted_work)" ]; then
     BLOCKED_OVERRIDES=$((BLOCKED_OVERRIDES + 1))
     printf '  the handoff is blocked, but the reviewer found something in the last commit.\n'
     printf '  Sending it back rather than stopping (%s of %s).\n' \
@@ -621,7 +679,7 @@ $PENDING_FINDINGS"
     exit 1
   fi
 
-  DIRTY="$(git -C "$REPO" status --porcelain)"
+  DIRTY="$(uncommitted_work)"
   if [ -n "$DIRTY" ]; then
     printf 'stopping: the working tree is dirty, so the last session did not finish cleanly.\n'
     printf '%s\n' "$DIRTY"
@@ -635,6 +693,11 @@ $PENDING_FINDINGS"
   # later than the commit it replaces — measured. Comparing ids would read that
   # rewrite as progress and start another session on the same code, forever.
   TREE_BEFORE="$(git -C "$REPO" rev-parse 'HEAD^{tree}')"
+  WATCHED_TREES_BEFORE="$(watched_trees)"
+  WATCHED_HEADS_BEFORE=()
+  for dir in ${WATCHED[@]+"${WATCHED[@]}"}; do
+    WATCHED_HEADS_BEFORE+=("$(git -C "$dir" rev-parse HEAD)")
+  done
   BOARD_BEFORE="$(board_state)"
   # The record the handoff named going in, so that a session cannot count as
   # progress by naming a fresh record of its own.
@@ -648,8 +711,12 @@ $PENDING_FINDINGS"
   # No worker has used Artifact or a claude.ai connector, and together their
   # definitions cost a headless session about 18,000 context before it reads
   # the handoff. ENABLE_CLAUDEAI_MCP_SERVERS=false below drops the connectors
-  # and keeps the operator's own MCP servers.
-  set -- "$@" --disallowed-tools Artifact
+  # and keeps the operator's own MCP servers. A worker clicked a mailto link
+  # in the operator's own Chrome through chrome-devtools, which opened a real
+  # message in their mail app, so the browser and the mail, chat, and calendar
+  # connectors are blocked by name even where the variable has dropped them.
+  set -- "$@" --disallowed-tools Artifact mcp__chrome-devtools \
+    mcp__claude_ai_Gmail mcp__claude_ai_Slack mcp__claude_ai_Google_Calendar
   [ -n "$MODEL" ] && set -- "$@" --model "$MODEL"
 
   if [ "$DRY_RUN" -eq 1 ]; then
@@ -740,7 +807,8 @@ SUMMARY
   esac
 
   TREE_AFTER="$(git -C "$REPO" rev-parse 'HEAD^{tree}')"
-  if [ "$TREE_BEFORE" = "$TREE_AFTER" ]; then
+  if [ "$TREE_BEFORE" = "$TREE_AFTER" ] \
+     && [ "$WATCHED_TREES_BEFORE" = "$(watched_trees)" ]; then
     stop_if_blocked
     # Moving a card is progress: it is how a session sends a card back to build.
     # There is no new commit for the reviewer to read, so the next session runs
@@ -758,7 +826,7 @@ SUMMARY
     # A finding written into the handoff is progress too: a session out of room
     # records it for the next one to fix. Two such sessions in a row are not,
     # and neither is one that left work uncommitted.
-    LEFTOVER="$(git -C "$REPO" status --porcelain)"
+    LEFTOVER="$(uncommitted_work)"
     if [ "$HANDOFF_BEFORE" = "$(cksum < "$HANDOFF_PATH")" ]; then
       printf 'stopping: the session changed nothing, so the next one would start from the same place.\n'
     elif [ -n "$LEFTOVER" ]; then
@@ -783,6 +851,17 @@ SUMMARY
   COMMITS="$(git -C "$REPO" rev-list --count "$HEAD_BEFORE".."$HEAD_AFTER")"
   printf '  now at %s (%s new since the session started)\n' \
     "$(git -C "$REPO" log --oneline -1)" "$COMMITS commit(s)"
+  # A watched repository's commits count in the iteration record too, because
+  # session_budget.py divides a day's cost by the commits these records hold.
+  MOVED=()
+  for n in ${WATCHED[@]+"${!WATCHED[@]}"}; do
+    [ "${WATCHED_HEADS_BEFORE[$n]}" = "$(git -C "${WATCHED[$n]}" rev-parse HEAD)" ] && continue
+    MOVED+=("${WATCHED[$n]}" "${WATCHED_HEADS_BEFORE[$n]}")
+    MOVED_COMMITS="$(git -C "${WATCHED[$n]}" rev-list --count "${WATCHED_HEADS_BEFORE[$n]}"..HEAD)"
+    printf '  %s now at %s (%s new)\n' "${WATCHED[$n]}" \
+      "$(git -C "${WATCHED[$n]}" log --oneline -1)" "$MOVED_COMMITS commit(s)"
+    COMMITS=$(( COMMITS + MOVED_COMMITS ))
+  done
 
   # The ids rather than the clock: an amend leaves the commit it replaced
   # unreachable, so reading `git log` by time credits the work to whichever
@@ -840,7 +919,7 @@ RECORD
       EVAL_STATUS=0
       (
         cd "$REPO" && ENABLE_CLAUDEAI_MCP_SERVERS=false claude \
-          -p "$(eval_prompt "$HEAD_BEFORE..HEAD")" \
+          -p "$(eval_prompt "$HEAD_BEFORE..HEAD" ${MOVED[@]+"${MOVED[@]}"})" \
           --output-format json \
           --permission-mode dontAsk \
           --allowed-tools Bash Read Grep Glob \

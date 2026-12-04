@@ -13,7 +13,7 @@ description: Everything that holds around a code change in any language — prob
 |----------|-------|----------------|
 | Elixir, Ecto, Phoenix | `elixir-development` | global |
 | CSS, HTML, any user interface that has to work at more than one width | `responsive-design` | global |
-| Any edit to a status or health page's markup or styles | `status-page`, before the edit | global |
+| Any edit to a status or health page's markup or styles | `dashboard-task` "A status or health page", before the edit | global |
 | PostgreSQL schema: migrations, DDL, `COMMENT ON` | [references/sql-schema-postgres.md](references/sql-schema-postgres.md) | this skill's references |
 | A control a person uses: button, form, dialog, inline edit, row action; a label, help text, a definition, or a tooltip on a screen; a link, redirect, or form action built from request parameters; a page's own contents list on a phone | [references/ux-design.md](references/ux-design.md) | this skill's references |
 | A how-to or help guide a person reads in the app: its steps, screenshots, problem sections, and links | `writing-prose` [references/how-to.md](../writing-prose/references/how-to.md) | global |
@@ -31,7 +31,8 @@ description: Everything that holds around a code change in any language — prob
 2. Read it too before you write or change any text a person reads on a screen, such as a label, help text, a definition, or a tooltip, even where that text sits in a design document or a card.
 3. In your report on a view edit, name the existing view whose pattern you copied and one thing you matched against it, such as the dialog structure, the button order, or the label pattern.
 4. Quote the line from that view and the matching line from your edit, with each file and line number.
-5. Do this whatever skill or handoff brought you to the file, and in rapid mode too.
+5. Run `writing-prose`'s voice check (`python3 ~/.claude/skills/writing-prose/scripts/voice_stats.py <file>`) and answer its sentence rules on every piece of text you write or change that a person reads on a screen, such as a label, a heading, help text, a message, or a refusal.
+6. Do all of this whatever skill or handoff brought you to the file, and in rapid mode too.
 
 ## Probe before you build
 
@@ -178,7 +179,7 @@ Any code change, however small, owes this review sequence before the commit deci
 
 Then:
 
-1. Run the reviews inline in this session, never in subagents; `subagents` carries the measurement.
+1. Run the reviews inline in this session, never in subagents, except the stages of a staged `quick-review` that its `details/stages.md` lets run in parallel; `subagents` carries the measurement.
 2. Present the findings to the user and wait for explicit per-action authorization before any commit, amend, or push, under `git-commit`'s rules.
 3. Handle the findings by `quick-review`'s "Re-review and the fix loop".
 4. **Prose-only diffs are exempt.** If no hunk anywhere in the diff is an executable change, only prose files (`*.md`, `*.txt`, `*.rst`) or comment-only hunks, skip the sequence; otherwise the whole diff is in scope.
