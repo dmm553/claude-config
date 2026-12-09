@@ -12,7 +12,7 @@ description: Inspects the process after a review of the branch finds something â
 5. Take the run as the work since the last retro, and each legitimate finding as that review's feedback: Section 6 asks why our own reviews let it through, and Section 8 hands the finding itself to `spec-task`.
 6. Deliver the change batch in Section 7, and read and write nothing in Sections 1 through 6.
 7. Run the sections in order, because each is built from the one above it.
-8. Follow CLAUDE.md "Evidence Format (HARD CONSTRAINTS)", especially its rules that a pattern label is a hypothesis, that recognition is a starting point, and that a ref that locates is not a ref that proves.
+8. Follow CLAUDE.md "Evidence Format", especially its rules that a familiar pattern is a hypothesis until you find its mechanism, and that a ref that locates is not a ref that proves.
 
 ## 0. Before Section 1, read your own room
 
@@ -33,6 +33,8 @@ description: Inspects the process after a review of the branch finds something â
     $ git -C <product repo> log --oneline | head -5
     $ git -C <product repo> status --porcelain
     $ ls -lat ~/.claude/projects/<slug>/*.jsonl | head -25
+
+   Also list from the transcripts every Edit and Write call on `~/.claude/CLAUDE-private.md` and under `~/.claude/scripts/`, which `scope.py` misses.
 
 6. Report the changes shipped last round, where the product repository stands now, and every transcript whose mtime is later than the newest of those changes.
 7. Exclude a transcript older than the newest change, because it is not evidence about the changes.

@@ -102,6 +102,8 @@ description: Fast single-agent code review in nine structured angle passes, each
                                           regression, even where the new tests pass
 ```
 
+Before you dismiss a caller because no input reaches it, run the function over every input the project configures today and print what comes back.
+
 ## Pass 2 — Adversarial
 
 1. For each new path, construct an input or state that crashes it, such as concurrent execution, partial failure, stale data, or an unexpected NULL, and name the database or outside-API state that makes it crash instead of returning an error.

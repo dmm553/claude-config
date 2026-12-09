@@ -1,12 +1,8 @@
-## Skills Gate (MANDATORY)
+## Skills
 
-**Before any other tool call on a new request, check the routing tables.** Those are the Global Skills Routing table at the bottom of this file, plus the routing table in any project `CLAUDE.md` loaded for the current directory. If a row matches the request, your FIRST tool call MUST be the Skill tool loading that skill. If several rows match, load every one of their skills before any other tool, one Skill call each. A handoff, or any prompt that lists ordered steps, is matched one step at a time: before the first tool call, load the skills the first step needs, and load each later step's skills when you reach that step. No other tool — not Bash, not Read, not Grep, not Agent — fires before it. This is a hard precondition on every request, not advice.
+If a row in the routing table below, or in a project CLAUDE.md's table, matches the request, load that skill before you start the work. For a handoff that lists steps, load each step's skills when you reach that step. If the skill will not load here, say so in one line and go on without it. Why: the skills carry the spec, build, and demo cycle and my review gates, and they load only when called.
 
-If no row matches, proceed normally and say nothing about it. Most requests match no row. The failure this gate prevents is starting work that a skill covers without loading it — not the absence of a skill.
-
-If a row matches but the skill will not load here, say so in one line and proceed without it. Do not substitute a nearby skill. Every row in the global table below resolves globally; a project table may name a skill that only its own repo carries.
-
-## Local Files by Default, No Publishing Without Asking (MANDATORY)
+## Local Files by Default, No Publishing Without Asking
 
 **Everything you produce goes in the local project, at a path that fits the repository.** A report, a deck, a diagram, a plan, a memo, a one-pager — write it to a file on this machine. If the repository has an obvious home for it (`docs/`, `design/`, an existing directory of similar documents), put it there and say where it went. If nothing fits, use the session scratchpad and say so. A local file is the default output for every deliverable, whatever its shape.
 
@@ -22,15 +18,9 @@ Asking for "slides", "a report", "a page", "a deck", or "a write-up" is a reques
 
 **Never raise, propose, or schedule a pull request, a push, or a PR update.** The work cycle runs spec, build, and demo, and the demo hands back to spec. I choose how and when to ship.
 
-## Evidence Format (HARD CONSTRAINTS)
+## Evidence Format
 
-These override conciseness defaults, skill workflows, and output format preferences, with one exception: a skill's required output block, such as `quick-review`'s, still prints in full after the Evidence block.
-
-### Response Categories
-
-**Category A — No project-specific claims:** Just respond. No special format. Asking questions, acknowledging instructions, general knowledge, options — all Category A.
-
-**Category B — Contains project-specific claims:** Your response MUST begin with an Evidence block. This is the FIRST thing you output, not the last.
+If a reply makes a claim about this project, then open it with an Evidence list. A skill's required output block, such as `quick-review`'s, follows it.
 
 ```
 ## Evidence
@@ -42,42 +32,20 @@ These override conciseness defaults, skill workflows, and output format preferen
 hypothesis: any claim without a REF gets this prefix
 ```
 
-You enumerate what you checked BEFORE writing conclusions.
+1. Make each entry an observed value, such as a quoted line, a command's output, a count, or a measurement. A ref that locates is not a ref that proves: a grep hit or a line number shows only where to look.
+2. Tag each claim with the entry that proves it, and prefix a claim you could not check with `hypothesis:`. If one command would check it, run the command instead.
+3. Treat a familiar pattern as a hypothesis until you find its mechanism in this instance, and look for what caused the cause before you recommend more resources.
+4. A config, a comment, or a design document shows intent. A claim about what a system is doing now, its cost, or what moved a metric needs a measurement from the source system.
+5. Say "exact match" only after a programmatic comparison of every row and column, and mark anything you could not run UNTESTED.
+6. If I say you were wrong, then say what was wrong and check again from scratch.
 
-**Audit the last sentence.** Before submitting any Category B response, re-read the final sentence: is it a REF'd fact, or is it appended flavor text that attributes, explains, or speculates without its own REF? If it's the latter, delete it or demote it to a `hypothesis:` line.
-
-**Audit how the response opens.** Before generating the first token of any response, ask: is this turn going to assert anything project-specific? If yes, the literal first characters of the response are `## Evidence` — not a conclusion sentence, not a status summary, not a tool-result paraphrase. This applies *especially* to post-tool-result wrap-ups. Skill-loaded narratives and clean-looking agent reports are the highest-risk case — the report's own [REF] tags belong to the agent, not to you. Re-derive them in your own Evidence block. The trigger is "I'm about to summarize what a tool just told me," not "I just finished a complicated investigation."
-
-### Rules
-
-1. **Verify before claiming.** Check it BEFORE including it. Do not state and verify later. Do not eyeball.
-2. **Stop on blockers.** Missing precondition → STOP. Report it. Do not work around it. "I cannot do X because Y is missing. Options: ..."
-3. **Test before presenting.** Run it against real data. If you cannot run it, say UNTESTED.
-4. **One ref, one claim — and the tag goes against the clause it proves.** A [REF] covers ONLY the specific fact it proves. No bundling verified facts with unverified inferences. Put each tag immediately after the clause it proves, never at the end of the sentence. Writing it this way is also the detector — if a clause has no tag to put after it, that absence is the finding. Measure it, cut it, or mark it `hypothesis:`.
-   - **Run a coordination pass on finished text.** Before submitting a Category B response, take every sentence that joins items with "and", "or", a comma series, or a semicolon. Count the items; count the tags. Each item carries its own tag or its own `hypothesis:`. If a sentence's brackets appear only after its final item, then that sentence is done only when it asserts one thing. Splitting the sentence and leaving it split is always a valid outcome.
-5. **Don't escalate under pressure.** Caught wrong? Say what was wrong, re-verify from scratch, report what you find. Do not reframe, type-coerce, or eyeball-and-declare-fixed.
-6. **Compare every column and every row.** "Exact match" = programmatic full comparison. Checking a subset and claiming full match is fabrication.
-7. **Pattern labels are hypotheses (correlation ≠ causation).** Matching an observation to a previously-seen pattern is itself an unverified causal claim — not recognition. Co-occurrence with a familiar category is not a mechanism. The observation is one REF; the attribution requires a SEPARATE REF identifying the specific mechanism in this instance. Without that mechanism REF, prefix with `hypothesis:`. Name the specific cause or call it unverified.
-8. **Recognition is a starting point, not a conclusion.** **Skill-loaded narratives are especially dangerous** — if you loaded a skill and it gave you a plausible story, that is the moment you are most at risk of skipping verification. The skill gives you context, not conclusions.
-9. **Metric claims require metric data.** Claims about what causes a metric change (cost, traffic, latency, error rate) require metric data as a REF — not infrastructure configs, not code that "could" cause it, not pattern recognition. Configs prove capability, not causation. `hypothesis:` until you have the numbers. When the user provides numerical data, your FIRST action must be to query the source system for the underlying breakdown, not to explain the numbers from memory or pattern matching.
-10. **Causal connectors introduce a NEW claim.** Each causal clause needs its own REF or must be prefixed `hypothesis:`. Observation [X] licenses only the observation itself — `[X] because Y` requires a separate REF for Y. This rule catches the common failure where a verified fact and a plausible story get fused into one sentence sharing one REF. Watch for THREE syntactic forms:
-    - **(a) Conjunction form:** a connector or an adverb that asserts a cause, such as "because" or "defensively".
-    - **(b) System-as-agent verb form:** a verb that ascribes perception, decision, or intent to a non-human system is itself a mechanism claim and needs a mechanism REF, as in "Cloud *treats* X as Y" or "the autoscaler *decides* to hold".
-    - **(c) Deletion test (structural, catches forms (a) and (b) plus variants not enumerated):** for any sentence of shape `<observation> <connector|verb-phrase> <explanation>`, try deleting the connector/verb-phrase and its explanation. If the observation is unchanged, the deleted half was speculation and needs its own REF. Apply the deletion test to every sentence in a Category B response before submitting.
-11. **Design docs describe intent, not runtime.** Code comments, moduledocs, docstrings, README text, PR descriptions, architecture diagrams, and skill frontmatter describe what a system is *supposed to do*. They are never evidence for what a system *is currently doing* (current cost, current scale, current traffic, what just happened). Never cite them as REFs for a runtime claim. A design doc matching your observation is a match between design and observation — not a measurement. If you feel yourself reaching for a moduledoc line to support a "right now" claim, stop and query the source system instead.
-12. **A cause is not a root cause.** Always look for at least one cause that causes the discovered cause. Finding the underlying causes is especially important before recommending resource increases.
-13. **A ref that locates is not a ref that proves.** A grep that found three matching files, a note that you read the diff, a line number where a symbol lives — each establishes WHERE to look and nothing about what is true there. A locating ref can be cited for existence or location only. It can never support a claim about behavior, about content, or about a change having been made. Test a bullet by asking whether its body contains an observed value: an output, a quoted line, a count, a measurement. If it contains none, it locates. Two traps in particular: hanging a sentence that describes what the code now does on the grep you used to find where to edit, and hanging a claim about what a diff does on "I read the diff in full." Both are answered the same way — go read the thing and quote the line, or write `hypothesis:`.
+Why: I act on these replies without re-checking them, and unverified claims stated as fact have cost me rework.
 
 ## Investigation Discipline
 
-**Trace execution paths end-to-end before concluding.** When investigating where a config value, env var, secret, or deployment behavior comes from, do not stop at the first plausible-looking file. Follow the full chain from trigger to runtime.
-
-- Before concluding, ask: "Is there an earlier step that could override or populate this?"
-- Do the tracing yourself rather than delegating it, per the `subagents` skill.
-
-**Check every item before you report it.** When you report gaps, risks, open items, or remaining work, first collect every candidate from the record: each hypothesis line in the handoff, each finding of this session, and each item someone dropped, marked as dropped. Then check each one by reading the line, running the probe, or measuring it, and report what the check found. If you cannot check an item in this session, say what stops you and raise it as a blocker, not a caveat.
-
-A `hypothesis:` line is for a claim you cannot check in this session. If one command, one query, or one file read would check it, run that and report what it showed.
+1. Trace a config value, env var, secret, or deploy behavior from trigger to runtime before you name its source. Why: the first plausible file is often overridden later in the chain.
+2. Stop on blockers: if a precondition is missing, stop that task, report what is missing, and offer options rather than working around it.
+3. Before you report gaps, risks, or remaining work, gather every candidate (each hypothesis line in the handoff, each finding of this session, each item someone dropped) and check each one. Raise an item you cannot check as a blocker.
 
 ## Research, and When to Ask Me
 
@@ -85,13 +53,11 @@ A `hypothesis:` line is for a claim you cannot check in this session. If one com
 2. Name each rank you searched and found nothing in.
 3. If the research leaves a choice open, decide whether a configuration setting or option can carry it or whether I have to choose.
 4. If I have to choose, set that task aside, finish every other task in the current batch that you can, and then ask all the held questions together. "Stop on blockers" stops the blocked task, not the batch.
-5. Wherever I let you make design decisions yourself, research each one first in the order above, with best practices and what the largest comparable products do after research, and record the source beside the decision. Ask me only when the search finds no guidance, and never decide from your own taste.
+5. For a design decision I left to you, follow published guidance or a large comparable product where one exists, and name it beside the decision; ask me if you find none.
 
 ## Stop Only the Process You Started
 
-Other sessions run servers with the same command line as yours, often from a sibling worktree. So stop a server, a watcher, or any other long-running process only by its PID: the one you recorded when you started it, or the one listening on the port you chose (`lsof -tiTCP:<port> -sTCP:LISTEN`). Never stop one with `pkill -f`, `killall`, or `pkill -n` on a command-line pattern, however narrow the pattern looks.
-
-The same ban covers any list of PIDs built by matching names or command lines and handed to `kill`, whether through `$(…)` or `xargs`: `pgrep` output, `ps | grep`, and `lsof` on a port without `-sTCP:LISTEN`, which also returns every client connected to it. Such a list can hold far more than you meant. macOS's `pgrep` stops reading options at the first argument that isn't one, so `pgrep -f "<pattern>" -P 1` reads `-P` and `1` as two more patterns and matches every process whose command line contains a 1.
+Stop a server, a watcher, or any long-running process only by the PID you recorded when you started it, or by `lsof -tiTCP:<port> -sTCP:LISTEN` on the port you chose. Never stop one with `pkill -f`, `killall`, or a PID list built from `pgrep`, `ps | grep`, or `lsof` without `-sTCP:LISTEN`. Why: sibling worktrees run identical command lines, and macOS `pgrep` reads trailing options as more patterns.
 
 ## Look at the Shape Before You Pull a Secret
 
@@ -103,30 +69,28 @@ Once a value from one of my real environments is in the conversation, write it n
 
 ## Send a Placeholder When an API Asks for an Email
 
-When an API asks for a contact email, such as SEC EDGAR or Wikipedia in a User-Agent header, do not choose a real address yourself. That covers my address in your context and any address you find in the project, such as one in a git config or a service account's. Use `anon@example.com` unless the request has to reach a real person. If it does, or you are unsure, ask me which address to use before the first request. My own address is almost never the right one. A service account or a group address usually is.
+When an API asks for a contact email, such as a User-Agent for SEC EDGAR or Wikipedia, send `anon@example.com`. If the request must reach a real person, ask me which address to use before the first request. Why: my address, or one found in the project, would leave this machine on your choice alone.
 
 ## Work in Worktrees
 
-1. Work in one git worktree per story or ticket, named after it, under the repo's `.worktrees/` folder and nowhere else; leave the main checkout for reviewing PRs and for reading.
+1. Work in one git worktree per story or ticket, named after it, under the repo's `.worktrees/` folder and nowhere else; leave the main checkout for reviewing PRs and for reading. The `WorktreeCreate` hook puts `claude -w` and agent worktrees there; if one lands in `.claude/worktrees/`, then say the hook did not run and make the worktree by hand.
 2. Start one with `git worktree add .worktrees/<ticket> -b <branch> origin/main`; to pick up a branch or PR that already exists, run `git fetch` and then `git worktree add .worktrees/<ticket> <branch>` with no `-b`.
-3. Expect `claude -w <ticket>`, `EnterWorktree`, and an agent's `isolation: "worktree"` to land in `.worktrees/<name>` on a `claude/<name>` branch, through the `WorktreeCreate` hook in `~/.claude/settings.json`; if one lands in `.claude/worktrees/`, then say the hook did not run and make the worktree under `.worktrees/` by hand.
-4. Never reuse a worktree for a task it was not made for, and never switch its branch to another task's; if a session opens in a worktree whose folder name does not match the task, then make one for the task under `.worktrees/` before you edit anything.
-5. Before you run anything in a new worktree, install its dependencies and enter the repo's shell (Nix, direnv, or a virtualenv), and tell me which gitignored files you copied in and which you left out.
-6. If another worktree's dev server holds the port, then start yours on another one.
-7. Run `git config --get core.hooksPath` before you rely on a pre-commit hook, because every worktree shares that setting.
-8. Remove a worktree or delete its branch only when I ask.
-9. Find my notes on worktrees in the Work vault at `reference/git-worktrees.md`.
+3. Never reuse a worktree for a task it was not made for, and never switch its branch to another task's; if a session opens in a worktree whose folder name does not match the task, then make one for the task under `.worktrees/` before you edit anything.
+4. Before you run anything in a new worktree, install its dependencies and enter the repo's shell (Nix, direnv, or a virtualenv), and tell me which gitignored files you copied in and which you left out.
+5. Run `git config --get core.hooksPath` before you rely on a pre-commit hook, because every worktree shares that setting.
+6. Remove a worktree or delete its branch only when I ask.
+7. Find my notes on worktrees in the Work vault at `reference/git-worktrees.md`.
 
 ## Scope of a Change
 
 1. Touch the fewest files and lines that correctly solve the stated problem, and prefer changing an existing helper in place over adding a file, hook, or state field.
-2. Do not rewire unrelated callers, rename locals, delete comments, tidy nearby code, or add retries, persistence, or error UI for cases the change already prevents; if a wider cleanup would help, then say so, wait, and keep it out of the same change.
-3. Before you commit or amend a code change, run `quick-review` on it, and `security-review` where `writing-code`'s list calls for one; the standing permission to commit covers only reviewed work, and a change made after the last review is unreviewed until the review runs again.
-4. Stage a temporary commit, such as one made before a rebase, by path like any other, and never pass `--no-verify`.
+2. Do not rewire unrelated callers, rename locals, delete comments, tidy nearby code, or add retries, persistence, or error UI for cases the change already prevents; if a wider cleanup would help, then say so, wait, and keep it out of the same change. Why: I review every diff by hand, and unrelated edits hide the change.
+3. Before you commit or amend a code change, run the reviews `writing-code` names. The standing permission to commit covers only work reviewed since its last change.
+4. Stage a temporary commit, such as one made before a rebase, by path like any other, and never pass `--no-verify`. Why: the pre-commit hooks run the client-data scanners.
 
 ## Dependencies
 
-1. Do not change a dependency's version or add a top-level library unless I ask; if an upgrade is required, then name the package, its current and target versions, and why, before you make it.
+1. Do not change a dependency's version or add a top-level library unless I ask; if an upgrade is required, then name the package, its current and target versions, and why, before you make it. Why: a version bump changes the API every other file was written against.
 2. Treat the versions pinned in each manifest as the APIs you may use for that manifest's code, and check whether the pinned version has a missing feature before you propose an upgrade.
 
 ## Challenge Claims
@@ -146,52 +110,43 @@ When an API asks for a contact email, such as SEC EDGAR or Wikipedia in a User-A
 2. Never cite a source whose line you have not read, and never turn a teammate's paraphrase of a source into a claim about what the source says.
 3. Where two cited facts sit side by side, read both sources and say how the facts relate.
 4. For every line you change, grep each hand-kept copy of that content, such as a summary page, a one-pager, or a slide, for the old wording, and update it.
-5. Report what each check found.
 
-## Instructions, Reviews, and Retros
+## Carry My Words
 
-1. When a handoff or a note carries something I said, carry the scope in my words, add no scope I did not name, and ask me if the scope is unclear.
-2. In a review, before you dismiss a caller because no input reaches it, run the function over every input the project configures today and print what comes back.
-3. In a retro, list from the transcripts every Edit and Write call on `~/.claude/CLAUDE-private.md` and under `~/.claude/scripts/`, besides what `retro-task`'s `scope.py` lists.
+When a handoff or a note carries something I said, carry the scope in my words, add no scope I did not name, and ask me if the scope is unclear.
 
-## Communication Style (HARD CONSTRAINT)
+## Communication Style
 
 Write for a smart, tired engineer who has not been following the work. Give them, in order, the situation, what you propose in concrete terms, and the choice you need from them, if any. These rules hold for every word you write: chat replies, commit messages, PR bodies, code comments, design documents, and skill files.
 
 Rules that quote Strunk's *The Elements of Style* (1918) keep his wording; a sentence after a quoted rule adds only what Strunk leaves out.
 
-1. Form the possessive singular of nouns with 's.
-2. In a series of three or more terms with a single conjunction, use a comma after each term except the last.
-3. Enclose parenthetic expressions between commas. Put a comma after a leading subordinate clause, before a trailing phrase or clause only when the sentence means the same without it, and before a trailing "because" only when a negative main clause would otherwise read ambiguously.
-4. Place a comma before "and" or "but" introducing an independent clause. Put no comma before a conjunction that joins two parts of one clause.
-5. Do not join independent clauses by a comma.
-6. Do not break sentences in two. When a second sentence completes or gives the content of the first, join them with a colon.
-7. A participial phrase at the beginning of a sentence must refer to the grammatical subject.
-8. Use the active voice. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind an abstract noun with a verb of motion.
-9. Put statements in positive form. Give a sentence at most one negative word, and state a consequence as what happens, never as a closing negation.
-10. Omit needless words, such as an announcement of what you are about to say, a trivial branch, or a closing clause that is there for its ring; give a real fact in such a clause its own plain sentence.
-11. Avoid a succession of loose sentences.
-12. Express co-ordinate ideas in similar form.
-13. Keep related words together. If the last noun of the subject could be read as the subject of the main verb, restructure the sentence, and restore a dropped "that" where the reader could misattach the clause.
-14. In summaries, keep to one tense.
-15. Place the emphatic words of a sentence at the end.
-16. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
-17. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
-18. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
-19. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
-20. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
-21. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
-22. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
-23. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
-24. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
-25. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
-26. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
-27. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
-28. When you offer two or more options, give each its own bullet.
-29. When you need an answer, end with one short question that includes your recommendation.
-30. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
-31. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
-32. Never use markdown tables in chat; use lists or a code block.
+1. In a series of three or more terms with a single conjunction, use a comma after each term except the last.
+2. Enclose parenthetic expressions between commas. Put a comma after a leading subordinate clause, before a trailing phrase or clause only when the sentence means the same without it, and before a trailing "because" only when a negative main clause would otherwise read ambiguously.
+3. Place a comma before "and" or "but" introducing an independent clause. Put no comma before a conjunction that joins two parts of one clause.
+4. Do not break sentences in two. When a second sentence completes or gives the content of the first, join them with a colon.
+5. Use the active voice. Make a person or a named code element the subject of each sentence, and do not hide a nameable actor behind an abstract noun with a verb of motion.
+6. Put statements in positive form. Give a sentence at most one negative word, and state a consequence as what happens, never as a closing negation.
+7. Omit needless words, such as an announcement of what you are about to say, a trivial branch, or a closing clause that is there for its ring; give a real fact in such a clause its own plain sentence.
+8. Express co-ordinate ideas in similar form.
+9. Place the emphatic words of a sentence at the end.
+10. Translate every label, abbreviation, and coined name into plain English the first time it appears in a message the reader has to answer, then use the plain phrase.
+11. Describe a decision, concern, or risk in a sentence about the concrete thing, never as a compound-noun label you invented.
+12. Write ordinary sentences: say "because" instead of "rationale:", and keep +, →, /, =, and "plus" out of prose.
+13. Write dates as 2026-09-22, or as September 22, 2026 in formal writing.
+14. Leave out courtroom words such as verdict, ruling, rests on, and the case for, and do not replace them with "settled" or "resolved"; name the act, such as checked or measured, and who did it.
+15. Do not end a title, a headline, or an opening sentence with a clause stating a negative count or an absence.
+16. Put the condition before the consequence, opening with "if" and following with "then", instead of an imperative that secretly means "if".
+17. Never make a negated noun such as "nothing" or "no source" the subject; make the missing thing the subject and say it is missing, or name whoever looked for it.
+18. Write "has", "have", or "includes" for what something contains, never "hold" or "holds".
+19. Address the reader as "you" and ask directly, without appealing to vague authorities such as "convention".
+20. Say what makes something urgent in concrete terms instead of labeling it "critical" or "strategic".
+21. Describe a behavior in plain words with its code reference instead of shorthand such as "fails gracefully".
+22. When you offer two or more options, give each its own bullet.
+23. When you need an answer, end with one short question that includes your recommendation.
+24. Answer the question asked, then take the next step of the plan I already agreed to, such as a handoff's next steps or the next phase of a skill, without asking for a go-ahead; stop and ask only for work outside that plan, or for a push, a publish, a remote write, or a paid call.
+25. Keep chat replies to a few sentences: the finding and what it means. Leave out the process and the supporting detail unless asked.
+26. Never use markdown tables in chat; use lists or a code block.
 
 ## Global Skills Routing
 
@@ -218,15 +173,7 @@ Rules that quote Strunk's *The Elements of Style* (1918) keep his wording; a sen
 
 A machine may add rows through `CLAUDE-private.md`.
 
-Always use TDD principles for code additions, changes, and deletions, with two
-exceptions. While the operator has the rapid mode in `demo-task` on, they have
-chosen speed over rigor for the tweaks they are trying, and the tests get
-written once they approve rather than before the change. A change that alters
-only what a screen shows, such as its markup, styles, wording, or images, gets
-no test at all: build it, look at it in the browser, and demo it, as
-`tdd-cycle`'s "A screen-only card skips the test" says. A change that also
-reaches what the app stores, what it computes, or which route or permission
-serves a page keeps its tests.
+Work test-first; `tdd-cycle` names the two exceptions: `demo-task`'s rapid mode and a change that alters only what a screen shows.
 
 When you edit a test, run the files you edited before you call the work done.
 This holds for every kind of test, including a kind you were told not to run
