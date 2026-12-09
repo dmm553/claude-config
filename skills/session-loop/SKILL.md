@@ -1,6 +1,6 @@
 ---
 name: session-loop
-description: Runs a long build as a series of fresh Claude Code sessions instead of one that fills up, each session working until its context reaches the 500,000 handoff ceiling or the same check fails three times running. Invoking it checks the repository, writes the handoff through clear-task when none exists, reports what is blocking, and starts the loop — the operator never types a shell command. Also carries the working agreement behind it: how big a session should be, the context bands where delegating starts to pay at this ceiling, and session_budget.py for measuring where sessions actually handed off. Use when starting or resuming unattended work, or when sessions keep running out of context. Whether to delegate at all, and what a subagent prompt must carry, is in the subagents skill.
+description: Runs a long build as a series of fresh Claude Code sessions instead of one that fills up, each session working until its context reaches the 500,000 handoff ceiling or the same check fails three times running. Invoking it checks the repository, writes the handoff through clear-task when none exists, reports what is blocking, and starts the loop — the operator never types a shell command. Also carries the working agreement behind it: how big a session should be and session_budget.py for measuring where sessions actually handed off. Use when starting or resuming unattended work, or when sessions keep running out of context. Whether to delegate at all, and what a subagent prompt must carry, is in the subagents skill.
 ---
 
 # session-loop — run the work as a series of fresh sessions
@@ -141,19 +141,10 @@ python3 ~/.claude/skills/session-loop/scripts/session_budget.py . --self
 Details, flags, and the permissions warning:
 [references/driver-loop.md](references/driver-loop.md).
 
-## When to delegate, and when it costs double
+## When to delegate
 
-1. Before every subagent or workflow, ask:
-
-> After this agent returns, will I open the same material it opened?
-
-2. If yes, do not delegate.
-3. Delegate when the agent's context replaces one you would otherwise have paid: research against sources you will never open, wide searches where only the answer matters, and independent checking of a list of claims.
-4. Match the model to the task: Haiku for wide or mechanical passes where only the answer matters, Sonnet for judgment you will not re-read yourself, and the driver model for the reasoning you hold in this session. If the choice is close, take the more capable model.
-5. Do not delegate work you will review, such as a change you then read line by line.
-6. Run `quick-review` and `security-review` yourself, never in subagents, except the stages of a staged `quick-review` that its `details/stages.md` lets run in parallel; the loop contract names them outright because a worker never sees this file.
-7. Below about 100,000 context, delegate nothing; the band where delegating wins opens around 130,000, and that is never a reason to hand off early.
-8. Take the standing exception for investigation, and what a delegation prompt must carry, from `subagents`; the context bands here were measured at a 170,000 ceiling and have not been measured at 500,000.
+1. Take whether and how to delegate from `subagents`.
+2. Run `quick-review` and `security-review` in the worker session itself, except the stages of a staged `quick-review` that its `details/stages.md` lets run in parallel; the loop contract names them because a worker never sees this file.
 
 ## Shaping a session
 

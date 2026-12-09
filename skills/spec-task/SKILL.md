@@ -177,15 +177,8 @@ complex           While <precondition>, when <trigger>, the <system>
 16. If a command cannot run yet, say so and why, and never paste an imagined result.
 17. Give anything the operator rejected its own requirement saying it is gone, in the unwanted or state-driven pattern, with a proof that fails while it is still there.
 18. Cite where it was observed for any requirement describing how an existing system behaves, such as "like X does" or a claim about a protocol, format, or product: a URL, a file path, or a command whose output shows it.
-19. If a requirement or story says where a change will show up, such as which environments get it, list every environment the repository deploys and, for each, quote the line in the file or script that deploys it showing the change reaches it. If the change cannot reach an environment, give that environment its own requirement or put it in Section 5's out-of-scope list.
-20. If the slice will make the same edit in three or more places, such as one marker on every field or one check in every handler, name the shared place that will carry it, such as a component, a helper, or a base class, and make building that place its own task ahead of the edits. Name that place in the story the operator approves.
-21. If a story leaves a step to the operator, check whether a tool on this machine could do it, such as the gh CLI or a cloud CLI. If one can, give the step to the agent instead, and have the story name the remote write the operator approves at the stop.
-22. Give a requirement to compare against reference material a proof that fails when no reference is saved: name a directory outside the repository for the reference images, and make the proof list at least one image there beside the capture. Require the card's note to name each reference image used; a search result with no picture is not a reference.
-23. End every slice in a requirement whose proof command produces something a person can look at and operate. If every requirement is an internal module, the cut was horizontal.
-24. Where the slice's behavior is reachable only by a request the product's own screens never send, such as a server refusing a save no edit can produce, say so in that last requirement. Prove it with the test that sends the request, have the demo show the screens behaving as before, and never forge the request at the demo.
-25. Where the definition of released says a person operates the thing, prove one requirement by the input that person sends, the press, keystroke, or request itself arriving as it does in the assembled product, never by calling the code it would reach. If `project-drive` is listed, load it for how to send real input; if not, say so in one line and write the requirement anyway.
-26. Have the card carrying that requirement write the operator's steps and commit no script: its design writes the demo file's operate-it steps into `/.tmp/demos/<date>-<slug>/demo.md` by `demo-task` Section 3's method, with a "check after" line for each thing the person will see, and its check reads "walked at the demo". Add no browser test, drive script, or driver to the repository.
-27. Aim that input at the thing as a person sees it, never at a coordinate the code returns: name the target from the screen, and compare what answers the input against what the person aims at.
+19. End every slice in a requirement whose proof command produces something a person can look at and operate. If every requirement is an internal module, the cut was horizontal.
+20. If a requirement or story says where a change will show up, the slice makes the same edit in three or more places, a story leaves a step to the operator, a requirement compares against reference material, the slice's behavior is reachable only by a request the product's screens never send, or the definition of released says a person operates the thing, then read [references/conditional-requirements.md](references/conditional-requirements.md) now and apply each rule whose case matches.
 
 ## 5. What this run writes, and where each piece lands
 
@@ -271,7 +264,7 @@ Story: As a <person who uses the product>, I can <what they can do>.
    4. Revise, and say what changed in each place.
    5. Re-enter at Section 4 and come forward through 6 and 7: renumber the requirements, re-run the coverage check, and regenerate the command list where there is one, never patching in place. Section 8 writes a design edit from step 3 like any other.
 2. End the loop when a round produces no new or changed requirement; a finding that lands only in out of scope, a one-line rejection, or a design-document-only edit starts no new round. Print how many rounds ran and what the last found.
-3. If a fourth round still changes a requirement, stop, hand the operator the remaining findings, and end the message asking which to fold in and which to leave.
+3. If a second round still changes a requirement, stop, hand the operator the remaining findings, and end the message asking which to fold in and which to leave.
 4. Treat the previous round's report as context, not precedent: run `design-gap-task` again every round, and let its filter drop duplicates on their merits.
 5. Close this loop before any card exists.
 

@@ -204,10 +204,5 @@ spec -> build -> DEMO
 
 ## What this template does NOT do
 
-1. It decides, sizes, and pulls no next slice, and writes no EARS requirements or proof commands; that is `spec-task`.
-2. It runs no build work; that is `tdd-cycle`, or `session-loop` unattended.
-3. It inspects no process, reads no transcripts, and changes no skill; that is `systematize`, when the operator asks.
-4. It repairs no failing proof command.
-5. It decides no definition of released; the operator settles it in `spec-task` Section 1.
-6. It writes no status, card id, or slice number into a design document.
-7. It pushes nothing outward.
+1. It writes no status, card id, or slice number into a design document.
+2. It pushes nothing outward.

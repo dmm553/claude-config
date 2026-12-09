@@ -10,7 +10,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 3. For the operator, make the Write call the last thing in the turn, with no text before or after it and no printed block.
 4. Write every consideration into the sections first, and assemble the prompt from them last.
 5. If you find a missing consideration while writing the prompt, return to §12, add it to its section, and regenerate the prompt; never append to the prompt.
-6. Use no pronoun for a person, and never "you" or "I" for either party, in the sections or the block: name "the agent" or "the operator" every time, except inside a direct quotation.
+6. Use no pronoun for a person, and never "you" or "I" for either party, in the sections or the block: name "the agent" or "the operator" every time, except inside a direct quotation. Why: a fresh session reads "you" as itself, so a pronoun in a handoff misassigns who does what; this overrides CLAUDE.md's rule to address the reader as "you".
 
 ## 0. Who reads this next (settle it before writing anything)
 
@@ -142,34 +142,19 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 7. Once a session has done what an inherited quote asked, strike it in one line naming what it did.
 8. Write `None` only where this session has no final turn and the opening prompt carried no quote, and then leave the heading out of the prompt in §13.
 
-## 12. Completeness gate (the frontloading forcing function)
+## 12. Completeness gate
 
-1. Before writing the prompt, answer each question in your reasoning, not the response:
-   - If the fresh chat read only §1–§11, what would it still get wrong or have to ask?
-   - What did this session try that failed, that §4 does not yet name?
-   - What rule or preference did the operator state that §5 does not yet capture?
-   - What durable thing did this session learn that §6 does not yet record?
-   - Which defect, or unexplained warning or error, is neither fixed nor named on a card in §4?
-   - What credential or test access that §8's next action needs does §7 not list?
-   - What path, link, command, or skill that §8's next action needs does §9 not list?
-   - What fact obvious right now would be invisible after /clear?
-   - Which claim in §4 or §6 is an unmeasured explanation, untagged or riding on a neighbouring `verified`? Read every "because", "so", "due to", "caused by", and "which is why" in those sections, split each out, and mark it `hypothesis:`.
-   - Which reference in §1–§11 names a line rather than a greppable identifier?
-   - Is §11 the operator's final turn word for word, or a shortened or tidied version?
-   - Did the invoking line carry words after `/clear-task`, does §11 quote them, and does the block carry them under its own heading?
-   - Is §8's first step what §11 asks for? Move anything ahead of it behind it or into the list of what is left.
-   - If §11 is a question this response answers, does §8's first step put that answer in front of the operator and wait?
-   - Does §10 list each `Decision (Claude)` in §4 that leaves something for the operator, or that sets behavior neither the acceptance criteria nor the interface rules, the app's existing pattern, or the CLAUDE.md design principles settle, and leave out each one those settle?
-   - Is each question the operator never saw in §10, and none in a card or under "Mentioned, not ours"?
-   - Is each item the operator said they do not care about struck in their words, rather than turned into a new open question?
-   - Does §1 name exactly one task with its issue id, and does every other issue id in §1–§11 appear under "Mentioned, not ours"?
-   - Does the artifact match what §0 settled?
-   - Going through the opening prompt item by item, which decisions, directives, and questions have been carried, recorded, struck, or dropped under §4's rules for documented and agent decisions, and which dropped or shortened without one? Write the list out, comparing against the inherited text, not memory.
-   - Which line belongs to an earlier session's goal, state, or completed work, records a choice about the session itself, or quotes more output than the one line that proves it? Cut it.
-   - Is the prompt longer than the one this session opened on? Name what grew, and run §2, §4, and §6's carry rules on it again.
-   - Which term did a session coin that the operator never used? Define it plainly at its first appearance in the response and again in the block, or replace it with plain words.
-   - Outside a direct quotation, which sentence, inherited lines included, uses a pronoun for a person, "you", or "I" instead of "the agent" or "the operator"?
-2. Integrate every gap into its section, never into the prompt, and proceed to §13 only when the questions surface nothing new.
+1. Before writing the prompt, confirm each of these in your reasoning, and fix a failure in its section, never in the prompt:
+   - §11 is the operator's final turn word for word, including any words after `/clear-task`, and the block carries those words under their own heading.
+   - §8's first step does what §11 asks, and if §11 is a question this response answers, that step puts the answer in front of the operator and waits.
+   - §1 names exactly one task with its issue id, and every other issue id in §1–§11 appears under "Mentioned, not ours".
+   - Each decision, directive, and question in the prompt this session opened on is carried, recorded, or struck in the operator's words, checked against the inherited text, not memory.
+   - Every unmeasured explanation in §4 and §6 is split out and marked `hypothesis:`.
+   - Every reference names a greppable identifier, not a line.
+   - Every term a session coined is defined plainly at its first appearance, or replaced.
+   - The prompt is no longer than the one this session opened on, or names what grew and drops what no open work needs.
+   - The artifact matches what §0 settled.
+2. Proceed to §13 only when every check passes.
 3. Work §0 through §12 one at a time, in order, every time, never merging neighbours or skipping §12.
 4. Where a section is empty, write `None` in its part of the prompt, or for §7 and §11 leave its heading out.
 
@@ -241,16 +226,3 @@ Open questions for you:
 9. Replace the whole `HANDOFF.md` when writing it, never append. Once the operator has accepted a slice, carry its working rules and their standing decisions, and leave out that slice's status lines, tasks, and requirements.
 10. Make the one turn that writing the file costs the whole report: the path and line count, nothing else. Take no further turn of your own; anything the operator types after it is a new instruction.
 11. Delete a stale `HANDOFF.md` left in the repository rather than writing over it; §0 says whether anyone is coming for it.
-
-## Notes on what this template does NOT do
-
-1. It runs no /clear and starts no session; the auto-clear mod does that from `pending-handoff.md`, or the operator does it by hand.
-2. It begins none of the next steps.
-3. It writes, commits, pushes, and posts nothing except the file §0 calls for, the launch line Stop adds beside it, and the backlog card §8 requires for a finished phase's owed work, and takes no destructive action.
-4. It prints neither the sections nor the block for the operator; a late consideration is fixed by rewriting the file, never by a postscript.
-5. It takes no second turn after writing `HANDOFF.md`.
-6. It labels a claim with no backing §2 line `unverified`.
-7. It hands an unmeasured explanation across as `hypothesis:`, separate from the reading it explains, in §4 and §6 alike.
-8. It never merges or skips sections, §0 and §12 included.
-9. It prints no empty section; a `None` in §7 drops the credentials heading.
-10. It chains to no other skill, except the `session-loop` launch line that Stop writes when the next steps need no answer from the operator.

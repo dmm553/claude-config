@@ -135,9 +135,7 @@ mix test path/to/test.exs
 
 **4b. Scope.**
 
-1. Implement exactly the ask, with no drive-by refactors, no speculative abstractions, and no unrelated cleanup.
-2. Revert any file in `git diff --stat` that the change does not directly require.
-3. Keep the line count proportional to the ask.
+1. Revert any file in `git diff --stat` that the change does not directly require, under CLAUDE.md "Scope of a Change".
 
 **4c. The hand-off, when the work came from a tracked issue.**
 
@@ -189,28 +187,9 @@ $ bd note <id> "Board.can_move_down checks is_free(col, row+1) for every cell.
 4. **Failure paths are the next tests, not a gate at the end.** Give every new error branch, every external call with a new error shape, and every new `else` arm its own test.
 5. Continue the cycle, building up functionality incrementally.
 
-## Key Principles
-
-1. **One test at a time**: don't write multiple tests upfront.
-2. **Small steps**: make each test cover one small piece of functionality.
-3. **Build incrementally**: prefer working code piece by piece to a whole module that might get thrown away.
-4. **Let tests guide design**: let the tests reveal the API and structure.
-
 ## Autonomous Behavior
 
-When activated:
-1. **Name what to test**: read `bd ready` for the card, or take the next
-   failing case from the work in hand. Do not hand the choice back when you
-   can make it.
-2. **Probe the boundaries it touches**: For each external API, schema, or unfamiliar library the test will touch, run a throwaway probe and paste the output into the chat. Skip only for pure internal logic.
-3. **Name the interface, then write one test**: say which public function or module the assertion attaches to, then create a focused test anchored to the probe output for that specific functionality
-4. **Run it (should fail)**: Verify the test fails as expected (Red is the result, not a phase you start in)
-5. **Implement minimum code**: Write just enough to pass
-6. **Run it (should pass)**: Verify it works. Where the change reaches something a person sees or plays — a web page, a game scene, a desktop window, a terminal screen — run that thing too and use it by hand, then look at what changed before the next test, every green, not once at the end. `writing-code` step 0 says how
-7. **Refactor structure if needed**: dead code the change orphaned, rule-of-three, the Open-Closed count — while tests pass. Duplication and name polish are review's, not this loop's
-8. **Self-Review**: Close the Step 4 gates — every clause of each criterion marked met or not met with its evidence, scope, and the commit-and-hand-off receipt when an issue tracks the work — against your own diff. If one fails, return to step 3 or step 7 before moving on.
-9. **Ask about next test**: "Should we add another test case, or move to different functionality?"
-10. **Run the review sequence**: once the feature is done, use the running thing by hand one last time (`writing-code` step 0), then run `quick-review`, then `security-review` when `writing-code`'s list says the diff needs one, and work the fix loop — see `writing-code`, "After the edit: the review sequence is owed". The Step 4 gates close your own loop; they do not stand in for the review.
+1. Run steps 0 through 4 for each card `bd ready` names without asking, and after the last card run `writing-code`'s review sequence. Ask only when the answer changes the design or what the product does.
 
 ## After each task, read your own room
 
@@ -220,27 +199,3 @@ When activated:
 2. If the reading is past the ceiling, hand off rather than starting the next card: write the handoff through `clear-task` and say you have, in the same turn, without asking permission first.
 3. **On `finish the step you are on`, finish the card in hand, commit it, write the handoff through `clear-task` yourself, and stop.** Do not start the next card.
 4. **On `keep going`, keep going**, and do not price the next card at what this whole session has cost.
-
-## What NOT to Do
-
-1. Don't write production code before tests.
-2. Don't write a test at an interface you haven't named out loud first.
-3. Don't write a test against an unfamiliar boundary without probing it first.
-4. Don't substitute "the docs say" or "I've seen this API before" for an actual probe.
-5. Don't write multiple tests at once.
-6. Don't skip the refactor step.
-7. Don't collapse duplication or polish names inside the loop; that is review's pass.
-8. Don't add features not driven by tests.
-9. Don't write complex implementations on first pass.
-10. Don't ship an "extension" that requires modifying N existing files in lockstep.
-
-## What TO Do
-
-1. Probe unfamiliar boundaries before writing the test.
-2. Name the interface the test asserts against before the test file exists.
-3. Write one failing test against the observed shape.
-4. Write minimum code to pass.
-5. Refactor structure while green; leave duplication and name polish to review.
-6. Use two structural levers, **(1) rule-of-three** and **(2) Hindsight Open-Closed** when *adding* a case requires editing many existing files, in retrospect and never speculatively.
-7. Repeat, and let tests guide the design.
-8. Hand the finished diff to the review sequence, because green is not done.
