@@ -1,7 +1,7 @@
 # Migrations, deploys, and scheduled readers
 
 1. Read this file now, before Pass 1, when the diff adds a migration, changes deploy or job configuration, or changes a value that a cache or a scheduled job reads.
-2. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+2. Walk each angle below in the pass its number names.
 3. Keep a Pass 8 finding only when this deploy triggers it, such as a cached value a cron job reads at midnight, and drop a hypothetical future change.
 
 ## Checklist lines

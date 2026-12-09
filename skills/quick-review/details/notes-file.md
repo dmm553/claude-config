@@ -9,7 +9,7 @@ mkdir -p "$(dirname "$notes")"
 ```
 
 2. If the file already exists, then read it, keep the passes it records, and run only the ones it lacks.
-3. After each pass, append that pass's dispositions, its artifacts, and its candidates to the file before you start the next one.
+3. After each pass, append that pass's artifacts and candidates to the file before you start the next one.
 4. At Classify and Output, read the candidates from the file.
 5. When you hand off mid-review, name the file in the handoff.
 6. For a staged review ([stages.md](stages.md)), key the file on the merge-base instead, `notes="$(git rev-parse --absolute-git-dir)/quick-review/staged-$(git merge-base HEAD origin/<default_branch> | cut -c1-8).md"`, so it lasts across fixes.

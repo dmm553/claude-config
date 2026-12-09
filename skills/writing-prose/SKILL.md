@@ -72,19 +72,9 @@ Every tier runs this on its finished text.
 13. Report any other band the script says you missed in one line with the reason you kept the text, or rewrite until it lands.
 14. Ignore the bands on text under five sentences.
 
-## Answer each sentence rule in writing
-
-Tier two and tier three run this after the voice check.
-
-1. Read the finished text against every rule in `~/.claude/CLAUDE.md` "Communication Style" except the five that govern the reply: the options rule, the ask rule, the rule to answer only what was asked, the chat-length rule, and the tables rule. A rule added to CLAUDE.md later joins the check unless you add it to that list.
-2. Put the answers in the reply that hands the text over, under a heading "Sentence rules", one entry per rule, named by its topic.
-3. Answer each entry by quoting every sentence you fixed under that rule, before and after; or by giving the number of sentences you read for it; or by saying in a few words why the rule cannot apply, such as "no dates".
-4. Under the colon rule, list every sentence that has no main verb, including headings' captions and bullets, and mark each fixed or kept with the reason.
-5. Treat an entry that says only "checked", "no issues", or "passes", and an entry with no answer, as an open item, and do not hand the text over while one is open.
-
 ## Order the reply that hands the text over
 
-1. Print the voice check report and the "Sentence rules" entries first, right after any block that `~/.claude/CLAUDE.md` requires at the top of a reply, such as the Evidence block, and put nothing else before them.
+1. Print the voice check report first, right after any block that `~/.claude/CLAUDE.md` requires at the top of a reply, such as the Evidence block, and put nothing else before them.
 2. Print last, together, everything else the operator has to read: what you did this turn, including work unrelated to the text, the text or the path to its file, any finding about it, and the one question or choice it needs from them.
 3. Never put a check, a report, or a note after that closing group.
 
@@ -115,7 +105,7 @@ An email carrying three asks, a PR body, a findings report, an in-repo README, o
 6. Check that nothing announces a count.
 7. Write the body, then the headings, then any opening summary, then the title, each from what the finished text actually says.
 8. Rename any heading that names something its own part's prose never mentions.
-9. Run the voice check, then answer each sentence rule in writing.
+9. Run the voice check.
 
 ---
 
@@ -179,9 +169,8 @@ from<TAB>rel<TAB>to
 
 1. Re-run `python3 scripts/graph_order.py --ideas ideas.tsv --graph graph.tsv` against the graph as it now stands.
 2. Run the voice check on `draft.txt`, and keep inversions ("rather than", "instead of", "not X but Y"), median sentence length, and long-sentence share inside the script's bands.
-3. Answer each sentence rule in writing.
-4. If the draft is over budget, cut ideas, never sentences, and go back to step 3.
-5. Give each item below a written answer naming something concrete; an item without one is open and stops the step.
+3. If the draft is over budget, cut ideas, never sentences, and go back to step 3.
+4. Give each item below a written answer naming something concrete; an item without one is open and stops the step.
    - A group spans adjacent units or none: name any group that appears in two units that are not adjacent, or any two units that draw on the same members, and which unit you cut or merged.
    - Every unit traces to at least one idea, and every idea lands or is logged dropped.
    - Each heading's key noun appears in its own unit's prose.
@@ -191,7 +180,7 @@ from<TAB>rel<TAB>to
    - One idea per unit: name any unit whose point needs "and" or "or" to state.
    - Transitions: write the transition between each pair of consecutive units as a short sentence, and name any you cannot write.
    - What the derivation revealed: one line, or "nothing".
-6. After any structural change, re-run step 3 and answer these checks again.
+5. After any structural change, re-run step 3 and answer these checks again.
 
 ### 8. Choose the form
 

@@ -1,7 +1,7 @@
 # Outside formats and outside input
 
 1. Read this file now, before Pass 1, when the diff parses a format that comes from outside (a file, a model's reply, a third-party payload) or takes input from outside the process. Angle 4.26, every variant the format allows, stays in the body.
-2. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+2. Walk each angle below in the pass its number names.
 
 ### 4.24 CWE-20 input validation
 

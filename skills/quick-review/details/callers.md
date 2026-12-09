@@ -18,7 +18,7 @@
 - 4.21 CWE-193 off-by-one
 - 4.22 CWE-697 incorrect comparison
 
-1. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+1. Walk each angle below in the pass its number names.
 2. List every function in the diff that is new or whose arguments or return value changed, and give each its own 1.3 line and its own 2.1 line; one example never stands in for the whole diff.
 3. On each 1.3 line, name every caller, including callers outside the diff, with the grep and its hit count beside the list.
 4. On each 2.1 line, say what that caller does with the result.

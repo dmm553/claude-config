@@ -24,7 +24,7 @@
 - 7.21 Test URL / response-shape assertions with weak regex
 - 7.22 A fixed bug's test belongs to the feature, and asserts the symptom
 
-1. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+1. Walk each angle below in the pass its number names.
 2. Delete a test of screen markup that the diff breaks; do not update its expectation.
 3. Walk 7.12-7.21, the hazards of test infrastructure, for every test the diff adds or edits.
 

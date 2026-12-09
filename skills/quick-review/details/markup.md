@@ -15,7 +15,7 @@
   - Direction B — component IS a role but does not declare it
   - Anti-anchor
 
-1. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+1. Walk each angle below in the pass its number names.
 
 ```
 Pass 5:

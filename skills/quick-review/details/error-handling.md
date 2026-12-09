@@ -1,7 +1,7 @@
 # Error handling
 
 1. Read this file now, before Pass 1, when the diff adds or changes a catch, a rescue, an error return, a fallback, or a warn or error log.
-2. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+2. Walk each angle below in the pass its number names.
 3. Find the Elixir shape of 2.11 in `language-elixir.md`.
 
 ## Checklist lines

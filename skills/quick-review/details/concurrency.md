@@ -11,7 +11,7 @@
 - 2.21 Unbounded attempt
 - 8.4 Shared destinations
 
-1. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+1. Walk each angle below in the pass its number names.
 
 ## Checklist lines
 

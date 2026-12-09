@@ -15,7 +15,7 @@
 - 5.1 Sibling-endpoint consistency
 - 5.10 CORS preflight for browser-callable endpoints
 
-3. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+3. Walk each angle below in the pass its number names.
 
 ## Checklist lines
 

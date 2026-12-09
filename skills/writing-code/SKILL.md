@@ -85,34 +85,10 @@ Before writing or dispatching any change, one-line or large, grep for each of th
 3. If the history shows a timeout, cap, retry limit, or guard was added on purpose, ask the operator before you remove or loosen it, even when a fix seems to need it gone.
 4. If the change is going to a subagent, put all four findings in its prompt up front; `subagents` holds the rest of what that prompt owes, and whether to send one at all.
 
-## Comments
+## Comments and names
 
-1. **Default: no comment.** If code needs a sentence to explain what it does, rename it or extract a smaller function first, then check whether the sentence is still needed.
-2. Keep only a comment that explains a non-obvious why: a constraint you did not choose, an ordering that looks arbitrary and is not, a workaround for a named bug with the bug named, or a tradeoff someone will otherwise "fix" back.
-3. **The deletion test.** Before keeping any comment, delete it and read the code; if the code tells you the same thing, leave it deleted. Run this on every comment in the diff, including ones you are touching but did not write.
-4. Write one comment per paragraph of code, never per line; if every line needs one, extract a named function.
-5. Hold a comment added to a file you did not create to a higher bar: it must be a why, and it must be about the change you are making.
-6. Treat doc-comments (`##`, `@doc`, `@moduledoc`, `///`, docstrings) the same: where the language's tooling consumes them, write one line saying what the thing returns, and put design rationale in `docs/`.
-7. Describe the code as it stands, never how it got there. Forbidden:
-
-- *History and contrast* — "the prior structure ran…", "now serializes only", "used
-  to provide". Git holds the history.
-- *Definition by absence* — describing the code by what it is not or no longer does,
-  such as "without holding the lock". State what it does, not what it avoids.
-- *Rationale for the change* — why the edit was made belongs in the commit message.
-  The comment carries only the lasting why a reader needs in order to understand the
-  code as written: an invariant it relies on, a safety property that is not obvious.
-
-8. In a test comment, state the invariant the test pins, not the structural mechanism it exercises.
-9. **Never leave commented-out code.** Delete it.
-10. Make a reference in a comment name a thing the reader can grep for, such as a heading, a symbol, or a quoted phrase, never a line number.
-11. **No dead code.** Delete branches the change made unreachable, helpers nothing calls, and temporary variables nothing reads, rather than commenting why they are kept.
-
-## Naming
-
-1. Before writing an explanatory comment, try the rename.
-2. Name what the thing IS or DOES, not how it is implemented.
-3. Call a function `validate_*`, `verify_*`, or `ensure_*` only if it performs that action; if it only returns a boolean, call it `is_*` or `has_*`.
+1. Match the comment density and naming of the surrounding code. Comment only a why the code cannot show, and delete code the change makes unreachable. Why: a stale comment misleads the next reader more than a missing one.
+2. Call a function `validate_*`, `verify_*`, or `ensure_*` only if it performs that action; if it only returns a boolean, call it `is_*` or `has_*`.
 
 ## Error returns, logs, and untrusted callers
 
@@ -179,7 +155,7 @@ Any code change, however small, owes this review sequence before the commit deci
 
 Then:
 
-1. Run the reviews inline in this session, never in subagents, except the stages of a staged `quick-review` that its `details/stages.md` lets run in parallel; `subagents` carries the measurement.
+1. Run the reviews where `subagents` says.
 2. Present the findings to the user and wait for explicit per-action authorization before any commit, amend, or push, under `git-commit`'s rules.
 3. Handle the findings by `quick-review`'s "Re-review and the fix loop".
 4. **Prose-only diffs are exempt.** If no hunk anywhere in the diff is an executable change, only prose files (`*.md`, `*.txt`, `*.rst`) or comment-only hunks, skip the sequence; otherwise the whole diff is in scope.

@@ -16,7 +16,7 @@
 - 2.19 Read skew
 - 4.2 Schema default ≠ DB default
 
-1. Walk each angle below in the pass its number names, give it a disposition, and print its line in the Checklist under that pass.
+1. Walk each angle below in the pass its number names.
 
 ## Checklist lines
 

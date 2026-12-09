@@ -1,11 +1,11 @@
 ---
 name: quick-review
-description: Fast single-agent code review in nine structured angle passes, each having to say where it landed, with conditional angle files the diff's own content calls in (queries, concurrency, callers, endpoints, error handling, outside formats, deploys, markup, tests, TypeScript, Elixir). Fights LLM magic-number satisficing by forcing explicit per-angle analysis. Also holds the Yes-to-any gate that every fix has to clear — security, performance, maintainability, spec compliance — and the loop that re-runs the reviews until the working tree comes back clean. Use when reviewing code changes, diffs or PRs, when asked for a quick review or a code review, and when deciding what to do with the findings afterwards.
+description: Fast single-agent code review in nine passes of named angles, with conditional angle files the diff's own content calls in (queries, concurrency, callers, endpoints, error handling, outside formats, deploys, markup, tests, TypeScript, Elixir). Also holds the Yes-to-any gate that every fix has to clear — security, performance, maintainability, spec compliance — and the loop that re-runs the reviews until the working tree comes back clean. Use when reviewing code changes, diffs or PRs, when asked for a quick review or a code review, and when deciding what to do with the findings afterwards.
 ---
 
 # Quick Review
 
-1. Run nine passes, each with a named-angle checklist, and give every live angle one disposition from **Demonstration discipline**: `DEMONSTRATED`, `N/A`, or `hypothesis:`. Never write "looks fine", never stop at the first few findings, and never write "NONE FOUND because <plausible sentence>".
+1. Run nine passes, each with a named-angle checklist, and walk every angle live in this diff. Report a finding only with the evidence **Evidence for a finding** asks for.
 
 ## Orchestrator guidance
 
@@ -19,7 +19,7 @@ description: Fast single-agent code review in nine structured angle passes, each
 2. **Load skills.** Load the language skill, any project guideline skill matching the diff, and every `CLAUDE.md` from the repo root to the diff's directory, each adding named angles to its pass; read [details/skills-to-load.md](details/skills-to-load.md) now for the list and the command that finds the CLAUDE.md files.
 3. **State Mission** in one sentence. Leave security to `security-review`, except input validation (4.24, in [details/outside-formats.md](details/outside-formats.md)); `writing-code` says which diffs owe one.
 4. **Check the requirement.** Find the issue, card, or spec the diff serves and check the diff against each acceptance criterion, reading [details/00-requirement.md](details/00-requirement.md) now for the method.
-5. **Run the 9 passes.** Before Pass 1, read every file the **Conditional angles** table calls for. In each pass, walk every live named angle and resolve it to one of the three dispositions. Write each pass to the notes file as it finishes, per "Record each pass as it finishes".
+5. **Run the 9 passes.** Before Pass 1, read every file the **Conditional angles** table calls for. In each pass, walk every live named angle. Write each pass to the notes file as it finishes, per "Record each pass as it finishes".
 6. **Classify** each candidate through the gates in order: Screen, Yes-to-any, Challenge, Destructive-recommendation, and Author-acknowledged deviation.
 7. **Output** per the template, printed in the session after any Evidence block CLAUDE.md asks for, never folded into it.
 
@@ -40,22 +40,18 @@ description: Fast single-agent code review in nine structured angle passes, each
 
 ## Scope and context
 
-1. Walk the named angles live in this diff and mark the rest `N/A`, with no minimum count of attempts.
+1. Walk the named angles live in this diff, and skip the rest.
 2. Treat pre-existing code on the call path as in scope, and ask whether the diff interacts with a problem; "Not my diff" is not a dismissal.
 3. When the diff changes or introduces a rule, such as a spec line, a validation, a database check, or a product decision, grep code, docs, and user-facing pages for the old rule's comparison and wording, and list every hit, edited by the diff or not. Make a hit that still enforces or states the old rule a **Fix**, never a Note; `pr-feedback-task` check 2 draws the same line for review comments.
 4. If a problem predates the branch and the diff does not make it worse, then report it in one line and leave it.
 5. Never put code the branch adds out of scope, whatever kind a commit subject names. Before the round ends, run a test against each hypothesis about the branch's own code, or raise it as a Flag, and never carry such a hypothesis into a handoff.
 6. Read surrounding code for each touched file: callers, callees, sibling functions, and related tests. Read and grep a file that a handoff or card calls out of scope, because it is out of scope only for changes.
 
-## Demonstration discipline (anti-satisficing v2)
+## Evidence for a finding
 
-1. Write each disposition as an observation, not a conclusion.
-2. Resolve every in-scope angle to exactly one of three states:
-   - **DEMONSTRATED:** backed by something that ran in this session and printed output in the chat, such as a mutation a test caught, an adversarial input that was rejected, or a grep returning the neutralizing line; cite the artifact.
-   - **N/A:** the angle is not live in this diff, with one line of why.
-   - **`hypothesis:`:** a suspected problem you could not produce the artifact for, flagged and labeled.
-3. Never use "carried" from an earlier session as a disposition: a whole-branch review checks each angle again against HEAD. Cite an earlier session's artifact only when you name it and show the code it covered has not changed since, and only for the functions it names.
-4. Check assertion strength as [details/proof-shapes.md](details/proof-shapes.md) "Assertion strength" says: by reading each clause against its assertion in the review after a card, and with at most ten mutations sampled at random from the changed lines in the whole-branch review before a pull request.
+1. Report a Fix or a Flag only with something that ran in this session and printed output, such as the input that breaks the code, a mutation a test missed, or a grep returning the offending line; write a suspected problem you could not reproduce as `hypothesis:`.
+2. In a whole-branch review, check each angle again against HEAD. Cite an earlier session's artifact only when you name it and show the code it covered has not changed since, and only for the functions it names.
+3. Check assertion strength as [details/proof-shapes.md](details/proof-shapes.md) "Assertion strength" says: by reading each clause against its assertion in the review after a card, and with at most ten mutations sampled at random from the changed lines in the whole-branch review before a pull request.
 
 ### The demonstrate-line — what owes an artifact even on a CLEAN bill
 
@@ -64,7 +60,7 @@ description: Fast single-agent code review in nine structured angle passes, each
    1. Assertion strength / test coverage
    2. Atomicity / TOCTOU
    3. Error-return shape (raise vs `{:error, _}`)
-3. Give every other angle a prose disposition that cites the line, never a story. Leave injection and authorization proofs to `security-review`.
+3. Leave injection and authorization proofs to `security-review`.
 
 ### Proof-shape catalog
 
@@ -446,7 +442,7 @@ Before you dismiss a caller because no input reaches it, run the function over e
 ## Output
 
 1. Print this block in the session, after any Evidence block CLAUDE.md asks for.
-2. Fill the Checklist and Files sections in full; a count, or a line saying the review found nothing, does not replace them.
+2. Fill the Checklist and Files sections in full.
 
 ```
 # Quick Review
@@ -466,17 +462,7 @@ Before you dismiss a caller because no input reaches it, run the function over e
   An in-scope class with no artifact here is an incomplete review, not a clean one.
 
 ## Checklist
-  Every pass, in order. Each angle in a pass the diff touches gets one line: <number> <name>: <disposition>, <what you saw>, with N/A and its reason where the angle is not live.
-  A pass with no live angle gets one line saying why.
-  e.g. Pass 2 — Adversarial
-       2.3 self-race: DEMONSTRATED, two concurrent saves left one row
-       2.5 replay: N/A, the route takes no client-supplied id
-  e.g. Pass 3 — Error handling: N/A, no error path in the diff
-  e.g. Pass 6 — Doc coherence
-       6.8 import.sh:28 "No files to read in $dir" (both folders): spec says
-           "cannot read the files in the source folder": target folder
-           has no words → finding
-       6.8 import.sh:64 "$undo is missing": no words → finding
+  One line per pass: the angles that were live and what each found, or why the pass had no live angle.
 
 ## Files
   Every file in scope, marked read or skipped; a skip names its reason in a few words.
