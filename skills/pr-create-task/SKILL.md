@@ -117,7 +117,7 @@ git diff origin/<base>...HEAD -- <each operational path>
    - A load-bearing operational fact a deployer or reviewer cannot infer from the diff, such as a manual follow-up.
    - A rider commit doing something distinct from the headline, in one line.
 6. Write the body to a markdown tempfile and pass it to `gh` with `--body-file`, with no terminal-command dumps and no whitespace noise.
-7. **No AI attributions**: no "Generated with", no "Co-Authored-By", nothing.
+7. Keep the AI attribution footer that Claude Code or `ghx` supplies, so a reader can tell an agent wrote the PR.
 
 ## Title
 
@@ -165,5 +165,4 @@ gh pr create --draft --base <base> --title "<title>" --body-file <tempfile>
 - Does not decide merge strategy. Whether the stack is squash-collapsed or
   preserved as sections is a separate, merge-time decision.
 - Does not treat CI-green as PR-body content.
-- Does not include AI attributions in the body or commits.
 - Does not chain to merge, deploy, or any other template.

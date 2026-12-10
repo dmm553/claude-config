@@ -1,6 +1,6 @@
 ---
 name: git-commit
-description: Enforces git commit conventions and authors commit messages — staging rules, subjects matched to the repository's own log, message-body authoring, no AI attributions, when to amend instead of adding a follow-up commit, and safety checks. Use whenever committing, amending, pushing, branching, OR drafting/proposing a commit message — even speculatively, before authorization.
+description: Enforces git commit conventions and authors commit messages — staging rules, subjects matched to the repository's own log, message-body authoring, AI attribution, when to amend instead of adding a follow-up commit, and safety checks. Use whenever committing, amending, pushing, branching, OR drafting/proposing a commit message — even speculatively, before authorization.
 ---
 
 ## When to invoke
@@ -27,7 +27,7 @@ git log --no-merges --format='%s' -60
 4. If the recent subjects break from the older ones, match the older ones.
 5. Treat a commit message the operator wrote or reworded themselves as the pattern for every commit after it, subject and body alike.
 6. Apply everything under Body Content in every repository; only the subject follows the repository.
-7. **NEVER include AI attributions**, such as "Co-Authored-By: Claude", "Generated with Claude Code", or "via Happy".
+7. End each message with the AI attribution trailer Claude Code supplies, such as `Co-Authored-By: Claude …`, so a reader can tell an agent wrote the commit.
 8. **NEVER reference a bd (beads) card in a commit message**, not its id, in the subject, the body, or a trailer; the card's note names the commit instead.
 9. If an external issue, such as a Jira key or a GitHub issue, tracks the work, name it the way the repository's log already does: a subject prefix such as `ABC-6:` or a closing `Jira: ABC-6` line.
 10. In `~/.claude` itself, name no issue at all, under `systematize`, "Keep every client and project out of `~/.claude`".
