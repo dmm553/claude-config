@@ -8,6 +8,7 @@
 
 # Shared instructions, and the statusline script with its tests.
 !/CLAUDE.md
+!/PRINCIPLES.md
 !/README.md
 !/statusline-command.sh
 !/statusline-command.test.sh

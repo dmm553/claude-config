@@ -190,7 +190,7 @@ complex           While <precondition>, when <trigger>, the <system>
 6. Write nothing else: no plan file, index, leaf, decision record, or user-story list on disk. Where a look-ahead sketch exists, put the later requirements there with no requirement text, proof command, status, or slice number.
 7. Derive a requirement's status by running its proof command in this session, never from memory.
 8. Name the slice that will replace each `stubbed` requirement.
-9. Write the prose by CLAUDE.md "Communication Style".
+9. Write the prose by PRINCIPLES.md "Communication Style".
 
 ## 6. Task breakdown and sizing
 

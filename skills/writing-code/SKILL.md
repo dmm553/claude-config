@@ -166,4 +166,4 @@ Then:
 - Test structure and the red-green-refactor loop: `tdd-cycle`.
 - What the review passes look for: `quick-review` and `security-review`; this skill says when they run.
 - Commit and push authorization, and commit messages: `git-commit`.
-- Prose written to the user: Communication Style in the global `CLAUDE.md`.
+- Prose written to the user: Communication Style in the global `PRINCIPLES.md`.

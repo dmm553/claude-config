@@ -9,6 +9,7 @@ yourself. They stand alone except where an entry says otherwise.
 
 ```
 CLAUDE.md                   instructions loaded into every session
+PRINCIPLES.md               the rules any model can follow, imported by CLAUDE.md
 skills/                     sixteen skills, described below
 statusline-command.sh       the statusline, with its tests beside it
 statusline-command.test.sh
@@ -17,6 +18,12 @@ statusline-command.test.sh
 ## CLAUDE.md
 
 Standing instructions. Most of them exist because something went wrong once.
+
+The rules that make sense to any model sit in `PRINCIPLES.md`, and `CLAUDE.md`
+imports them with `@~/.claude/PRINCIPLES.md`. Point another tool's global rules
+file at `PRINCIPLES.md`, such as Gemini's `~/.gemini/GEMINI.md`, and it follows
+the same rules without the skills routing that only Claude Code understands.
+The sections described below live in `PRINCIPLES.md`.
 
 The longest section asks for evidence. Any response that makes a claim about the
 project has to open with what was actually checked, tagged so every claim points

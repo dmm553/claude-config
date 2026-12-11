@@ -135,7 +135,7 @@ mix test path/to/test.exs
 
 **4b. Scope.**
 
-1. Revert any file in `git diff --stat` that the change does not directly require, under CLAUDE.md "Scope of a Change".
+1. Revert any file in `git diff --stat` that the change does not directly require, under PRINCIPLES.md "Scope of a Change".
 
 **4c. The hand-off, when the work came from a tracked issue.**
 

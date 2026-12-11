@@ -41,6 +41,6 @@ Contents:
 25. If the definition of released says the operator operates the thing and you cannot send it the input a person sends, report the slice as not built as the demo's result, leave the requirement's status where the measurement puts it, and let Planning place the work.
 26. If the slice cannot produce an artifact a person can look at, say so plainly, name what is missing, and report it as work cut along module lines for Planning to correct.
 27. Paste the demo output into your message and send the file to the operator with `SendUserFile`; a path the operator has to open is not a demo.
-28. Send a file beyond the operator only on their word, per CLAUDE.md "Local Files by Default".
+28. Send a file beyond the operator only on their word, per PRINCIPLES.md "Local Files by Default".
 29. If a capture fails, exhaust the program's own capture before writing that no artifact exists, such as a framebuffer grab, a service's response, or a command-line tool's output written to a file, and say which call produced the file.
 30. Treat a Chrome tool that will not start under the Playwright rule, not as a failed capture.

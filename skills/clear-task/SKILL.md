@@ -10,7 +10,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 3. For the operator, make the Write call the last thing in the turn, with no text before or after it and no printed block.
 4. Write every consideration into the sections first, and assemble the prompt from them last.
 5. If you find a missing consideration while writing the prompt, return to §12, add it to its section, and regenerate the prompt; never append to the prompt.
-6. Use no pronoun for a person, and never "you" or "I" for either party, in the sections or the block: name "the agent" or "the operator" every time, except inside a direct quotation. Why: a fresh session reads "you" as itself, so a pronoun in a handoff misassigns who does what; this overrides CLAUDE.md's rule to address the reader as "you".
+6. Use no pronoun for a person, and never "you" or "I" for either party, in the sections or the block: name "the agent" or "the operator" every time, except inside a direct quotation. Why: a fresh session reads "you" as itself, so a pronoun in a handoff misassigns who does what; this overrides PRINCIPLES.md's rule to address the reader as "you".
 
 ## 0. Who reads this next (settle it before writing anything)
 
@@ -94,7 +94,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 
 1. Capture the literal values of test credentials the operator handed over this session, with the environment each is for and what it unlocks.
 2. If none were handed over, write `None` and leave the credentials heading out of the prompt in §13.
-3. Keep every identifier from a real environment, such as a principal id, client id, tenant or subscription id, key, token, or connection string, out of every section, `verified` lines included, and name the resource instead, per `~/.claude/CLAUDE.md` "Keep an Identifier Where You Found It".
+3. Keep every identifier from a real environment, such as a principal id, client id, tenant or subscription id, key, token, or connection string, out of every section, `verified` lines included, and name the resource instead, per `~/.claude/PRINCIPLES.md` "Keep an Identifier Where You Found It".
 
 ## 8. Next steps (ordered, next action first)
 
@@ -160,7 +160,7 @@ description: Produces a copy-paste continuation prompt for resuming work in a fr
 
 ## 13. The continuation prompt (the file's whole content)
 
-1. Assemble the file's text from §1–§11 in plain English for a fresh AI and the operator, per `~/.claude/CLAUDE.md` "Communication Style", without the code fence.
+1. Assemble the file's text from §1–§11 in plain English for a fresh AI and the operator, per `~/.claude/PRINCIPLES.md` "Communication Style", without the code fence.
 2. Trace every line to a consideration above; if you reach for something not in §1–§11, stop, add it to its section, and regenerate the whole block.
 3. Use this shape:
 

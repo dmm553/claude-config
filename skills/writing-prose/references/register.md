@@ -1,6 +1,6 @@
 # Register — how much distance to write from
 
-Read this before writing as the operator to someone they have written to before, such as a Slack message, a DM, or a short email to a colleague. It holds register: how formal to be, how warm, and how much of the reader's own world to explain back to them. `~/.claude/CLAUDE.md` "Communication Style" owns the sentence, and the skill body owns composition; this file restates neither. A first contact with a stranger, and anything a wider audience reads, defaults formal, and this file does not apply to either.
+Read this before writing as the operator to someone they have written to before, such as a Slack message, a DM, or a short email to a colleague. It holds register: how formal to be, how warm, and how much of the reader's own world to explain back to them. `~/.claude/PRINCIPLES.md` "Communication Style" owns the sentence, and the skill body owns composition; this file restates neither. A first contact with a stranger, and anything a wider audience reads, defaults formal, and this file does not apply to either.
 
 ## What is in here
 

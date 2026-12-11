@@ -102,9 +102,9 @@ $ find <dir> -maxdepth 1 -name '*.md' | sort
 
 ## 5. Findings Report
 
-1. Present only candidates that survived the step-(d) filter, from Section 3 or Section 4, in the Evidence-block format `~/.claude/CLAUDE.md`'s Evidence Format section requires.
+1. Present only candidates that survived the step-(d) filter, from Section 3 or Section 4, in the Evidence-block format `~/.claude/PRINCIPLES.md`'s Evidence Format section requires.
 2. Put REFs first, one ref per claim, and prefix with `hypothesis:` anything asserting a specific reason a gap exists rather than just that it exists.
-3. Write the prose per `~/.claude/CLAUDE.md`'s Communication Style section, naming the entity or the interacting systems and the missing rule directly.
+3. Write the prose per `~/.claude/PRINCIPLES.md`'s Communication Style section, naming the entity or the interacting systems and the missing rule directly.
 4. Include the full "considered and dropped" log from every step (d) underneath.
 5. Place every entity from Section 2, and every matrix cell from Section 4, in exactly one of three places: a surviving finding, a line in "considered and dropped", or a one-line "checked, no gap" note naming what closed it.
 6. Treat an entity or a matrix axis that appears upstream but nowhere here as an incomplete run.

@@ -9,7 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-COPIED = ["CLAUDE.md", "skills", "agents", "scripts"]
+COPIED = ["CLAUDE.md", "PRINCIPLES.md", "skills", "agents", "scripts"]
 SKIPPED = ["skills/auto-clear/"]
 
 

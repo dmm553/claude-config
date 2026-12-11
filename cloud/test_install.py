@@ -25,6 +25,7 @@ class Install(unittest.TestCase):
     def test_a_fresh_home_gets_the_rules_skills_agents_and_hooks(self):
         claude = self.install()
         self.assertEqual((claude / "CLAUDE.md").read_text(), (REPO / "CLAUDE.md").read_text())
+        self.assertEqual((claude / "PRINCIPLES.md").read_text(), (REPO / "PRINCIPLES.md").read_text())
         self.assertTrue((claude / "skills" / "quick-review" / "SKILL.md").is_file())
         self.assertTrue((claude / "agents" / "searcher.md").is_file())
         self.assertTrue((claude / "scripts" / "context_ceiling.py").is_file())

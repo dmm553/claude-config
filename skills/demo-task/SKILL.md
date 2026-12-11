@@ -8,7 +8,7 @@ description: Closes a finished slice — runs every proof command to find where 
 1. For the slice named in $ARGUMENTS, respond with the sections below in order. If $ARGUMENTS is empty, take the slice whose cards are demoable, say which, and quote the query that found it.
 2. Produce three deliverables: the demo in Section 3, the cards moved in Section 5, and the design document edits in Section 6. Section 4 is the one stop; everything after it records what the operator said there.
 3. Write everything the operator reads in plain English, with no requirement id, bead id, or coined word carrying a sentence.
-4. Keep CLAUDE.md's Evidence Format in full: the evidence block stays, and every claim carries its tag. Where plain English and evidence pull apart, write the plain sentence and put its tag on it.
+4. Keep PRINCIPLES.md's Evidence Format in full: the evidence block stays, and every claim carries its tag. Where plain English and evidence pull apart, write the plain sentence and put its tag on it.
 5. Use an id only as a tag after the clause it proves; state what the requirement asks for in the sentence itself.
 6. Build each section from the one above it; write no status tag before Section 2's commands have run.
 7. If a section fights the work rather than catching something, say so instead of skipping it.
@@ -187,7 +187,7 @@ spec -> build -> DEMO
    - A new requirement nobody has specified: one line in the look-ahead sketch, or a card where it is concrete enough to title, with no requirement text or proof command unless it lands in the next slice.
    - A dropped requirement: close its card as won't-do with the operator's words in the reason.
    - Rejected: one line saying why.
-2. Write a feedback point to Jira, Trello, or any outside tracker only when the operator asks, per `~/.claude/CLAUDE.md` "Change a card only when I ask".
+2. Write a feedback point to Jira, Trello, or any outside tracker only when the operator asks, per `~/.claude/PRINCIPLES.md` "Change a card only when I ask".
 3. Reopen nothing in the demoed slice: send new requirements and revisions to `spec-task` for a later slice, and never file a card with the demoed slice's label to fix what the demo found.
 4. Name every design document edited, quoting the sentence each gained or lost, and every card created or closed by id, and commit both through `git-commit`.
 

@@ -1,13 +1,13 @@
 ---
 name: writing-prose
-description: Composes prose a person reads for its argument — dumping every point before any order, heading, or count exists, then deriving the grouping and the sequence from what those points require of each other, then writing the headings and titles last, from the finished body. Scales to the output: one point needs no machinery, several parts need a traced list, and a document a reader navigates needs an idea graph with a derived order. Use when writing or restructuring an email, a design document, a README, a findings report, a memo, a proposal, a how-to or help guide, or a support runbook; when organizing a brain dump; when choosing section order, headings, or titles; or when prose reads as AI-written. Cites `~/.claude/CLAUDE.md` "Communication Style" for every sentence-level rule and never restates it.
+description: Composes prose a person reads for its argument — dumping every point before any order, heading, or count exists, then deriving the grouping and the sequence from what those points require of each other, then writing the headings and titles last, from the finished body. Scales to the output: one point needs no machinery, several parts need a traced list, and a document a reader navigates needs an idea graph with a derived order. Use when writing or restructuring an email, a design document, a README, a findings report, a memo, a proposal, a how-to or help guide, or a support runbook; when organizing a brain dump; when choosing section order, headings, or titles; or when prose reads as AI-written. Cites `~/.claude/PRINCIPLES.md` "Communication Style" for every sentence-level rule and never restates it.
 ---
 
 ## Purpose
 
 This skill owns composition: what gets said, in what order, under what headings.
 
-1. Take every sentence rule from `~/.claude/CLAUDE.md` "Communication Style", and never restate one here.
+1. Take every sentence rule from `~/.claude/PRINCIPLES.md` "Communication Style", and never restate one here.
 2. Leave code and the comments inside it to `writing-code`; this skill governs only how a comment's sentences read.
 3. Leave a brand, a page format, and a PDF to the print skill your private routing names, and reach that skill only when the ask names that kind of deliverable.
 
@@ -190,13 +190,13 @@ from<TAB>rel<TAB>to
 
 ## Choosing the form
 
-1. Write a local file at a path that fits the repository, in Markdown unless the ask names another format, as `~/.claude/CLAUDE.md` "Local Files by Default, No Publishing Without Asking" says.
+1. Write a local file at a path that fits the repository, in Markdown unless the ask names another format, as `~/.claude/PRINCIPLES.md` "Local Files by Default, No Publishing Without Asking" says.
 2. If the ask names a branded print deliverable and your private routing lists a skill for it, load that skill, hand it the derived order from step 3, and follow it from its first section; otherwise do not raise the subject.
 3. Publish only when the operator asks in their own words.
 
 ## What this skill does not cover
 
-Sentence rules belong to CLAUDE.md "Communication Style", code and comments to `writing-code`, commit messages to `git-commit`, a pull request body's content to `pr-create-task`, requirements to `spec-task`, and branded print to the print skill your private routing names.
+Sentence rules belong to PRINCIPLES.md "Communication Style", code and comments to `writing-code`, commit messages to `git-commit`, a pull request body's content to `pr-create-task`, requirements to `spec-task`, and branded print to the print skill your private routing names.
 
 ## Autonomous behaviour
 
