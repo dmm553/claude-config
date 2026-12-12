@@ -23,6 +23,9 @@ The rules that make sense to any model sit in `PRINCIPLES.md`, and `CLAUDE.md`
 imports them with `@~/.claude/PRINCIPLES.md`. Point another tool's global rules
 file at `PRINCIPLES.md`, such as Gemini's `~/.gemini/GEMINI.md`, and it follows
 the same rules without the skills routing that only Claude Code understands.
+Grok in T3 Code skips `~/AGENTS.md` but loads always-applied rules from local
+Cursor plugins, so run `scripts/cursor_principles_plugin.py` after each change
+to `PRINCIPLES.md` to rebuild that plugin.
 The sections described below live in `PRINCIPLES.md`.
 
 The longest section asks for evidence. Any response that makes a claim about the

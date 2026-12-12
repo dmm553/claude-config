@@ -22,10 +22,12 @@
 !/scripts/agent_usage.py
 !/scripts/context_ceiling.py
 !/scripts/worktree_create.py
+!/scripts/cursor_principles_plugin.py
 !/scripts/test_agent_cap_warning.py
 !/scripts/test_agent_usage.py
 !/scripts/test_context_ceiling.py
 !/scripts/test_worktree_create.py
+!/scripts/test_cursor_principles_plugin.py
 !/cloud/
 !/cloud/CLAUDE-environment.md
 !/cloud/install.py
