@@ -2,7 +2,8 @@
 
 Grok in T3 Code skips ~/AGENTS.md but loads always-applied plugin rules. A
 plugin rule needs frontmatter, so a symlink to PRINCIPLES.md cannot stand in
-for it. Run this again after every change to PRINCIPLES.md.
+for it. The hooks in scripts/git-hooks run this again after every commit or
+pull that changes PRINCIPLES.md.
 """
 import json
 from pathlib import Path

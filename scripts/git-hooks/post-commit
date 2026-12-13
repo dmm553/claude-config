@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rebuild the Grok principles plugin when a commit changes PRINCIPLES.md.
+git diff-tree --no-commit-id --name-only -r HEAD | grep -qx PRINCIPLES.md || exit 0
+python3 "$HOME/.claude/scripts/cursor_principles_plugin.py"

@@ -15,6 +15,46 @@ statusline-command.sh       the statusline, with its tests beside it
 statusline-command.test.sh
 ```
 
+## Setting up a machine
+
+Claude Code needs only the clone; Gemini, Grok, and the git hooks need one
+script after it. Before you start, install Claude Code, T3 Code, and
+Antigravity, sign in to each, and make sure `ssh -T git@github.com` greets you
+by name.
+
+Turn `~/.claude` into a clone where it stands, because Claude Code may already
+have made the folder. The ignore list skips every file it does not name, so the
+checkout leaves Claude Code's own files alone:
+
+```sh
+mkdir -p ~/.claude && cd ~/.claude
+git init -b main
+git remote add origin <your clone URL>
+git fetch origin
+git checkout -f -B main --track origin/main
+```
+
+Three files stay off GitHub, so copy each from a machine that has it if you
+want it here. `settings.json` has the hooks, plugins, and permissions, and the
+absolute paths in it need your home folder if it differs. `CLAUDE-environment.md`
+describes one machine's tools, so rewrite it for this one. `CLAUDE-private.md`
+names employers and clients, so copy it only where that work happens.
+
+Then run the setup script:
+
+```sh
+python3 ~/.claude/scripts/setup_machine.py
+```
+
+It links `~/.gemini/GEMINI.md` to `PRINCIPLES.md` and builds the Grok plugin.
+It also points git at the hooks in `scripts/git-hooks/`.
+
+T3 Code stores its settings under ids that work on one machine only, so turn on
+the Antigravity and Grok Build providers by hand and restart it. To check the
+result, ask Claude, Gemini, and Grok each to quote rule 1 of "Communication
+Style" from their loaded instructions without reading a file. All three should
+quote the rule about commas in a series.
+
 ## CLAUDE.md
 
 Standing instructions. Most of them exist because something went wrong once.
@@ -24,8 +64,9 @@ imports them with `@~/.claude/PRINCIPLES.md`. Point another tool's global rules
 file at `PRINCIPLES.md`, such as Gemini's `~/.gemini/GEMINI.md`, and it follows
 the same rules without the skills routing that only Claude Code understands.
 Grok in T3 Code skips `~/AGENTS.md` but loads always-applied rules from local
-Cursor plugins, so run `scripts/cursor_principles_plugin.py` after each change
-to `PRINCIPLES.md` to rebuild that plugin.
+Cursor plugins, so `scripts/cursor_principles_plugin.py` copies `PRINCIPLES.md`
+into one, and the git hooks that "Setting up a machine" turns on rerun it after
+each commit or pull that changes `PRINCIPLES.md`.
 The sections described below live in `PRINCIPLES.md`.
 
 The longest section asks for evidence. Any response that makes a claim about the
