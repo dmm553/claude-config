@@ -34,11 +34,19 @@ git fetch origin
 git checkout -f -B main --track origin/main
 ```
 
-Three files stay off GitHub, so copy each from a machine that has it if you
-want it here. `settings.json` has the hooks, plugins, and permissions, and the
-absolute paths in it need your home folder if it differs. `CLAUDE-environment.md`
-describes one machine's tools, so rewrite it for this one. `CLAUDE-private.md`
-names employers and clients, so copy it only where that work happens.
+Three files stay off GitHub. `settings.json` has the hooks, plugins, and
+permissions. The tracked `cloud/settings.json` has the hooks every machine
+shares, and a machine starting without a `settings.json` copies it:
+
+```sh
+cp ~/.claude/cloud/settings.json ~/.claude/settings.json
+```
+
+Add plugins and permissions to it by hand, because another machine's copy names
+that machine's own folders and work. `CLAUDE-environment.md` describes one
+machine's tools, so write one for this machine or leave it out.
+`CLAUDE-private.md` names employers and clients, so copy it only where that work
+happens.
 
 Then run the setup script:
 
