@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rebuild the Grok principles plugin when a pull or merge changes PRINCIPLES.md.
+git diff --name-only ORIG_HEAD HEAD | grep -qx PRINCIPLES.md || exit 0
+python3 "$HOME/.claude/scripts/cursor_principles_plugin.py"

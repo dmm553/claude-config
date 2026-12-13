@@ -23,11 +23,16 @@
 !/scripts/context_ceiling.py
 !/scripts/worktree_create.py
 !/scripts/cursor_principles_plugin.py
+!/scripts/setup_machine.py
+!/scripts/git-hooks/
+!/scripts/git-hooks/post-commit
+!/scripts/git-hooks/post-merge
 !/scripts/test_agent_cap_warning.py
 !/scripts/test_agent_usage.py
 !/scripts/test_context_ceiling.py
 !/scripts/test_worktree_create.py
 !/scripts/test_cursor_principles_plugin.py
+!/scripts/test_setup_machine.py
 !/cloud/
 !/cloud/CLAUDE-environment.md
 !/cloud/install.py
