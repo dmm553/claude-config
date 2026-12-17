@@ -30,7 +30,7 @@
 #                         tree there counts as progress, the reviewer reads
 #                         its diff too, and uncommitted work there stops the
 #                         run. Repeat it for each repository
-#   --permission-mode M   bypassPermissions (default), acceptEdits, dontAsk, ...
+#   --permission-mode M   auto (default), bypassPermissions, acceptEdits, ...
 #   --logs DIR            where to keep each run's JSON summary
 #                         (default: ~/.claude/session-loop/REPO_NAME)
 #   --dry-run             print the command each iteration would run, and stop
@@ -56,10 +56,10 @@ HANDOFF="HANDOFF.md"
 HANDOFF_AT=500000
 # The loop exists to commit unattended, and a headless session cannot answer a
 # permission prompt — the prompt becomes a silent denial, HEAD never moves, and
-# the run halts within two sessions. bypassPermissions is the one mode under
-# which the session's own commit is not prompted. This is why the file is a
+# the run halts within two sessions. Under auto a classifier answers instead of a
+# prompt, and the session's own commit goes through. The handoff is still a
 # program the loop runs, not a note it reads: see "Permissions" in the reference.
-PERMISSION_MODE="bypassPermissions"
+PERMISSION_MODE="auto"
 # Opus 5.5. The `opus` alias resolves to whatever the latest Opus is when it runs,
 # which would change the driver under a long run, so the full id is pinned.
 # Override with --model.
@@ -717,6 +717,15 @@ $PENDING_FINDINGS"
   # connectors are blocked by name even where the variable has dropped them.
   set -- "$@" --disallowed-tools Artifact mcp__chrome-devtools \
     mcp__claude_ai_Gmail mcp__claude_ai_Slack mcp__claude_ai_Google_Calendar
+  # What a session cannot take back, or must never do, refused in every mode. A
+  # rule matches the command's text only, so each starts with its subcommand:
+  # `git * push *` and `git -C * push *` also refuse a commit that says "push".
+  set -- "$@" \
+    'Bash(git push *)' 'Bash(git reset *--hard*)' 'Bash(git clean -*f*)' \
+    'Bash(git stash drop *)' 'Bash(git stash clear*)' \
+    'Bash(git commit --no-verify*)' 'Bash(git commit --amend --no-verify*)' \
+    'Bash(git commit -n *)' \
+    'Bash(pkill *)' 'Bash(killall *)' 'Read(~/.ssh/**)' 'Read(~/.aws/**)'
   [ -n "$MODEL" ] && set -- "$@" --model "$MODEL"
 
   if [ "$DRY_RUN" -eq 1 ]; then
@@ -888,7 +897,7 @@ RECORD
   # the fullest and most expensive part of its context.
   #
   # It does NOT inherit $PERMISSION_MODE, because the builder needs
-  # bypassPermissions to commit unattended and a reader needs no such thing.
+  # a mode that lets it commit unattended and a reader needs no such thing.
   #
   # What the reader may run is settled by the prompt, not by a pattern. An
   # allowlist of command names cannot span languages — the same reviewer needs
