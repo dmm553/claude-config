@@ -1333,12 +1333,17 @@ for flag in "--output-format json" "--permission-mode"; do
 done
 # The loop's whole job is to commit unattended, and a headless session cannot
 # answer a permission prompt: the prompt becomes a silent denial, HEAD never
-# moves, and the run halts on "changed nothing." Probed on this operator's
-# setup — the permissions hook allows `git status` and `mix test` but passes
-# `git commit` through to a prompt — so the driver runs bypassPermissions, the
-# one mode under which the session's own commit is not prompted.
-case "$ARGV" in *"--permission-mode bypassPermissions"*) ok=0 ;; *) ok=1 ;; esac
-check "the child session runs under bypassPermissions, so its commit is not prompted" 0 "$ok"
+# moves, and the run halts on "changed nothing." Probed on 2026-12-17: a
+# headless session under auto committed, amended, and wrote the handoff with no
+# denials.
+case "$ARGV" in *"--permission-mode auto"*) ok=0 ;; *) ok=1 ;; esac
+check "the child session runs under auto mode, which lets it commit unprompted" 0 "$ok"
+case "$ARGV" in *"Bash(git push *)"*) ok=0 ;; *) ok=1 ;; esac
+check "the child session is refused git push" 0 "$ok"
+# Probed on 2026-12-17: `Bash(git * push *)` refused `git commit -m "Let the
+# worker push results"`, and a refused commit halts the loop.
+case "$ARGV" in *"Bash(git *"*|*"Bash(git -"*|*"Bash(git commit *"*|*"Bash(*"*) ok=1 ;; *) ok=0 ;; esac
+check "no deny rule has a wildcard where a commit message could match it" 0 "$ok"
 # Opus 5.5 specifically. The `opus` alias resolves to whatever the latest Opus is
 # at the time it runs, which silently changes the driver under a long run, so the
 # full model id is pinned rather than the alias. The id is matched whole, because
@@ -1541,7 +1546,7 @@ case "$EVAL_ARGV" in *"--effort medium"*) ok=0 ;; *) ok=1 ;; esac
 check "the evaluator runs at medium effort" 0 "$ok"
 case "$EVAL_ARGV" in *"--output-format json"*) ok=0 ;; *) ok=1 ;; esac
 check "the evaluator's verdict is read as json, not scraped from prose" 0 "$ok"
-# The mode stays dontAsk rather than the builder's bypassPermissions, and the
+# The mode stays dontAsk rather than the builder's auto, and the
 # reviewer keeps its explicit denial of every tool that edits a file.
 case "$EVAL_ARGV" in *"--permission-mode dontAsk"*) ok=0 ;; *) ok=1 ;; esac
 check "the evaluator does not inherit the builder's permission mode" 0 "$ok"

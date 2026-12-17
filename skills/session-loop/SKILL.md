@@ -75,7 +75,7 @@ Load the session-loop skill for <repository path> and launch the loop.
 ### 6. State the run, then launch it
 
 1. State in a few lines the repository, HEAD, what the first session will work on, and that the run ends by itself when a session marks the work `DONE`, hands off blocked, or fails.
-2. State that each session runs under `bypassPermissions`, editing and running whatever it decides to with no prompt.
+2. State that each building session runs under auto mode, where a classifier rather than a prompt decides what it may run, and that the driver refuses it pushes, hard resets, and the other commands listed in `run-loop.sh`.
 3. Launch it with the Bash tool's `run_in_background` set, and do not poll it: you are re-invoked when it exits.
 
 ```bash

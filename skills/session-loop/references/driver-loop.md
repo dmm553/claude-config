@@ -298,39 +298,45 @@ web page, an issue, or a dependency's README and then writes what it read into
 the handoff. A build step that can touch files in the tree. Run the loop where
 write access to the repository already means trust, and nowhere else.
 
-Then the mechanics, and they are why the default is bypassPermissions rather
-than something narrower. An unattended session cannot answer a permission
-prompt, and nothing waits for one: the prompt is taken as a denial, the call
-does not happen, and the session finishes and reports success. Measured with a
-headless run under `acceptEdits`: a shell command outside the settings allowlist
-came back denied, the session said `DENIED` and finished, and the run JSON
-reported `terminal_reason: completed` with the refused call under
-`permission_denials`. Nothing failed. The session simply did less.
+Then the mechanics. An unattended session cannot answer a permission prompt,
+and nothing waits for one: the prompt is taken as a denial, the call does not
+happen, and the session finishes and reports success. Measured with a headless
+run under `acceptEdits`: a shell command outside the settings allowlist came
+back denied, the session said `DENIED` and finished, and the run JSON reported
+`terminal_reason: completed` with the refused call under `permission_denials`.
 
-For most tools that is a quiet loss of quality. For the commit it is fatal to
-the whole loop. Every iteration has to commit — the driver decides whether to
-continue by whether HEAD moved — and a commit is a `git` call, not a file edit,
-so no edit-accepting mode covers it. Probed on this machine: the permissions
-hook auto-approves `git status` and `mix test` but passes `git add` and
-`git commit` through to a prompt, and a prompt headless is a denial. Under
-`acceptEdits` the session would do the work, have its commit refused without a
-sound, leave a dirty tree, and the driver would halt the run on "committed
-nothing" — on the first iteration. bypassPermissions is the only mode under
-which the session's own commit goes through with nobody there, so it is the
-default.
+For the commit that is fatal to the whole loop, because the driver decides
+whether to continue by whether the tree moved, and no edit-accepting mode covers
+a `git` call. The default is auto, where a classifier answers in place of the
+prompt. Probed on 2026-12-17 with Claude Code 2.1.351: a headless session under
+auto edited a file, committed, amended, and wrote a gitignored HANDOFF.md, with
+no denials.
 
-That reach is the price of it, and it is the danger the top of this section
-already named. bypassPermissions lets the session edit and run whatever it
-decides to, and the handoff it is handed is instructions rather than a note.
-Together they mean write access to the repository is write access to your shell,
-for the length of the run, unattended. Run the loop only where that is already
-true: where `git` is a real undo, the repository takes no untrusted
-contributions, and you will read the history afterwards. Where it is not, do not
-loosen the loop to fit — do that work attended instead.
+The driver also passes deny rules for what a session cannot take back or must
+never do: pushing, `git reset --hard`, a forced `git clean`, dropping or
+clearing a stash, `--no-verify`, `pkill`, `killall`, and reading `~/.ssh` or
+`~/.aws`. They match the command's text only, so they catch the plain spelling
+and leave others, such as `git -C <dir> push`, `bash -c 'git push'`, and
+`git commit -m <message> --no-verify`, to the classifier. Under
+bypassPermissions nothing stops those.
 
-The driver still prints the denial count after each run. Under bypassPermissions
-it should be zero; a non-zero count means something refused the session a tool
-even so, and that session worked without something it reached for.
+Start each git rule with its subcommand. Probed on 2026-12-17,
+`Bash(git * push *)` refused `git commit -m "Let the worker push results to the
+queue"`, and a refused commit can halt the loop. `Bash(git -C * push *)` has the
+same fault for a commit made with `git -C`.
+
+The classifier is a model and can be wrong in both directions, so run the loop
+only where `git` is a real undo, the repository takes no untrusted
+contributions, and you will read the history afterwards. Where that is not true,
+do the work attended instead.
+
+The driver prints the denial count after each run. A non-zero count means that
+session worked without something it reached for. Claude Code 2.1.351 also has an
+abort for too many classifier denials in a headless session; the driver stops on
+any session that does not finish. If the classifier refuses something a project
+needs, say so in `autoMode` in `~/.claude/settings.json`;
+`--permission-mode bypassPermissions` turns the classifier off for one run and
+keeps the deny rules.
 
 ## The flags that matter
 
@@ -340,7 +346,7 @@ Measured against `claude --help` and one live `claude -p` run:
   -p, --print              run headless: take the prompt, work, print, exit
   --output-format json     the summary the driver reads: num_turns,
                            terminal_reason, is_error, session_id
-  --permission-mode M      bypassPermissions (default) | acceptEdits | auto |
+  --permission-mode M      auto (default) | bypassPermissions | acceptEdits |
                            dontAsk | manual | plan
   --model NAME             claude-opus-5-5 (default); an alias like opus or
                            sonnet is the latest of that family, not a fixed one
@@ -428,8 +434,8 @@ that they do not, taking them out would be trading known depth for an unmeasured
 substitute.
 
 Two things to know before trusting it further than that. Its findings become
-part of the next session's prompt, and that session runs under
-bypassPermissions — so text in your repository reaches a session that can act on
+part of the next session's prompt, and that session can edit
+and run commands — so text in your repository reaches a session that can act on
 it. That is not a new boundary, because the builder already reads the same diff
 directly, but it is a second path along the same one. And the findings file
 inherits whatever mode the logs directory has, exactly as the run summaries do,
